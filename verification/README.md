@@ -16,6 +16,9 @@ The check types (re-run, re-derived, compared) are defined in
   You do not see the explainer's conversation.
 * For a **re-derivation**, write your own code from the written method *before* reading the explainer's
   code for that step. Say in the report what you read and when.
+* **Sub-agents** or parallel agents are allowed. They count as part of the verifier and follow the same rules: each
+  works in its own folder or worktree, none reads what phase 1 forbids before the phase 1 commit, and the reading
+  log says which agent opened each file.
 * Compare outputs by checksum (`dvc.lock`) or, for FITS files, by data-column content, not by file bytes.
   The committed reference hashes are in `reduction/filter/content_hashes.json` and
   `analysis/lightcurves/content_hashes.json`. `dvc repro` regenerates both, so `git diff` shows any

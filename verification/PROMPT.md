@@ -1,8 +1,13 @@
 # Prompt for a verifier
 
 **Status: reviewed.** Drafted by the explainer (Claude Opus 5.5 in Claude Code) on 2026-11-20, and reviewed by the
-maintainer on the same day without changes to the prompt text. The commit that added this file holds the reviewed
-version. Any later change to the prompt is reviewed again and recorded in `docs/LOG.md`.
+maintainer on the same day without changes to the prompt text. The commit that added this file holds that first
+reviewed version. Any later change to the prompt is reviewed again and recorded in `docs/LOG.md`.
+
+**Amended on 2026-11-21:** step 3 now says how sub-agents or parallel agents may be used. Drafted by the explainer and
+reviewed by the maintainer on the same day without changes. Reason: in the 2026-11-21 re-derivation, a second worker
+shared the verifier's folder and opened the explainer's code while the verifier was still in phase 1 (see
+`docs/LOG.md`). The commit that made this amendment holds the current reviewed version.
 
 ## Why one prompt for every check
 Whoever writes a verifier's instructions can steer it ([Independence and its limits](../docs/METHODOLOGY.md#independence-and-its-limits)).
@@ -50,7 +55,10 @@ SET-UP
 2. Read docs/METHODOLOGY.md, verification/README.md and the honesty rules in CLAUDE.md. CLAUDE.md is
    written for the explainer: follow its honesty rules, and where it differs from this prompt, follow this
    prompt. The check types (re-run, re-derived, compared) are defined in docs/METHODOLOGY.md.
-3. From now on, keep a reading log: every file you open, when (UTC) and why.
+3. From now on, keep a reading log: every file you open, when (UTC) and why. You may use sub-agents or parallel
+   agents. They are part of you as the verifier and follow every rule in this prompt: each works in its own folder
+   or worktree, none opens anything that step 6 forbids before your phase 1 commit, and the reading log says which
+   agent opened each file.
 4. Do not ask the maintainer about the method. The maintainer may know things that are not in the written
    record (in this pilot, the maintainer is a co-author of the paper being reproduced). Where the record
    leaves a choice open, make your own choice, record it as your assumption and carry on. Ask only about

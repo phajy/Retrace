@@ -465,3 +465,9 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
   The problem in the GPT-5.6 run was a second worker that shared the folder, opened our code while the verifier was
   still in phase 1, and left unlabelled text in the committed files. A sentence for the prompt is drafted: sub-agents
   are part of the verifier and follow the same rules. It waits for the maintainer's review, as the prompt requires.
+  * Reviewed by the maintainer on 2026-11-21 and accepted without changes. Step 3 of `verification/PROMPT.md` now
+    reads: "You may use sub-agents or parallel agents. They are part of you as the verifier and follow every rule in
+    this prompt: each works in its own folder or worktree, none opens anything that step 6 forbids before your phase 1
+    commit, and the reading log says which agent opened each file." The prompt's status note and the rules in
+    `verification/README.md` say the same. Reports from verifiers started before this change quote the earlier
+    prompt, which said nothing about sub-agents.
