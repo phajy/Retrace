@@ -4,7 +4,9 @@ Which results have been checked, by which check, by whom, and which mistakes wer
 The checks are defined in [How Retrace works](../docs/METHODOLOGY.md#levels-of-checking).
 An entry changes only when a named check has actually been run, and the commit that changes it says which.
 Every check records who ran it and whether they were independent of the explainer. Only checks by someone other
-than the explainer count as verification.
+than the explainer count as verification. A result whose re-run and re-derivation have both matched is called
+*reproduced* ([what it means](../docs/METHODOLOGY.md#levels-of-checking)); its comparison with the publication is
+reported next to it.
 
 ## Results
 | ID | Result (published value) | Explainer | Re-run | Re-derived | Compared | Challenges |

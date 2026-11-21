@@ -27,10 +27,14 @@ agree with ours to 0.001 on the bins that count.
   own. The ±¼-bin edge shift does not apply, because F09 drew horizontal error bars.
 * **The error bars are similar:** our error divided by F09's has a median of 0.97 (the plan's range is 0.67–1.5).
 
-This is a comparison with the published figure. It is not a reproduction claim. R1 has been re-run by a verifier and
-re-derived by two ([score sheet](../SCORESHEET.md)). The first re-derivation, at `9cb723d`, differed from it by 0.10–0.16
-of 1σ in two bins and the high-frequency mean, under that verifier's own criterion. The second, at `d104bc4` after the
-written record was fixed, matched under its own criterion.
+This is a comparison with the published figure, and the checks of R1 itself do not change its outcome. R1 is
+*reproduced* in the methodology's sense: re-run and independently re-derived from the raw data, both matched
+([score sheet](../SCORESHEET.md), [what it means](../../docs/METHODOLOGY.md#levels-of-checking)). The first
+re-derivation, at `9cb723d`, differed from it by 0.10–0.16 of 1σ in two bins and the high-frequency mean, under that
+verifier's own criterion. The second, at `d104bc4` after the written record was fixed, matched under its own criterion.
+That says our result follows from the data and the written method. It does not turn this comparison's "agrees, with
+differences" into a reproduction of every point of Fig. 3. A looser tolerance chosen now would be an amendment after
+the data, secondary to the registered rule.
 
 ![R1 re-binned onto F09's bins, with the digitised F09 points; z_F per bin below](comparison.png)
 

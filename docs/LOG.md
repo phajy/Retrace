@@ -435,3 +435,33 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
 * Proposed, not done: a line in the prompt telling a verifier to work alone and start no sub-agents. That changes the
   reviewed prompt text, so it needs the maintainer's review first. Still deferred to the next change to the lags stage:
   the `lags.py` Poisson comment and the CSV line endings.
+
+**Session 1 continued, 2026-11-21 (UTC): what "reproduced" means, and sub-agents**
+* The explainer closed [#8](https://github.com/phajy/Retrace/issues/8) on Andy's go-ahead, with a comment pointing to
+  `901e8ed`.
+* **"Reproduced".** Andy asked whether R1 could now be called reproduced, perhaps with a tolerance that allows small
+  differences from F09, since minor choices such as binning can move points. Agreed, after discussion:
+  * A result is *reproduced* when independent verifiers have re-run it and re-derived it, and both matched, each
+    re-derivation under the criterion its verifier committed before comparing. Pages say it in those words and name
+    the checks. Defined in `docs/METHODOLOGY.md` ("Levels of checking") and pointed to from the score sheet.
+  * It says that the result follows from the data and the written method, independently of the explainer's code. It
+    does not say that the method is right or that the result agrees with the paper. The comparison's outcome is always
+    reported next to it.
+  * The comparison with F09 keeps its registered outcome, "agrees, with differences". The explainer advised against a
+    looser comparison tolerance now, for three reasons:
+    * the data already exist, so a new tolerance would be an amendment, secondary to the registered rule;
+    * our own binning and segmentation variants move points by at most 0.94 of F09's error bars, while bins 3 and 9
+      differ by 1.88 and 1.78;
+    * the maintainer is an F09 co-author.
+  * Andy's point can be tested: segments of about 40 ks (A-09), PATTERN ≤ 12 (A-07) and the reduction (M-01) are not
+    in our spread. If they move bins 3 and 9 that far, that would be reported as a secondary finding. A tolerance for
+    future comparisons can be registered before their data exist.
+  * R1 meets the definition: re-run at `9eea9a1` and re-derived at `d104bc4`, both matched, on outputs unchanged since
+    `b60e201`. The README, the R1 page, the comparison result and the score sheet now say "R1 reproduced: re-run and
+    independently re-derived from the raw data (both matched)", next to the comparison's outcome.
+  * R3 also meets the definition, from earlier checks: re-run at `9eea9a1` and re-derived at `9cb723d`, both matched.
+    It is not yet labelled reproduced on any page; that waits for the maintainer.
+* **Sub-agents.** The prompt will not forbid them: they are a reasonable way to work, and later tasks may need them.
+  The problem in the GPT-5.6 run was a second worker that shared the folder, opened our code while the verifier was
+  still in phase 1, and left unlabelled text in the committed files. A sentence for the prompt is drafted: sub-agents
+  are part of the verifier and follow the same rules. It waits for the maintainer's review, as the prompt requires.

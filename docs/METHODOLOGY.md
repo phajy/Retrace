@@ -63,6 +63,20 @@ because each one shows something different:
 The explainer's own checks (for example the synthetic-signal self-test that runs on every pipeline
 run) are listed on each result page, but they are not independent and do not count as any of the above.
 
+**When a result is called reproduced.** A result is *reproduced* when verifiers independent of the explainer have
+re-run it and re-derived it, and both matched. A re-derivation matches under the criterion the verifier committed
+before comparing, which its report quotes (in the pilot, for example, every reliable lag within 0.10 of 1σ).
+* The result page says it in those words and names the checks, for example "R1 reproduced: re-run and independently
+  re-derived from the raw data (both matched)".
+* It means that the result follows from the data and the written method, independently of the explainer's code. It does
+  not mean that the method is right, or that the result agrees with the publication.
+* Agreement with the publication is the *compared* check. Its outcome is always reported next to the word
+  "reproduced", with the numbers, even when it is "agrees, with differences".
+* A looser tolerance chosen after the data exist would be an amendment, secondary to the registered rule
+  ([Comparing with a publication](#comparing-with-a-publication)).
+
+Agreed on 2026-11-21 ([`LOG.md`](LOG.md)).
+
 **Who ran a check matters as much as which check it was.** The score sheet records who ran every check and whether
 they were independent of the explainer. Only checks by someone other than the explainer count as verification. A
 comparison with the paper can be run by the explainer: it is then recorded under "Compared", marked as not

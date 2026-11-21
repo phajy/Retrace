@@ -8,7 +8,11 @@
 | Compared with the paper | **agrees, with differences** (2026-11-20, [result](compare/RESULT.md)). The high-frequency mean lag and the frequency where the lag changes sign agree with F09. In 2 of the 8 bins that count, the difference (1.8–1.9 of F09's error bars) is larger than our own binning and segmentation variants produce. The explainer's run is **not independent**; an independent verifier's own code, written from the plan, gives the same outcome and the same two bins (2026-11-20, [report](../verification/2026-11-20-grok-4.7/REPORT.md), [#6](https://github.com/phajy/Retrace/issues/6)). [Plan and criteria](compare/PLAN.md): fixed before digitising, amended before the comparison was run |
 | Challenges | [#1](https://github.com/phajy/Retrace/issues/1) background flares: **confirmed** ([result](checks/issue-1/RESULT.md)) · [open another](https://github.com/phajy/Retrace/issues/new?template=check-request.yml) |
 
-**This is not yet a reproduction claim.**
+**R1 reproduced: re-run and independently re-derived from the raw data (both matched).** Compared with F09 Fig. 3,
+it **agrees, with differences**: the high-frequency lag and the sign change agree, and 2 of the 8 bins compared differ
+by more than our own choices explain. "Reproduced" means that our result follows from the data and the written method,
+independently of our code ([what it means](../docs/METHODOLOGY.md#levels-of-checking)). It does not mean that every
+point of F09's figure was reproduced.
 
 ## The published claim
 Fabian et al. 2009 (F09; *Nature* 459, 540; arXiv:0905.4383), Fig. 3, shows the time lag between the

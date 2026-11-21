@@ -11,23 +11,27 @@ by whom, and which mistakes were caught.
 **The pilot:** reproduce the X-ray time lags in the active galaxy 1H 0707–495 reported by
 Fabian et al. 2009 (*Nature* 459, 540; arXiv:0905.4383; Fig. 3), using public XMM-Newton data.
 
-> **Status (2026-11-21):** the pipeline runs end to end. An independent verifier has re-run it from a clean
-> clone and got identical outputs ([report](verification/2026-11-19-grok-4.7-high-fast/REPORT.md)). That shows the
-> result follows from what is in the repository, not that it is right.
+> **Status (2026-11-21): R1 reproduced: re-run and independently re-derived from the raw data (both matched).**
+> * **Re-run:** an independent verifier ran the pipeline from a clean clone and got identical outputs
+>   ([report](verification/2026-11-19-grok-4.7-high-fast/REPORT.md), [#2](https://github.com/phajy/Retrace/issues/2)).
+> * **Re-derived:** a second independent verifier wrote its own code from our written method and the raw data, and
+>   matched ([report](verification/2026-11-21-gpt56sol-solo/REPORT.md), [#8](https://github.com/phajy/Retrace/issues/8)).
+>   An earlier re-derivation differed by 0.10–0.16 of an error bar in two bins and the high-frequency mean, because our
+>   written record did not say which time bins count as gaps
+>   ([report](verification/2026-11-20-grok-4.7/REPORT.md), [#6](https://github.com/phajy/Retrace/issues/6)). The
+>   record was fixed before the second.
+>
+> "Reproduced" means that our result follows from the data and the written method, independently of our code
+> ([what it means](docs/METHODOLOGY.md#levels-of-checking)). It does not mean that the method is right, or that every
+> point of the paper's figure was reproduced.
 >
 > **Compared with the paper's figure, it agrees, with differences** ([result](results/compare/RESULT.md)). The
 > high-frequency lag and the frequency where the lag changes sign agree. Two of eight bins differ by more than our own
-> binning choices explain. The explainer ran this comparison; an independent verifier has since re-derived it from its
-> plan and got the same outcome.
+> binning and segment choices explain, and the cause is not known. The explainer ran this comparison; an independent
+> verifier re-derived it from its plan and got the same outcome.
 >
-> **Two independent verifiers have re-derived R1 and R3 from the raw data** with their own code. The first found that
-> R1 **differs** under its own criterion: two bins and the high-frequency mean differ by 0.10–0.16 of an error bar,
-> because our written record did not say which time bins count as gaps
-> ([report](verification/2026-11-20-grok-4.7/REPORT.md), [#6](https://github.com/phajy/Retrace/issues/6)). After the record was fixed, the second found that
-> R1 **matches** under its own criterion ([report](verification/2026-11-21-gpt56sol-solo/REPORT.md), [#8](https://github.com/phajy/Retrace/issues/8)).
-> R3 matched for the first. The second could not complete R3, because the files it may read first did not define it;
-> they now do. This is still **not** a reproduction claim: two of the eight bins compared with the paper differ by more
-> than our own choices explain.
+> R3 (net exposure) was re-run and re-derived (both matched) at earlier commits. The latest re-derivation could not
+> complete R3, because the files it may read first did not define it; they now do.
 > Details:
 > [R1 result page](results/R1-lag-frequency.md), [score sheet](results/SCORESHEET.md).
 
