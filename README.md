@@ -30,10 +30,14 @@ Fabian et al. 2009 (*Nature* 459, 540; arXiv:0905.4383; Fig. 3), using public XM
 > binning and segment choices explain, and the cause is not known. The explainer ran this comparison; an independent
 > verifier re-derived it from its plan and got the same outcome.
 >
-> R3 (net exposure) was re-run and re-derived (both matched) at earlier commits. The latest re-derivation could not
-> complete R3, because the files it may read first did not define it; they now do.
+> **R3 (net exposure) reproduced: re-run and independently re-derived from the raw data (both matched)**, at `9eea9a1`
+> and `9cb723d`. The re-derivation was not fully blind: a search showed it our value before its phase 1 commit. The
+> latest re-derivation could not complete R3, because the files it may read first did not define it; they now do.
+> The paper quotes 330 ks against our 328.6 ks, but it does not define "net", so this is not evidence that the two
+> flare screens match.
 > Details:
-> [R1 result page](results/R1-lag-frequency.md), [score sheet](results/SCORESHEET.md).
+> [R1 result page](results/R1-lag-frequency.md), [R3 result page](results/R3-net-exposure.md),
+> [score sheet](results/SCORESHEET.md).
 
 ## The pilot in one figure
 

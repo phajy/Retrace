@@ -471,3 +471,21 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
     commit, and the reading log says which agent opened each file." The prompt's status note and the rules in
     `verification/README.md` say the same. Reports from verifiers started before this change quote the earlier
     prompt, which said nothing about sub-agents.
+
+**Session 1 continued, 2026-11-21 (UTC): R3 labelled reproduced, with caveats**
+* The maintainer decided to label R3 reproduced. It meets the definition agreed earlier today: re-run at `9eea9a1`
+  and re-derived at `9cb723d`, both matched, by Grok 4.7 High Fast in Cursor in two separate sessions. The filter
+  stage's `summary.json` has had the same checksum (md5 `adca30f2…`) since `b60e201`, so both checks saw the output
+  that is committed now.
+* R3 had no result page. `results/R3-net-exposure.md` is new: the check table, the label, the comparison (comparison
+  only: F09's 330 ks against our 328.6 ks, with "net" undefined in F09), the facts and the provenance. The score sheet
+  links it, and the README status block labels R3 with the same caveats.
+* The caveats, taken from the verifier's report and the score sheet, not from new checks:
+  * the re-derivation was not fully blind: before its phase 1 commit (`53c51d7`), a repository-wide search printed
+    lines that included our net exposure, given then in the score sheet as 328.6 ks (rounded to 0.1 ks, the size of
+    its 100 s tolerance). It reports that it opened none of those files in phase 1 and changed no code afterwards;
+  * the order of its two phases rests on its reading log, because its commit times are rounded to the minute;
+  * it chose the definition of R3 itself, because nothing phase 1 may read defined it at that commit. Its definition
+    is the same quantity as the one added to the spec in `901e8ed`.
+* The later re-derivation at `d104bc4` could not complete R3 (see above). A re-derivation from `901e8ed` or later
+  would be the first that can read R3's definition before comparing.
