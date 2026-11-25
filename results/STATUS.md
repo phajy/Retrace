@@ -3,7 +3,7 @@
 
 *Broad line emission from iron K- and L-shell transitions in the active galaxy 1H0707-495*, Nature 459, 540 ([arXiv:0905.4383](https://arxiv.org/abs/0905.4383)). X-ray reverberation lags in the active galaxy 1H 0707–495, from four XMM-Newton orbits in 2008.
 
-Each light is computed from *tracers*, the records of individual checks, by fixed [rules](../docs/METHODOLOGY.md#status-page-and-tracers). The lights say how far a result has been checked, not whether it is right. Last check recorded: 2026-11-21. A [web version](https://phajy.github.io/Retrace/) is generated from the same record.
+Each light is computed from *tracers*, the records of individual checks, by fixed [rules](../docs/METHODOLOGY.md#status-page-and-tracers). The lights say how far a result has been checked, not whether it is right. Last check recorded: 2026-11-21. A [web version](https://phajy.github.io/Retrace/) and the [score sheet](SCORESHEET.md), which lists every check and every mistake caught in full, are generated from the same record.
 
 | Result | How far it has been checked | Against the paper |
 |---|---|---|
@@ -17,7 +17,7 @@ Each light is computed from *tracers*, the records of individual checks, by fixe
 
 * **How far it has been checked:** 🟢 **Reproduced** · ⚠️ with caveats
 * **Against the paper:** 🟡 **Agrees with the paper, with differences** · independently checked. The high-frequency lag and the sign change agree; 2 of the 8 bins compared differ by more than our own binning and segmentation choices explain.
-* **F09:** Fig. 3: the soft band lags the hard band by "about 30 s" above about 0.6 mHz
+* **F09:** Fig. 3, the soft band lags the hard band by "about 30 s" above about 0.6 mHz
 * **Ours:** −16.8 ± 3.4 s, the weighted mean lag of the reliable bins in 0.7–5 mHz; the lag changes sign at 5.9×10⁻⁴ Hz
 * **Result page:** [results/R1-lag-frequency.md](R1-lag-frequency.md)
 
@@ -30,24 +30,24 @@ Caveats on the checks that set the light:
 Tracers, newest first:
 
 * <a id="rederive-2026-11-21-gpt56"></a>✅ **re-derived** · GPT-5.6 · 2026-11-21 · [`d104bc4`](https://github.com/phajy/Retrace/commit/d104bc4) · **matches** · independent · [report](../verification/2026-11-21-gpt56sol-solo/REPORT.md) · [#8](https://github.com/phajy/Retrace/issues/8)
-  Run by GPT-5.6 Sol High in Cursor. Criterion: the same bins and reliable flags; every reliable lag within 0.10 of 1σ and every reliable lag error within 1%. The same 9 reliable bins. The largest reliable-bin difference is 0.057 s, 0.0037 of 1σ. Own code written from the written method and the raw archive files. It reports committing that code and its criterion before opening our code or outputs.
+  Run by GPT-5.6 Sol High in Cursor (AI agent, run by Andy Young). Criterion: the same bins and reliable flags; every reliable lag within 0.10 of 1σ and every reliable lag error within 1%. The same 9 reliable bins. The largest reliable-bin difference is 0.057 s, 0.0037 of 1σ. Own code written from the written method and the raw archive files. It reports committing that code and its criterion before opening our code or outputs.
   * ⚠️ A second process, possibly a sub-agent, wrote into its first working folder. Its committed phase 1 files include that process's unlabelled record and reading-log rows.
   * ⚠️ Not fully blind: files it could read in phase 1 show some of our numbers.
 * <a id="compare-2026-11-20-grok"></a>✅ **compared** · Grok 4.7 · 2026-11-20 · [`9cb723d`](https://github.com/phajy/Retrace/commit/9cb723d) · **matches** · independent · [report](../verification/2026-11-20-grok-4.7/REPORT.md) · [#6](https://github.com/phajy/Retrace/issues/6)
-  Run by Grok 4.7 High Fast in Cursor (same run), with its own code written from results/compare/PLAN.md. The same outcome (agrees, with differences) and the same two bins outside our own spread. It did not open our comparison code, and opened our comparison output only after running its own.
+  Run by Grok 4.7 High Fast in Cursor (same run). The same outcome (agrees, with differences) and the same two bins outside our own spread. It did not open our comparison code, and opened our comparison output only after running its own.
   * ⚠️ Not fully blind: before its phase 1 commit, a search of the whole repository showed it some of our numbers and the comparison's outcome.
 * <a id="rederive-2026-11-20-grok"></a>❌ **re-derived** · Grok 4.7 · 2026-11-20 · [`9cb723d`](https://github.com/phajy/Retrace/commit/9cb723d) · **differs** · independent · [report](../verification/2026-11-20-grok-4.7/REPORT.md) · [#6](https://github.com/phajy/Retrace/issues/6)
-  Run by Grok 4.7 High Fast in Cursor. Criterion: every reliable bin and the 0.7–5 mHz mean within 0.10 of 1σ. The same 9 bins are reliable, but 2 of them and the 0.7–5 mHz mean differ by 0.10–0.16 of 1σ, because the written record did not say which time bins count as gaps. The record was fixed on 2026-11-21. Own code written from the written method and the raw archive files. It reports committing that code and its criterion before opening our code or outputs.
+  Run by Grok 4.7 High Fast in Cursor (AI agent, run by Andy Young). Criterion: every reliable bin and the 0.7–5 mHz mean within 0.10 of 1σ. The same 9 bins are reliable, but 2 of them and the 0.7–5 mHz mean differ by 0.10–0.16 of 1σ, because the written record did not say which time bins count as gaps. The record was fixed on 2026-11-21. Own code written from the written method and the raw archive files. It reports committing that code and its criterion before opening our code or outputs.
   * ⚠️ Not fully blind: before its phase 1 commit, a search of the whole repository showed it some of our numbers, including the net exposure.
   * ⚠️ The order of its two phases rests on its reading log, because its commit times are rounded to the minute.
 * <a id="compare-2026-11-20-explainer"></a>🟡 **compared** · explainer · 2026-11-20 · [`b5d8b4b`](https://github.com/phajy/Retrace/commit/b5d8b4b) · **agrees, with differences** · not independent · [report](compare/RESULT.md)
-  Run by the explainer (Claude Opus 5.5 in Claude Code), against F09 Fig. 3 as digitised by Grok 4.7 High Fast in Cursor and Andy Young. Plan fixed before digitising, amended before the comparison was run. The original rule and every sensitivity variant give the same outcome.
+  Run by the explainer (Claude Opus 5.5 in Claude Code), against F09 Fig. 3 as digitised by Grok 4.7 High Fast in Cursor (vector reading, primary) and Andy Young (WebPlotDigitizer). Summary numbers agree; 2 of the 8 bins compared are outside our own spread. Plan fixed before digitising, amended before the comparison was run. The original rule and every sensitivity variant give the same outcome.
   * ⚠️ Run by the explainer, who also wrote the plan and the comparison code.
   * ⚠️ Neither digitiser was blind to our result.
 * <a id="challenge-1"></a>✅ **#1 background flares** · explainer · 2026-11-19 · [`9eea9a1`](https://github.com/phajy/Retrace/commit/9eea9a1) · **confirmed** · not independent · [report](checks/issue-1/RESULT.md) · [#1](https://github.com/phajy/Retrace/issues/1)
   Run by the explainer (Claude Opus 5.5 in Claude Code). With background subtraction switched off, which leaves the end-of-orbit flares fully in, no reliable bin moves by more than 0.34σ. Criteria posted to the issue before the run.
 * <a id="rerun-2026-11-19-grok"></a>✅ **re-run** · Grok 4.7 · 2026-11-19 · [`9eea9a1`](https://github.com/phajy/Retrace/commit/9eea9a1) · **matches** · independent · [report](../verification/2026-11-19-grok-4.7-high-fast/REPORT.md) · [#2](https://github.com/phajy/Retrace/issues/2)
-  Run by Grok 4.7 High Fast in Cursor. dvc.lock unchanged; 16 of 16 git-tracked outputs, 10 of 10 raw downloads, 178 of 178 FITS column hashes and 337 of 337 summary values identical.
+  Run by Grok 4.7 High Fast in Cursor (AI agent, run by Andy Young). dvc.lock unchanged; 16 of 16 git-tracked outputs, 10 of 10 raw downloads, 178 of 178 FITS column hashes and 337 of 337 summary values identical.
   * ⚠️ Its prompt was drafted by the explainer for this one check, before the generic prompt existed.
 
 ## R2
@@ -56,7 +56,7 @@ Tracers, newest first:
 
 * **How far it has been checked:** ⚪ **Not started**
 * **Against the paper:** ⚪ **Not compared**
-* **F09:** Supplementary Information: −6 ± 18 s
+* **F09:** Supplementary Information, −6 ± 18 s
 
 ## R3
 
@@ -65,7 +65,7 @@ Tracers, newest first:
 * **How far it has been checked:** 🟢 **Reproduced** · ⚠️ with caveats
 * **Against the paper:** ⚪ **Comparison only**. F09 does not say how "net exposure" is defined, so the near-agreement is not evidence that our flare screen matches theirs. No comparison rule was registered.
 * **F09:** 330 ks net pn exposure
-* **Ours:** 328.6 ks
+* **Ours:** 328.6 ks, with a flare-screen threshold of 0.4 counts/s set before this number was seen
 * **Result page:** [results/R3-net-exposure.md](R3-net-exposure.md)
 
 Caveats on the checks that set the light:
@@ -78,16 +78,16 @@ Caveats on the checks that set the light:
 Tracers, newest first:
 
 * <a id="rederive-2026-11-21-gpt56"></a>➖ **re-derived** · GPT-5.6 · 2026-11-21 · [`d104bc4`](https://github.com/phajy/Retrace/commit/d104bc4) · **could not complete** · independent · [report](../verification/2026-11-21-gpt56sol-solo/REPORT.md) · [#8](https://github.com/phajy/Retrace/issues/8)
-  Run by GPT-5.6 Sol High in Cursor. The files it could read in phase 1 did not say what R3 is. R3 was defined in the spec afterwards (901e8ed). Own code written from the written method and the raw archive files. It reports committing that code and its criterion before opening our code or outputs.
+  Run by GPT-5.6 Sol High in Cursor (AI agent, run by Andy Young). The files it could read in phase 1 did not say what R3 is, so no R3 value was committed before the comparison. Its labelled post-comparison extraction gives the same value as ours (difference 0 s), and it does not count that. R3 was defined in the spec afterwards (901e8ed). Own code written from the written method and the raw archive files. It reports committing that code and its criterion before opening our code or outputs.
   * ⚠️ A second process, possibly a sub-agent, wrote into its first working folder. Its committed phase 1 files include that process's unlabelled record and reading-log rows.
   * ⚠️ Not fully blind: files it could read in phase 1 show some of our numbers.
 * <a id="rederive-2026-11-20-grok"></a>✅ **re-derived** · Grok 4.7 · 2026-11-20 · [`9cb723d`](https://github.com/phajy/Retrace/commit/9cb723d) · **matches** · independent · [report](../verification/2026-11-20-grok-4.7/REPORT.md) · [#6](https://github.com/phajy/Retrace/issues/6)
-  Run by Grok 4.7 High Fast in Cursor. Criterion: a difference of at most 100 s. Difference 0 s. Own code written from the written method and the raw archive files. It reports committing that code and its criterion before opening our code or outputs.
+  Run by Grok 4.7 High Fast in Cursor (AI agent, run by Andy Young). Criterion: a difference of at most 100 s. Difference 0 s. Own code written from the written method and the raw archive files. It reports committing that code and its criterion before opening our code or outputs.
   * ⚠️ Not fully blind: before its phase 1 commit, a search of the whole repository showed it some of our numbers, including the net exposure.
   * ⚠️ The order of its two phases rests on its reading log, because its commit times are rounded to the minute.
   * ⚠️ It chose the definition of R3 itself, because no file it could read in phase 1 defined R3 at this commit.
 * <a id="rerun-2026-11-19-grok"></a>✅ **re-run** · Grok 4.7 · 2026-11-19 · [`9eea9a1`](https://github.com/phajy/Retrace/commit/9eea9a1) · **matches** · independent · [report](../verification/2026-11-19-grok-4.7-high-fast/REPORT.md) · [#2](https://github.com/phajy/Retrace/issues/2)
-  Run by Grok 4.7 High Fast in Cursor. dvc.lock unchanged; 16 of 16 git-tracked outputs, 10 of 10 raw downloads, 178 of 178 FITS column hashes and 337 of 337 summary values identical.
+  Run by Grok 4.7 High Fast in Cursor (AI agent, run by Andy Young). dvc.lock unchanged; 16 of 16 git-tracked outputs, 10 of 10 raw downloads, 178 of 178 FITS column hashes and 337 of 337 summary values identical.
   * ⚠️ Its prompt was drafted by the explainer for this one check, before the generic prompt existed.
 
 ## Output checksums now

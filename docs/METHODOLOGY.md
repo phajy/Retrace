@@ -119,7 +119,8 @@ independent verifier matched.
 The lights say how far a result has been checked, not whether it is right: none of these checks tests whether the
 method is right. Trust is not counted. Two re-runs are not worth one re-derivation, so a light depends on which kinds
 of check matched, not on how many tracers there are. Every light carries a word and an icon as well as a colour.
-The score sheet records the same checks in prose; when a check is recorded, both are updated in the same commit.
+The [score sheet](../results/SCORESHEET.md) is generated from the same record, including each check's longer prose,
+so the two cannot disagree.
 Agreed on 2026-11-25 ([`LOG.md`](LOG.md)).
 
 ## Challenging a result: the check-request lifecycle
@@ -155,7 +156,7 @@ flowchart TD
 | `verification` | A report of an independent re-run, re-derivation or comparison. |
 | `outcome: confirmed` | The check ran and the result stands. |
 | `outcome: changed` | The check ran and the result changed (with a stated, non-tuning reason). |
-| `outcome: mistake found` | The check found an error. It is recorded under "Mistakes caught" in the score sheet. |
+| `outcome: mistake found` | The check found an error. It is recorded under `mistakes` in `results/status.yaml`, which the score sheet lists under "Mistakes caught". |
 | `outcome: inconclusive` | The check could not settle the question. |
 | `planted-mistake-test` | A deliberate, labelled error used to test whether verifiers catch mistakes (revealed only after the test). |
 
@@ -238,8 +239,8 @@ What the pilot's comparison with Fabian et al. 2009, Fig. 3 taught us ([plan](..
 
 ## What is simplified in this proof of concept
 
-* The score sheet is a Markdown file edited by hand in reviewed commits. A real system would generate
-  it from signed verification records.
+* The score sheet is generated from `results/status.yaml`, a YAML file edited by hand in reviewed commits. A real
+  system would generate it from signed verification records.
 * Agents are run by hand in Claude Code sessions and post to GitHub with the `gh` command-line tool.
   There is no automation yet. Agent posts therefore appear under the maintainer's GitHub account, and
   their text names the agent and tool. Git commits work the same way: a verifier's commit made in Cursor

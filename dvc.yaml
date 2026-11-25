@@ -158,10 +158,10 @@ stages:
       - results/compare/comparison.png:
           cache: false
 
-  # status: the status pages. The lights are computed from the tracers in results/status.yaml by the rules in
-  # docs/METHODOLOGY.md ("Status page and tracers"). A tracer is stale when an output it checked has changed, so
-  # every output a tracer records is a dependency here (the script refuses to run if one is missing).
-  # Never edit the two pages by hand.
+  # status: the status pages and the score sheet. The lights are computed from the tracers in results/status.yaml by
+  # the rules in docs/METHODOLOGY.md ("Status page and tracers"). A tracer is stale when an output it checked has
+  # changed, so every output a tracer records is a dependency here (the script refuses to run if one is missing).
+  # Never edit the three pages by hand.
   status:
     cmd: python tools/status_page.py
     deps:
@@ -175,4 +175,6 @@ stages:
       - results/STATUS.md:
           cache: false
       - docs/index.html:
+          cache: false
+      - results/SCORESHEET.md:
           cache: false

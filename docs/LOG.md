@@ -517,3 +517,33 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
   (deploy from branch `main`, folder `/docs`) for the web version.
 * Correction: the session's summary at the end of the build said "seven tracers". There are six; the R3 attempt that
   could not complete is part of the GPT-5.6 re-derivation's tracer, not a tracer of its own.
+
+**Session 1 continued, 2026-11-25 (UTC): the score sheet generated from `status.yaml`**
+* The status page went up (`1c7bdf9`), and the maintainer switched on GitHub Pages. To remove the duplication
+  between the score sheet and the tracers, the maintainer agreed that the score sheet should be generated from
+  `results/status.yaml`. The `status` stage now writes `results/SCORESHEET.md` as well.
+* Moved into `status.yaml`: each check's "Independent of the explainer?" prose (`independence`) and "Outcome" prose
+  (`outcome_detail`), the fuller "Run by" names, the check details ("from the raw archive files"), the comparison's
+  note "inputs at `b770923`" (`commit_note`), and the "Mistakes caught" and "Planted-mistake tests" tables
+  (`mistakes`, `planted`). The cells were extracted by script from the hand-written sheet at `1c7bdf9` and loaded back
+  from the YAML to check that they are unchanged (all equal).
+* Checked against the hand-written sheet: the 15 "Mistakes caught" rows and the planted-test table are identical, and
+  every "Checks run" cell appears verbatim except one, by intent. The Grok comparison's "**yes**, as above" became
+  "the same verifier and run as the re-derivation at `9cb723d`", because "above" depends on row order.
+* What changed in content: the "Checks run" table gains a row for the challenge in #1, which was only in the
+  "Challenges" column before (its prose written from `results/checks/issue-1/RESULT.md`); the explainer's comparison
+  row shows its commit, `b5d8b4b`, next to "inputs at `b770923`". The "Results" table cells are now built from each
+  tracer's outcome, criterion, note and caveats, with the check that sets the light first. Two notes were extended so
+  that nothing in the old cells is lost (the explainer's comparison: summary numbers agree, 2 of 8 bins outside our
+  spread; GPT-5.6 on R3: its post-comparison value, which it does not count). R3's "ours" text now names the
+  0.4 counts/s threshold set in advance. R1's and R2's published values say "Fig. 3, …" and "Supplementary
+  Information, …" instead of using a colon, to read cleanly after "F09:". The status page shows these changes too,
+  and the fuller "Run by" names. No light changed.
+* The script refuses to run if a tracer lacks `independence` or `outcome_detail`, if its `outcome_detail` does not
+  name each of its outcomes, or if a `mistakes` or `planted` entry lacks a field. Each was tested on an altered copy.
+  Output is the same on a second run; all 56 relative links in the score sheet and status page resolve;
+  `--verify-history` 0 failures; `dvc status` clean.
+* The status stage needs the venv's `python` on the PATH: run with `source bin/activate` first (a run without it
+  failed with "command not found", after DVC had removed the old outputs; the second run restored them).
+* Not changed: the result pages keep their hand-written check tables, and the comparison plan
+  (`results/compare/PLAN.md`), which is frozen, still says "the score sheet".

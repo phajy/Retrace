@@ -1,16 +1,18 @@
 # Retrace status record: one entry per result, and one tracer per check.
 #
-# The `status` DVC stage (tools/status_page.py) reads this file and writes results/STATUS.md and docs/index.html.
-# The lights on those pages are computed from the tracers by the rules in docs/METHODOLOGY.md
-# ("Status page and tracers"). Nobody sets a light by hand, and nobody edits the two generated pages.
+# The `status` DVC stage (tools/status_page.py) reads this file and writes results/STATUS.md, docs/index.html and
+# results/SCORESHEET.md. The lights on those pages are computed from the tracers by the rules in docs/METHODOLOGY.md
+# ("Status page and tracers"). Nobody sets a light by hand, and nobody edits the three generated pages.
 #
 # A tracer records one check that was actually run. It names the check (as in docs/METHODOLOGY.md), who ran it,
 # whether they were independent of the explainer, the commit, the outcome for each result, the limits recorded for
 # it, its report and issue, and the md5 checksums of the outputs it checked, copied from dvc.lock at that commit.
 # `python tools/status_page.py --verify-history` checks those checksums against git history.
 #
-# The score sheet (results/SCORESHEET.md) records the same checks in prose. The two must agree; when a check is
-# recorded, update both in the same commit.
+# The score sheet is generated from this file too. Its longer prose is held here: `independence` (the text after
+# "yes" or "no" in its "Independent of the explainer?" column) and `outcome_detail` (its "Outcome" column, which
+# must name each of the tracer's outcomes), and the `mistakes` and `planted` lists. That prose is Markdown, with links
+# relative to results/. Every other path in this file is relative to the repository root.
 
 repository: https://github.com/phajy/Retrace
 
@@ -26,7 +28,7 @@ paper:
 results:
   - id: R1
     title: Lag–frequency spectrum, 0.3–1 vs 1–4 keV
-    published: 'Fig. 3: the soft band lags the hard band by "about 30 s" above about 0.6 mHz'
+    published: 'Fig. 3, the soft band lags the hard band by "about 30 s" above about 0.6 mHz'
     ours:
       text: "{mean:minus1} ± {err:.1f} s, the weighted mean lag of the reliable bins in 0.7–5 mHz; the lag changes sign at {cross:sci1} Hz"
       values:
@@ -46,7 +48,7 @@ results:
 
   - id: R2
     title: Mean lag above 7×10⁻⁴ Hz, 0.5–1 vs 3–7 keV
-    published: "Supplementary Information: −6 ± 18 s"
+    published: "Supplementary Information, −6 ± 18 s"
     computed: null
     outputs: []
 
@@ -54,7 +56,7 @@ results:
     title: Net EPIC-pn exposure after flare filtering
     published: 330 ks net pn exposure
     ours:
-      text: "{gti:.1f} ks"
+      text: "{gti:.1f} ks, with a flare-screen threshold of 0.4 counts/s set before this number was seen"
       values:
         gti: reduction/filter/summary.json:totals/gti_total_ks
     page: results/R3-net-exposure.md
@@ -69,12 +71,18 @@ tracers:
   - id: rerun-2026-11-19-grok
     check: re-run
     date: 2026-11-19
-    by: Grok 4.7 High Fast in Cursor
+    by: Grok 4.7 High Fast in Cursor (AI agent, run by Andy Young)
     short: Grok 4.7
     independent: true
     commit: 9eea9a1
     report: verification/2026-11-19-grok-4.7-high-fast/REPORT.md
     issue: 2
+    independence: >-
+      a different agent and model family, working from a clean clone. Its prompt was drafted by the explainer and is
+      quoted in the report
+    outcome_detail: >-
+      **matches**: `dvc.lock` unchanged; 16 of 16 git-tracked outputs, 10 of 10 raw downloads, 178 of 178 FITS column
+      hashes and 337 of 337 summary values identical
     summary: dvc.lock unchanged; 16 of 16 git-tracked outputs, 10 of 10 raw downloads, 178 of 178 FITS column hashes
       and 337 of 337 summary values identical.
     caveats:
@@ -97,6 +105,11 @@ tracers:
     commit: 9eea9a1
     report: results/checks/issue-1/RESULT.md
     issue: 1
+    independence: the explainer wrote the plan, posted it to the issue before the run, and ran the check
+    outcome_detail: >-
+      **confirmed** by the criteria in the plan: with background subtraction switched off, which leaves the whole
+      background in the light curves (end-of-orbit flares included), no reliable bin moves by more than 0.34σ, and the
+      same 9 bins are reliable. Outside the criteria, two bins that are unreliable in both runs move by more than 1σ
     summary: With background subtraction switched off, which leaves the end-of-orbit flares fully in, no reliable bin
       moves by more than 0.34σ. Criteria posted to the issue before the run.
     results:
@@ -108,19 +121,31 @@ tracers:
   - id: compare-2026-11-20-explainer
     check: compared
     date: 2026-11-20
-    by: the explainer (Claude Opus 5.5 in Claude Code), against F09 Fig. 3 as digitised by Grok 4.7 High Fast in
-      Cursor and Andy Young
+    by: >-
+      the explainer (Claude Opus 5.5 in Claude Code), against F09 Fig. 3 as digitised by Grok 4.7 High Fast in Cursor
+      (vector reading, primary) and Andy Young (WebPlotDigitizer)
     short: explainer
     independent: false
     commit: b5d8b4b
+    commit_note: inputs at `b770923`
     report: results/compare/RESULT.md
+    independence: >-
+      the explainer computed R1, wrote the plan and the comparison code, proposed both amendments and ran it. The
+      independent inputs are the two digitisations, and neither digitiser was blind to our result. A verifier can make
+      it independent by re-running the `compare` stage or re-deriving the comparison from the plan
+    outcome_detail: >-
+      **agrees, with differences**: high-frequency mean z_mean +0.39, and the sign change in the same pair of bins;
+      bins 3 and 9 differ by 1.88 and 1.78 of F09's error bars, beyond our own spread (0.94); the original rule and
+      all sensitivity variants give the same outcome
     summary: Plan fixed before digitising, amended before the comparison was run. The original rule and every
       sensitivity variant give the same outcome.
     caveats:
       - Run by the explainer, who also wrote the plan and the comparison code.
       - Neither digitiser was blind to our result.
     results:
-      R1: {outcome: "agrees, with differences"}
+      R1:
+        outcome: "agrees, with differences"
+        note: Summary numbers agree; 2 of the 8 bins compared are outside our own spread.
     outputs:
       analysis/lags/lag_frequency.csv: 65575e5cfa9b79ea56fae770108f018e
       analysis/lags/summary.json: 269f66aa7da601e95a1c8546fd095f98
@@ -128,13 +153,24 @@ tracers:
 
   - id: rederive-2026-11-20-grok
     check: re-derived
+    check_detail: from the raw archive files
     date: 2026-11-20
-    by: Grok 4.7 High Fast in Cursor
+    by: Grok 4.7 High Fast in Cursor (AI agent, run by Andy Young)
     short: Grok 4.7
     independent: true
     commit: 9cb723d
     report: verification/2026-11-20-grok-4.7/REPORT.md
     issue: 6
+    independence: >-
+      a different model family, in a new session and a clean clone, with the generic prompt (`verification/PROMPT.md`,
+      drafted by the explainer and reviewed by the maintainer). It wrote its own code before opening ours. Limits,
+      from its report: it was not fully blind (a repo-wide search showed some of our numbers before phase 1), and the
+      order of its two phases rests on its reading log, because its commit times are rounded to the minute
+    outcome_detail: >-
+      **R3 matches** (difference 0 s). **R1 differs** under its own criterion, committed before comparing (every
+      reliable bin and the 0.7–5 mHz mean within 0.10 of 1σ): the same 9 bins are reliable, but the bins at 2.61 and
+      3.655 mHz and the mean differ by 0.114, 0.162 and 0.104 of 1σ. The verifier traces this to the gap rule; its
+      labelled second version, using our rule, agrees with our lags to 0.007 s
     summary: Own code written from the written method and the raw archive files. It reports committing that code
       and its criterion before opening our code or outputs.
     caveats:
@@ -160,13 +196,22 @@ tracers:
 
   - id: compare-2026-11-20-grok
     check: compared
+    check_detail: with the verifier's own code written from `results/compare/PLAN.md`
     date: 2026-11-20
-    by: Grok 4.7 High Fast in Cursor (same run), with its own code written from results/compare/PLAN.md
+    by: Grok 4.7 High Fast in Cursor (same run)
     short: Grok 4.7
     independent: true
     commit: 9cb723d
     report: verification/2026-11-20-grok-4.7/REPORT.md
     issue: 6
+    independence: >-
+      the same verifier and run as the re-derivation at `9cb723d`. It read the plan and both digitisations before
+      writing its code, did not open `compare.py`, and opened our `comparison.json` only after running its own. It
+      rebuilt the input spectrum from the raw files, because `dvc repro` was blocked in its session
+    outcome_detail: >-
+      **matches** the committed comparison: agrees, with differences, under Amendment 1, the original rule and the two
+      sensitivity variants it ran; the same two bins (3 and 9) outside our own spread; z_mean +0.391 in both; z_F
+      within 0.001 on the 8 bins that count
     summary: It did not open our comparison code, and opened our comparison output only after running its own.
     caveats:
       - "Not fully blind: before its phase 1 commit, a search of the whole repository showed it some of our numbers
@@ -182,13 +227,32 @@ tracers:
 
   - id: rederive-2026-11-21-gpt56
     check: re-derived
+    check_detail: from the raw archive files
     date: 2026-11-21
-    by: GPT-5.6 Sol High in Cursor
+    by: GPT-5.6 Sol High in Cursor (AI agent, run by Andy Young)
     short: GPT-5.6
     independent: true
     commit: d104bc4
     report: verification/2026-11-21-gpt56sol-solo/REPORT.md
     issue: 8
+    independence: >-
+      a model family different from the explainer's and from the earlier verifiers', in a new session and a clean
+      clone, with the generic prompt (`verification/PROMPT.md`). It wrote its own code before opening ours. Limits,
+      from its report and noted on receipt: (1) a second process, possibly a sub-agent (the maintainer started one
+      agent), wrote into the verifier's first working folder and made its own commit; the verifier moved to a separate
+      worktree at `d104bc4` and repeated phase 1 there; (2) its committed `PHASE1.md` also holds the second process's
+      phase 1 record, with a second criterion (0.05 of 1σ), and its `READING_LOG.md` holds the second process's rows,
+      which show our code being opened before the verifier's phase 1 commit; neither is labelled. The committed code
+      matches the verifier's own record (it uses Stingray with `adjust_bias=True`; the second record says it does not
+      use Stingray), and the reported numbers are within the limits of both criteria (checked by the explainer on
+      receipt); (3) it was not fully blind: files it may read in phase 1 show some of our numbers and the earlier
+      verifier's differences
+    outcome_detail: >-
+      **R1 matches** under its own criterion, committed before comparing (the same bins and reliable flags; every
+      reliable lag within 0.10 of 1σ and every reliable lag error within 1%): the same 9 reliable bins; largest
+      reliable-bin difference 0.057 s, 0.0037 of 1σ; 0.7–5 mHz mean −16.797 ± 3.355 s against −16.789 ± 3.355 s. **R3
+      could not complete**: the files it may read in phase 1 did not say what R3 is; its labelled post-comparison
+      extraction gives 328 593.80 s, the same as ours, and it does not count that
     summary: Own code written from the written method and the raw archive files. It reports committing that code
       and its criterion before opening our code or outputs.
     caveats:
@@ -203,9 +267,145 @@ tracers:
         note: The same 9 reliable bins. The largest reliable-bin difference is 0.057 s, 0.0037 of 1σ.
       R3:
         outcome: could not complete
-        note: The files it could read in phase 1 did not say what R3 is. R3 was defined in the spec afterwards
-          (901e8ed).
+        note: The files it could read in phase 1 did not say what R3 is, so no R3 value was committed before the
+          comparison. Its labelled post-comparison extraction gives the same value as ours (difference 0 s), and it
+          does not count that. R3 was defined in the spec afterwards (901e8ed).
     outputs:
       analysis/lags/lag_frequency.csv: 65575e5cfa9b79ea56fae770108f018e
       analysis/lags/summary.json: 269f66aa7da601e95a1c8546fd095f98
       reduction/filter/summary.json: adca30f2fee3d11f7fcda22e40afec35
+
+# Mistakes caught, in the order they were recorded. Text is Markdown, with links relative to results/.
+mistakes:
+  - date: 2026-11-19
+    what: Venv-generated `.gitignore` (`*`) would have excluded the whole project from git
+    caught_by: explainer (Claude)
+    how: inspected before `git init`
+    fixed_in: session 1
+  - date: 2026-11-19
+    what: Red-noise self-test was too strict (the method has a real ~8% leakage bias)
+    caught_by: explainer (Claude)
+    how: stage failed; diagnosed with white vs red noise
+    fixed_in: session 1 (see [`LOG.md`](../docs/LOG.md))
+  - date: 2026-11-19
+    what: Analytic lag errors invalid at the coherence noise floor
+    caught_by: explainer (Claude)
+    how: inspection of first results
+    fixed_in: session 1 (A-13, post hoc)
+  - date: 2026-11-19
+    what: >-
+      Reference FITS column hashes were inside a DVC-only folder, so a verifier on a fresh clone had nothing to
+      compare against; light-curve FITS had no hashes
+    caught_by: explainer (Claude)
+    how: noticed while writing the verifier's instructions
+    fixed_in: session 1 (`tools/fits_hashes.py`; hashes now in git)
+  - date: 2026-11-20
+    what: >-
+      The plan, EXPLAIN, A-19, README, R1 page and a commit message said Amendment 1 was made before any digitising;
+      both digitisations had been committed first
+    caught_by: explainer (Claude)
+    how: compared commit times when the digitise branches arrived
+    fixed_in: '`fb41879`'
+  - date: 2026-11-20
+    what: >-
+      The comparison was listed in the score sheet's "Verifications" table, which overstated its independence (it was
+      run by the explainer). Its row was also cut off from the table by a blank line, so GitHub did not show it as
+      part of the table
+    caught_by: >-
+      the maintainer (Andy Young) asked whether it should count as verification; the explainer agreed it should not,
+      and found the blank line while fixing the table
+    how: discussion after the run
+    fixed_in: '`Checks run` table with an "Independent of the explainer?" column'
+  - date: 2026-11-20
+    what: >-
+      Three values on the comparison result page were rounded from already-rounded printouts (off by 0.1 in the last
+      digit)
+    caught_by: explainer (Claude)
+    how: script check of the page against `comparison.json` before committing
+    fixed_in: before commit
+  - date: 2026-11-19
+    what: >-
+      `analysis/lags/lag_frequency.csv` mixes line endings (`\n` on the comment lines, `\r\n` on the CSV rows).
+      Cosmetic: no number is affected
+    caught_by: verifier (Grok 4.7 High Fast in Cursor)
+    how: byte-level check of the file during the re-run ([#2](https://github.com/phajy/Retrace/issues/2))
+    fixed_in: not yet (with the next change to the lags stage, because the fix changes the file's checksum)
+  - date: 2026-11-20
+    what: >-
+      The lags `EXPLAIN.md` and A-10 do not say which time bins are gaps. The code interpolates every 10 s bin that is
+      only partly exposed (`FRACEXP < 1`). The record says only "gaps ≤ 200 s", with bin counts that a reader can take
+      as a result rather than as the rule. A re-derivation that keeps partly exposed bins gets R1 lags that differ by
+      0.10–0.16σ in two reliable bins
+    caught_by: verifier (Grok 4.7 High Fast in Cursor)
+    how: >-
+      re-derivation from the written method ([report](../verification/2026-11-20-grok-4.7/REPORT.md),
+      [#6](https://github.com/phajy/Retrace/issues/6)); the explainer confirmed the rule in `analysis/lags/lags.py`
+      (`choose_segments`, `main`)
+    fixed_in: '2026-11-21: stated in the lags `EXPLAIN.md` and A-10. No code or number changed'
+  - date: 2026-11-20
+    what: >-
+      The lags `EXPLAIN.md` and a code comment say each band's Poisson level is the summed per-bin variance. The code
+      uses the mean variance of the fully exposed bins times the number of bins: a change of about 10⁻³ in the noise
+      level (the verifier's estimate), and no lag moves
+    caught_by: verifier (Grok 4.7 High Fast in Cursor)
+    how: re-derivation; the explainer confirmed it in `lags.py` (`main`)
+    fixed_in: >-
+      2026-11-21: corrected in the lags `EXPLAIN.md`, with the measured difference (3.6–3.8×10⁻⁴). The code comment in
+      `lags.py` is corrected with the next change to the lags stage
+  - date: 2026-11-20
+    what: >-
+      The record does not give the first frequency-bin edge (the code uses 10⁻⁵ × (1 − 10⁻⁹) Hz) or say that a last,
+      incomplete bin is kept. No reliable lag moves
+    caught_by: verifier (Grok 4.7 High Fast in Cursor)
+    how: re-derivation; the explainer confirmed it in `lags.py` (`bin_spectra`)
+    fixed_in: '2026-11-21: stated in the lags `EXPLAIN.md`'
+  - date: 2026-11-21
+    what: >-
+      Nothing a re-derivation may read before comparing says what R3 is. Its definition was only in the score sheet
+      and in the "Results" section of the filter `EXPLAIN.md`, which phase 1 skips. So a verifier that follows the
+      reading rules cannot re-derive R3
+    caught_by: verifier (GPT-5.6 Sol High in Cursor)
+    how: >-
+      re-derivation ([report](../verification/2026-11-21-gpt56sol-solo/REPORT.md),
+      [#8](https://github.com/phajy/Retrace/issues/8)); the explainer confirmed that the allowed files define no
+      result ID
+    fixed_in: >-
+      2026-11-21: result IDs R1–R3 defined, with F09's values only, in the spec (`docs/pilot-1h0707-lags.md`, "Result
+      IDs"); R3 also named in the filter `EXPLAIN.md` method
+  - date: 2026-11-21
+    what: >-
+      The lags `EXPLAIN.md` says the intrinsic coherence uses the "bias term from Ingram 2019". Stingray uses Ingram's
+      formula for the bias term but, with its default `adjust_bias=False`, does not iterate it, and our code keeps
+      that default. The verifier read the wording as the iterated version. Iterating it changes a reliable bin's
+      coherence by up to 0.005; no lag, lag error or reliable flag moves
+    caught_by: verifier (GPT-5.6 Sol High in Cursor)
+    how: >-
+      re-derivation ([report](../verification/2026-11-21-gpt56sol-solo/REPORT.md),
+      [#8](https://github.com/phajy/Retrace/issues/8)); the explainer confirmed it in `lags.py` and in Stingray
+      2.3.2's source
+    fixed_in: '2026-11-21: stated in the lags `EXPLAIN.md`. No code or number changed'
+  - date: 2026-11-21
+    what: >-
+      Four details the record did not give: the upper energy limits of the centroid and flare-screen selections (both
+      ends included), which events the sky↔RAW fit uses (FLAG == 0 events on CCD 4, every k-th with k = ⌊N/300 000⌋),
+      the flare-rate denominator (the part of each 100 s bin inside the standard GTIs), and that the last partial 10 s
+      light-curve bin is dropped. Together they change a few events per region; the selected windows and R3 do not
+      change
+    caught_by: verifier (GPT-5.6 Sol High in Cursor)
+    how: >-
+      re-derivation ([report](../verification/2026-11-21-gpt56sol-solo/REPORT.md),
+      [#8](https://github.com/phajy/Retrace/issues/8)); the explainer confirmed each in `filter.py` and
+      `lightcurves.py`
+    fixed_in: '2026-11-21: stated in the filter and light-curve `EXPLAIN.md` files. No code or number changed'
+  - date: 2026-11-21
+    what: >-
+      The R1 page's concern 6 said the gap rule "is not in the written record" while saying in the same paragraph that
+      it had been added
+    caught_by: verifier (GPT-5.6 Sol High in Cursor)
+    how: >-
+      re-derivation ([report](../verification/2026-11-21-gpt56sol-solo/REPORT.md),
+      [#8](https://github.com/phajy/Retrace/issues/8))
+    fixed_in: '2026-11-21: reworded'
+
+# Planted-mistake tests, recorded only after the verifier has reported (docs/METHODOLOGY.md).
+planted: []

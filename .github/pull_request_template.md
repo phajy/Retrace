@@ -9,4 +9,4 @@
 - [ ] The `EXPLAIN.md` of each changed stage says what changed, why, and which checks were run
 - [ ] Nothing was tuned to match the published values
 - [ ] Failed attempts are recorded in `docs/LOG.md`
-- [ ] The score sheet changes only for checks that were actually run, and names them
+- [ ] `results/status.yaml` (and so the score sheet) changes only for checks that were actually run, and names them

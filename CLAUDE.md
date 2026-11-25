@@ -47,18 +47,19 @@ analysis was done is not published information. Use it only as an explicit assum
   Don't copy published figures or paper text into the repo; cite them (digitised values with a reference are fine).
 
 ## Checking workflow (full description: `docs/METHODOLOGY.md`)
-- Results have IDs (R1, R2, …), a page in `results/` and a row in `results/SCORESHEET.md`. Use the check
-  names from the methodology (re-run, re-derived, compared). Change the score sheet only for checks that
-  were actually run, and name them.
+- Results have IDs (R1, R2, …), a page in `results/` and an entry in `results/status.yaml`. Use the check
+  names from the methodology (re-run, re-derived, compared). Add a tracer only for checks that were actually run,
+  and name them.
 - Result pages quote numbers copied by hand, with the output checksums they came from. Whenever outputs
   change, update the page and its provenance line.
 - Check requests, questions and verification reports are GitHub issues (forms in `.github/ISSUE_TEMPLATE/`,
   labels in `.github/labels.sh`). Answer with a commit hash, numbers and a link to a committed figure.
   Post to GitHub only with Andy's go-ahead.
 - Plots shown on GitHub pages come from the `figures` DVC stage (`results/figures/`); never copy them by hand.
-- Every check that is run gets a tracer in `results/status.yaml`, in the same commit as its score-sheet row, with the
-  output md5s from `dvc.lock` at the checked commit (`python tools/status_page.py --verify-history` checks them).
-  The `status` stage generates `results/STATUS.md` and `docs/index.html`; never edit those or set a light by hand.
+- Every check that is run gets a tracer in `results/status.yaml`, with the output md5s from `dvc.lock` at the checked
+  commit (`python tools/status_page.py --verify-history` checks them). Mistakes caught go in its `mistakes` list.
+  The `status` stage generates `results/STATUS.md`, `docs/index.html` and `results/SCORESHEET.md`; never edit those
+  or set a light by hand. Run it with the venv active (`source bin/activate && dvc repro status`).
 - A verifier works from a clean clone and the written record only, never from an explainer's session.
 - The score sheet records who ran each check and whether they were independent of the explainer. Checks the
   explainer runs, comparisons with the paper included, never count as verification.

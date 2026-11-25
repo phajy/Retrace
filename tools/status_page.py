@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Generate the Retrace status pages from results/status.yaml.
+"""Generate the Retrace status pages and the score sheet from results/status.yaml.
 
-Writes results/STATUS.md (rendered by GitHub inside the repository) and docs/index.html (a self-contained page for
-GitHub Pages). The lights are computed from the tracers by the rules in docs/METHODOLOGY.md ("Status page and
-tracers"); this script is the only place they are set.
+Writes results/STATUS.md (rendered by GitHub inside the repository), docs/index.html (a self-contained page for
+GitHub Pages) and results/SCORESHEET.md (every check and every mistake caught, in full). The lights are computed from
+the tracers by the rules in docs/METHODOLOGY.md ("Status page and tracers"); this script is the only place they are
+set.
 
-    python tools/status_page.py                    # write both pages (the `status` DVC stage runs this)
+    python tools/status_page.py                    # write the three pages (the `status` DVC stage runs this)
     python tools/status_page.py --verify-history   # also check every tracer's checksums against git history
 
 A tracer is stale when an output it checked no longer has the md5 it recorded. Stale tracers stop counting.
@@ -27,6 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATUS_YAML = "results/status.yaml"
 OUT_MD = "results/STATUS.md"
 OUT_HTML = "docs/index.html"
+OUT_SHEET = "results/SCORESHEET.md"
 RULES_ANCHOR = "docs/METHODOLOGY.md#status-page-and-tracers"
 
 CHECKS = ("re-run", "re-derived", "compared", "challenge")
@@ -109,7 +111,8 @@ def validate(record):
     seen = set()
     for t in record["tracers"]:
         where = f"tracer {t.get('id')}"
-        for key in ("id", "check", "date", "by", "short", "independent", "commit", "results", "outputs"):
+        for key in ("id", "check", "date", "by", "short", "independent", "commit", "results", "outputs",
+                    "independence", "outcome_detail"):
             if key not in t:
                 raise Problem(f"{where}: missing '{key}'")
         if t["id"] in seen:
@@ -133,6 +136,8 @@ def validate(record):
                 allowed = CHECK_OUTCOMES
             if out not in allowed:
                 raise Problem(f"{where}: outcome '{out}' for {rid} is not one of {allowed}")
+            if out.lower() not in t["outcome_detail"].lower():
+                raise Problem(f"{where}: outcome_detail does not name the outcome '{out}' for {rid}")
             missing = [p for p in by_id[rid].get("outputs", []) if p not in t["outputs"]]
             if missing:
                 raise Problem(f"{where}: covers {rid} but records no checksum for {missing}")
@@ -141,6 +146,16 @@ def validate(record):
                 raise Problem(f"{where}: '{p}' needs a full md5")
     if len(set(ids)) != len(ids):
         raise Problem("duplicate result id")
+    for name, keys in (("mistakes", ("date", "what", "caught_by", "how", "fixed_in")),
+                       ("planted", ("date", "error", "verifier", "caught", "notes"))):
+        if not isinstance(record.get(name), list):
+            raise Problem(f"'{name}' must be a list (it may be empty)")
+        for i, item in enumerate(record[name]):
+            missing = [k for k in keys if k not in item]
+            if missing:
+                raise Problem(f"{name} entry {i + 1}: missing {missing}")
+            if not isinstance(item["date"], dt.date):
+                raise Problem(f"{name} entry {i + 1}: date must be YYYY-MM-DD")
 
     with open(path("dvc.yaml")) as f:
         stage = yaml.safe_load(f)["stages"].get("status")
@@ -216,7 +231,7 @@ def evaluate(record):
             paper = "not compared"
 
         status[rid] = {
-            "level": level, "caveats": caveats, "stale": [t for t in mine if t["_stale"][rid]],
+            "level": level, "caveats": caveats, "stale": [t for t in mine if t["_stale"][rid]], "deciding": deciding,
             "paper": paper, "paper_note": paper_note, "paper_checked": paper_checked, "paper_stale": paper_stale,
             "tracers": sorted(mine, key=lambda t: (t["date"], order[t["id"]]), reverse=True),
             "ours": render_ours(r.get("ours")),
@@ -262,7 +277,8 @@ def write_md(record, status, current):
         "Each light is computed from *tracers*, the records of individual checks, by fixed "
         f"[rules]({md_link(RULES_ANCHOR)}). The lights say how far a result has been checked, not whether it is right. "
         f"Last check recorded: {max(t['date'] for t in record['tracers']).isoformat()}. "
-        "A [web version](https://phajy.github.io/Retrace/) is generated from the same record.",
+        "A [web version](https://phajy.github.io/Retrace/) and the [score sheet](SCORESHEET.md), which lists every "
+        "check and every mistake caught in full, are generated from the same record.",
         "",
         "| Result | How far it has been checked | Against the paper |",
         "|---|---|---|",
@@ -345,6 +361,153 @@ def md_tracer(t, rid, repo):
     if stale:
         lines.append(f"  * ⏳ Stale: {', '.join(stale)} changed since this check.")
     return lines
+
+
+# ---------------------------------------------------------------- Markdown (results/SCORESHEET.md)
+
+def cell(text):
+    """Table-cell safe: one line, no bare pipes."""
+    return " ".join(str(text).split()).replace("|", "\\|")
+
+
+def sheet_links(t, repo):
+    links = []
+    if t.get("report"):
+        label = "result" if os.path.basename(t["report"]) == "RESULT.md" else "report"
+        links.append(f"[{label}]({md_link(t['report'])})")
+    if t.get("issue"):
+        links.append(f"[#{t['issue']}]({repo}/issues/{t['issue']})")
+    return links
+
+
+def sheet_entry(t, rid, repo):
+    """One check of one result, for a cell of the Results table."""
+    res = t["results"][rid]
+    who = f"{t['date'].isoformat()}, {t['short']}, {'independent' if t['independent'] else 'not independent'}"
+    links = sheet_links(t, repo)
+    out = [f"**{res['outcome']}** at `{t['commit']}` ({who}" + (f"; {', '.join(links)}" if links else "") + ")."]
+    if res.get("criterion"):
+        out.append(f"Criterion: {res['criterion']}.")
+    if res.get("note"):
+        out.append(res["note"])
+    cav = t.get("caveats", []) + res.get("caveats", [])
+    if cav:
+        out.append("Limits: " + " ".join(cav))
+    if t["_stale"][rid]:
+        out.append(f"⏳ Stale: {', '.join(t['_stale'][rid])} changed since this check.")
+    return " ".join(out)
+
+
+def sheet_column(r, check, s, order, repo):
+    """The Results-table cell for one kind of check: the check that sets the light first (if any), then the rest."""
+    rid = r["id"]
+    mine = [t for t in s["tracers"] if t["check"] == check]
+    if not mine:
+        if check == "compared" and (r.get("comparison") or {}).get("only"):
+            return "comparison only: " + r["comparison"]["only"]
+        return "—"
+    key = lambda t: (t["date"], order[t["id"]])
+    first = s["deciding"].get(check) or (min(mine, key=key) if check == "compared" else max(mine, key=key))
+    parts = [sheet_entry(first, rid, repo)]
+    for t in sorted((t for t in mine if t is not first), key=key):
+        label = "Earlier" if t["date"] < first["date"] else "Later" if t["date"] > first["date"] else "Also"
+        parts.append(f"{label}: {sheet_entry(t, rid, repo)}")
+    return "<br>".join(parts)
+
+
+def sheet_challenges(r, s, repo):
+    out = []
+    for t in sorted((t for t in s["tracers"] if t["check"] == "challenge"), key=lambda t: t["date"]):
+        res = t["results"][r["id"]]
+        title = t.get("title") or "challenge"
+        if t.get("issue"):
+            title = re.sub(rf"^#{t['issue']}\b", f"[#{t['issue']}]({repo}/issues/{t['issue']})", title)
+        links = [l for l in sheet_links(t, repo) if not l.startswith("[#")]
+        out.append(f"{title}: **{res['outcome']}** ({t['date'].isoformat()}, {t['short']}, "
+                   f"{'independent' if t['independent'] else 'not independent'}"
+                   + (f"; {', '.join(links)}" if links else "") + ")")
+    return "<br>".join(out) if out else "—"
+
+
+def write_sheet(record, status):
+    repo, paper = record["repository"], record["paper"]
+    order = {t["id"]: i for i, t in enumerate(record["tracers"])}
+    L = [
+        "<!-- Generated by tools/status_page.py from results/status.yaml. Do not edit; run `dvc repro status`. -->",
+        "# Score sheet",
+        "",
+        "Which results have been checked, by which check, by whom, and which mistakes were caught.",
+        f"The checks are defined in [How Retrace works]({md_link('docs/METHODOLOGY.md#levels-of-checking')}).",
+        "An entry changes only when a named check has actually been run, and the commit that changes it says which.",
+        "Every check records who ran it and whether they were independent of the explainer. Only checks by someone "
+        "other than the explainer count as verification. A result whose re-run and re-derivation have both matched is "
+        f"called *reproduced* ([what it means]({md_link('docs/METHODOLOGY.md#levels-of-checking')})); its comparison "
+        "with the publication is reported next to it.",
+        "",
+        "This page is generated from [`status.yaml`](status.yaml), where each check is recorded as a *tracer*, by the "
+        "same script as the [status page](STATUS.md), so the two cannot disagree. To record a check, add its tracer "
+        "there; never edit this page.",
+        "",
+        "## Results",
+        "In each column, the check that sets the result's light comes first "
+        f"([rules]({md_link(RULES_ANCHOR)})). *Earlier*, *Later* and *Also* (same day) mark the other checks of "
+        "that kind. Limits are the caveats recorded for a check.",
+        "",
+        "| ID | Result (published value) | Explainer | Re-run | Re-derived | Compared | Challenges |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for r in record["results"]:
+        s = status[r["id"]]
+        rid = f"[{r['id']}]({md_link(r['page'])})" if r.get("page") else r["id"]
+        if r.get("computed"):
+            c = r["computed"]
+            explainer = f"computed {c['date'].isoformat()}, at `{c['commit']}`" + (f": {s['ours']}" if s["ours"] else "")
+        else:
+            explainer = "not started"
+        row = [rid, f"{r['title']} ({paper['short']}: {r['published']})", explainer]
+        row += [sheet_column(r, c, s, order, repo) for c in ("re-run", "re-derived", "compared")]
+        row.append(sheet_challenges(r, s, repo))
+        L.append("| " + " | ".join(cell(x) for x in row) + " |")
+    L += ["", f"{paper['short']} = {paper['authors']}, {paper['journal']} (arXiv:{paper['arxiv']}).", ""]
+
+    L += ["## Checks run",
+          "One row per tracer, in the order recorded.",
+          "",
+          "| Date | Result | Check | Run by (human, or model and tool) | Independent of the explainer? | Commit | Outcome "
+          "| Report |",
+          "|---|---|---|---|---|---|---|---|"]
+    for t in record["tracers"]:
+        check = t["check"] + (f", {t['check_detail']}" if t.get("check_detail") else "")
+        indep = f"**{'yes' if t['independent'] else 'no'}**: {t['independence']}"
+        commit = f"`{t['commit']}`" + (f" ({t['commit_note']})" if t.get("commit_note") else "")
+        outcome = t["outcome_detail"]
+        stale = [rid for rid, files in t["_stale"].items() if files]
+        if stale:
+            outcome += f". ⏳ Stale for {', '.join(stale)}: an output it checked has changed since"
+        row = [t["date"].isoformat(), ", ".join(t["results"]), check, t["by"], indep, commit, outcome,
+               ", ".join(sheet_links(t, repo)) or "—"]
+        L.append("| " + " | ".join(cell(x) for x in row) + " |")
+
+    L += ["", "## Mistakes caught", "In the order they were recorded.", "",
+          "| Date | What | Caught by | How | Fixed in |", "|---|---|---|---|---|"]
+    for m in record["mistakes"]:
+        row = [m["date"].isoformat(), m["what"], m["caught_by"], m["how"], m["fixed_in"]]
+        L.append("| " + " | ".join(cell(x) for x in row) + " |")
+
+    L += ["", "## Planted-mistake tests",
+          "Deliberate errors introduced to test whether verifiers catch them (see",
+          f"[Independence and its limits]({md_link('docs/METHODOLOGY.md#independence-and-its-limits')})). "
+          "Recorded here only after the verifier has reported.",
+          "", "| Date | Planted error | Verifier | Caught? | Notes |", "|---|---|---|---|---|"]
+    for m in record["planted"]:
+        row = [m["date"].isoformat(), m["error"], m["verifier"], m["caught"], m["notes"]]
+        L.append("| " + " | ".join(cell(x) for x in row) + " |")
+    if not record["planted"]:
+        L.append("| — | — | — | — | — |")
+    L += ["", "Source: [`results/status.yaml`](status.yaml). Generator: "
+              "[`tools/status_page.py`](../tools/status_page.py). Text and data: CC BY 4.0.", ""]
+    with open(path(OUT_SHEET), "w") as f:
+        f.write("\n".join(L))
 
 
 # ---------------------------------------------------------------- HTML (docs/index.html)
@@ -471,6 +634,7 @@ def write_html(record, status, current):
         authors=e(paper["authors"]), title=e(paper["title"]), journal=e(paper["journal"]),
         arxiv=e(paper["arxiv"]), subject=e(paper["subject"]), repo=e(repo), last=last,
         rules=e(blob(RULES_ANCHOR)), status_yaml=e(blob(STATUS_YAML)), status_md=e(blob(OUT_MD)),
+        scoresheet=e(blob(OUT_SHEET)),
         tiles="".join(tiles), sections="".join(sections), legend=legend, checksums=checksums,
         brand=svg("ok", "brand-i"))
     with open(path(OUT_HTML), "w") as f:
@@ -603,7 +767,8 @@ footer ul {{ list-style: none; padding: 0; margin: 8px 0 12px; display: grid; ga
 </main>
 <footer><div class="wrap">
   Generated from <a href="{status_yaml}">results/status.yaml</a> by <code>tools/status_page.py</code>
-  (also as <a href="{status_md}">Markdown</a>). Output checksums now:
+  (also as <a href="{status_md}">Markdown</a>). The <a href="{scoresheet}">score sheet</a> lists every check and
+  every mistake caught in full. Output checksums now:
   <ul>{checksums}</ul>
   Text and data CC BY 4.0. Software MIT.
 </div></footer>
@@ -651,6 +816,7 @@ def main():
         sys.exit(f"status.yaml: {exc}")
     write_md(record, status, current)
     write_html(record, status, current)
+    write_sheet(record, status)
     for r in record["results"]:
         s = status[r["id"]]
         print(f"{r['id']}: {s['level']}{' (with caveats)' if s['caveats'] else ''}; paper: {s['paper']}"
