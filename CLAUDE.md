@@ -51,15 +51,16 @@ analysis was done is not published information. Use it only as an explicit assum
   names from the methodology (re-run, re-derived, compared). Add a tracer only for checks that were actually run,
   and name them.
 - Result pages quote numbers copied by hand, with the output checksums they came from. Whenever outputs
-  change, update the page and its provenance line.
+  change, update the page and its provenance line. The block between a result page's status markers (its lights and
+  check table) is generated; after editing a page's prose, run `dvc repro status` so that `dvc.lock` records it.
 - Check requests, questions and verification reports are GitHub issues (forms in `.github/ISSUE_TEMPLATE/`,
   labels in `.github/labels.sh`). Answer with a commit hash, numbers and a link to a committed figure.
   Post to GitHub only with Andy's go-ahead.
 - Plots shown on GitHub pages come from the `figures` DVC stage (`results/figures/`); never copy them by hand.
 - Every check that is run gets a tracer in `results/status.yaml`, with the output md5s from `dvc.lock` at the checked
   commit (`python tools/status_page.py --verify-history` checks them). Mistakes caught go in its `mistakes` list.
-  The `status` stage generates `results/STATUS.md`, `docs/index.html` and `results/SCORESHEET.md`; never edit those
-  or set a light by hand. Run it with the venv active (`source bin/activate && dvc repro status`).
+  The `status` stage generates `results/STATUS.md`, `docs/index.html`, `results/SCORESHEET.md` and the status block on
+  each result page; never edit those or set a light by hand. Run it with the venv active (`source bin/activate && dvc repro status`).
 - A verifier works from a clean clone and the written record only, never from an explainer's session.
 - The score sheet records who ran each check and whether they were independent of the explainer. Checks the
   explainer runs, comparisons with the paper included, never count as verification.

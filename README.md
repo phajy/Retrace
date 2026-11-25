@@ -115,7 +115,7 @@ All open issues: <https://github.com/phajy/Retrace/issues>
 | 4 lags | Cross-spectrum, lag vs frequency, coherence, self-tests | [EXPLAIN](analysis/lags/EXPLAIN.md) | baseline done; sensitivity tests pending |
 | figures | Copies diagnostic plots into [`results/figures/`](results/figures) so GitHub can show them | `dvc.yaml` | done |
 | 5 compare | Comparison with digitised Fig. 3 points | [PLAN](results/compare/PLAN.md), [EXPLAIN](results/compare/EXPLAIN.md) | **done**: agrees, with differences ([result](results/compare/RESULT.md)) |
-| status | Status pages ([`results/STATUS.md`](results/STATUS.md), `docs/index.html`) and the [score sheet](results/SCORESHEET.md), generated from the tracers in [`results/status.yaml`](results/status.yaml) | [rules](docs/METHODOLOGY.md#status-page-and-tracers) | done |
+| status | Status pages ([`results/STATUS.md`](results/STATUS.md), `docs/index.html`), the [score sheet](results/SCORESHEET.md) and the status block on each result page, generated from the tracers in [`results/status.yaml`](results/status.yaml) | [rules](docs/METHODOLOGY.md#status-page-and-tracers) | done |
 | 6 report | Summary of what was and was not reproduced | — | not started |
 
 ## Reproduce it yourself

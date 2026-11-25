@@ -547,3 +547,27 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
   failed with "command not found", after DVC had removed the old outputs; the second run restored them).
 * Not changed: the result pages keep their hand-written check tables, and the comparison plan
   (`results/compare/PLAN.md`), which is frozen, still says "the score sheet".
+
+**Session 1 continued, 2026-11-25 (UTC): the result pages' check tables generated**
+* The maintainer agreed to generate the check tables on the R1 and R3 pages from `status.yaml` too. Each page now has
+  one block between status markers, rewritten by the `status` stage: the two lights (the same as on the status page),
+  and the check table, built like the score sheet's "Results" cells with each tracer's summary added. The rest of each
+  page is still written by hand.
+* The two pages are outputs of the `status` stage with `cache: false` and `persist: true`, so DVC never deletes them
+  before a run (the script refuses to run without those settings, and if a page lacks exactly one block). Tested:
+  a hand edit to a page's prose shows in `dvc status` as a modified output, and `dvc repro status` keeps the edit and
+  restores the block; a hand edit inside the block is overwritten. So editing a page's prose needs `dvc repro status`
+  before committing.
+* The bold labels "R1 reproduced: …" and "R3 reproduced: …" set a level by hand, so they were removed; the generated
+  lights now say it, by rule. The rest of those paragraphs (what "reproduced" means, and how each result compares
+  with F09) stays. Numbers in the edited R3 paragraph checked by script against `reduction/filter/summary.json`
+  (328.6 ks, 1.4 ks below 330 ks); "2 of the 8 bins" against `results/compare/comparison.json`.
+* Compared with the old hand-written tables, every fragment missing from the new blocks is a rewording ("matched" is
+  now "matches", short model names) or now comes from the tracer's fields. To keep the details, three notes in
+  `status.yaml` were extended from the old page tables and checked against the reports (GPT-5.6 on R1: the same 25
+  bins, and the 0.7–5 mHz means; Grok 4.7 on R3: its value, 328 593.8048570752 s; the explainer's comparison: what
+  agrees and what differs), the comparison tracer links its plan, and a criterion is labelled as the verifier's own.
+  The "concern 6" pointer on the R1 page was not kept. No light changed.
+* Output is the same on a second run; all 103 relative links in the generated files and the two pages resolve;
+  `--verify-history` 0 failures; `dvc status` clean.
+* Still hand-written: the README's "reproduced" paragraphs for R1 and R3, which state the levels in prose.

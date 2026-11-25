@@ -30,7 +30,7 @@ Caveats on the checks that set the light:
 Tracers, newest first:
 
 * <a id="rederive-2026-11-21-gpt56"></a>✅ **re-derived** · GPT-5.6 · 2026-11-21 · [`d104bc4`](https://github.com/phajy/Retrace/commit/d104bc4) · **matches** · independent · [report](../verification/2026-11-21-gpt56sol-solo/REPORT.md) · [#8](https://github.com/phajy/Retrace/issues/8)
-  Run by GPT-5.6 Sol High in Cursor (AI agent, run by Andy Young). Criterion: the same bins and reliable flags; every reliable lag within 0.10 of 1σ and every reliable lag error within 1%. The same 9 reliable bins. The largest reliable-bin difference is 0.057 s, 0.0037 of 1σ. Own code written from the written method and the raw archive files. It reports committing that code and its criterion before opening our code or outputs.
+  Run by GPT-5.6 Sol High in Cursor (AI agent, run by Andy Young). Criterion: the same bins and reliable flags; every reliable lag within 0.10 of 1σ and every reliable lag error within 1%. The same 25 bins and the same 9 reliable bins. The largest reliable-bin difference is 0.057 s, 0.0037 of 1σ; the 0.7–5 mHz mean is −16.797 ± 3.355 s against our −16.789 ± 3.355 s. Own code written from the written method and the raw archive files. It reports committing that code and its criterion before opening our code or outputs.
   * ⚠️ A second process, possibly a sub-agent, wrote into its first working folder. Its committed phase 1 files include that process's unlabelled record and reading-log rows.
   * ⚠️ Not fully blind: files it could read in phase 1 show some of our numbers.
 * <a id="compare-2026-11-20-grok"></a>✅ **compared** · Grok 4.7 · 2026-11-20 · [`9cb723d`](https://github.com/phajy/Retrace/commit/9cb723d) · **matches** · independent · [report](../verification/2026-11-20-grok-4.7/REPORT.md) · [#6](https://github.com/phajy/Retrace/issues/6)
@@ -41,7 +41,7 @@ Tracers, newest first:
   * ⚠️ Not fully blind: before its phase 1 commit, a search of the whole repository showed it some of our numbers, including the net exposure.
   * ⚠️ The order of its two phases rests on its reading log, because its commit times are rounded to the minute.
 * <a id="compare-2026-11-20-explainer"></a>🟡 **compared** · explainer · 2026-11-20 · [`b5d8b4b`](https://github.com/phajy/Retrace/commit/b5d8b4b) · **agrees, with differences** · not independent · [report](compare/RESULT.md)
-  Run by the explainer (Claude Opus 5.5 in Claude Code), against F09 Fig. 3 as digitised by Grok 4.7 High Fast in Cursor (vector reading, primary) and Andy Young (WebPlotDigitizer). Summary numbers agree; 2 of the 8 bins compared are outside our own spread. Plan fixed before digitising, amended before the comparison was run. The original rule and every sensitivity variant give the same outcome.
+  Run by the explainer (Claude Opus 5.5 in Claude Code), against F09 Fig. 3 as digitised by Grok 4.7 High Fast in Cursor (vector reading, primary) and Andy Young (WebPlotDigitizer). The high-frequency mean lag and the frequency where the lag changes sign agree with F09. In 2 of the 8 bins that count, the difference (1.8–1.9 of F09's error bars) is larger than our own binning and segmentation variants produce. Plan fixed before digitising, amended before the comparison was run. The original rule and every sensitivity variant give the same outcome.
   * ⚠️ Run by the explainer, who also wrote the plan and the comparison code.
   * ⚠️ Neither digitiser was blind to our result.
 * <a id="challenge-1"></a>✅ **#1 background flares** · explainer · 2026-11-19 · [`9eea9a1`](https://github.com/phajy/Retrace/commit/9eea9a1) · **confirmed** · not independent · [report](checks/issue-1/RESULT.md) · [#1](https://github.com/phajy/Retrace/issues/1)
@@ -82,7 +82,7 @@ Tracers, newest first:
   * ⚠️ A second process, possibly a sub-agent, wrote into its first working folder. Its committed phase 1 files include that process's unlabelled record and reading-log rows.
   * ⚠️ Not fully blind: files it could read in phase 1 show some of our numbers.
 * <a id="rederive-2026-11-20-grok"></a>✅ **re-derived** · Grok 4.7 · 2026-11-20 · [`9cb723d`](https://github.com/phajy/Retrace/commit/9cb723d) · **matches** · independent · [report](../verification/2026-11-20-grok-4.7/REPORT.md) · [#6](https://github.com/phajy/Retrace/issues/6)
-  Run by Grok 4.7 High Fast in Cursor (AI agent, run by Andy Young). Criterion: a difference of at most 100 s. Difference 0 s. Own code written from the written method and the raw archive files. It reports committing that code and its criterion before opening our code or outputs.
+  Run by Grok 4.7 High Fast in Cursor (AI agent, run by Andy Young). Criterion: a difference of at most 100 s. Its value is 328 593.8048570752 s, the same as ours (difference 0 s). Own code written from the written method and the raw archive files. It reports committing that code and its criterion before opening our code or outputs.
   * ⚠️ Not fully blind: before its phase 1 commit, a search of the whole repository showed it some of our numbers, including the net exposure.
   * ⚠️ The order of its two phases rests on its reading log, because its commit times are rounded to the minute.
   * ⚠️ It chose the definition of R3 itself, because no file it could read in phase 1 defined R3 at this commit.

@@ -120,7 +120,7 @@ The lights say how far a result has been checked, not whether it is right: none 
 method is right. Trust is not counted. Two re-runs are not worth one re-derivation, so a light depends on which kinds
 of check matched, not on how many tracers there are. Every light carries a word and an icon as well as a colour.
 The [score sheet](../results/SCORESHEET.md) is generated from the same record, including each check's longer prose,
-so the two cannot disagree.
+and so is the block of lights and checks at the top of each result page, so none of them can disagree.
 Agreed on 2026-11-25 ([`LOG.md`](LOG.md)).
 
 ## Challenging a result: the check-request lifecycle

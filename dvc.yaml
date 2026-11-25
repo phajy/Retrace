@@ -161,7 +161,9 @@ stages:
   # status: the status pages and the score sheet. The lights are computed from the tracers in results/status.yaml by
   # the rules in docs/METHODOLOGY.md ("Status page and tracers"). A tracer is stale when an output it checked has
   # changed, so every output a tracer records is a dependency here (the script refuses to run if one is missing).
-  # Never edit the three pages by hand.
+  # Never edit the three pages by hand. The result pages are hand-written apart from the block between their status
+  # markers, which this stage rewrites; `persist: true` stops DVC from deleting them before a run (the script refuses
+  # to run without it). Editing a result page's prose therefore needs `dvc repro status` before committing.
   status:
     cmd: python tools/status_page.py
     deps:
@@ -178,3 +180,9 @@ stages:
           cache: false
       - results/SCORESHEET.md:
           cache: false
+      - results/R1-lag-frequency.md:
+          cache: false
+          persist: true
+      - results/R3-net-exposure.md:
+          cache: false
+          persist: true

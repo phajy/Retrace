@@ -11,7 +11,8 @@
 #
 # The score sheet is generated from this file too. Its longer prose is held here: `independence` (the text after
 # "yes" or "no" in its "Independent of the explainer?" column) and `outcome_detail` (its "Outcome" column, which
-# must name each of the tracer's outcomes), and the `mistakes` and `planted` lists. That prose is Markdown, with links
+# must name each of the tracer's outcomes), and the `mistakes` and `planted` lists. The status block on each result
+# page (between its status markers) is generated from this file as well. That prose is Markdown, with links
 # relative to results/. Every other path in this file is relative to the repository root.
 
 repository: https://github.com/phajy/Retrace
@@ -129,6 +130,7 @@ tracers:
     commit: b5d8b4b
     commit_note: inputs at `b770923`
     report: results/compare/RESULT.md
+    plan: results/compare/PLAN.md
     independence: >-
       the explainer computed R1, wrote the plan and the comparison code, proposed both amendments and ran it. The
       independent inputs are the two digitisations, and neither digitiser was blind to our result. A verifier can make
@@ -145,7 +147,9 @@ tracers:
     results:
       R1:
         outcome: "agrees, with differences"
-        note: Summary numbers agree; 2 of the 8 bins compared are outside our own spread.
+        note: The high-frequency mean lag and the frequency where the lag changes sign agree with F09. In 2 of the 8
+          bins that count, the difference (1.8–1.9 of F09's error bars) is larger than our own binning and
+          segmentation variants produce.
     outputs:
       analysis/lags/lag_frequency.csv: 65575e5cfa9b79ea56fae770108f018e
       analysis/lags/summary.json: 269f66aa7da601e95a1c8546fd095f98
@@ -186,7 +190,7 @@ tracers:
       R3:
         outcome: matches
         criterion: a difference of at most 100 s
-        note: Difference 0 s.
+        note: Its value is 328 593.8048570752 s, the same as ours (difference 0 s).
         caveats:
           - It chose the definition of R3 itself, because no file it could read in phase 1 defined R3 at this commit.
     outputs:
@@ -264,7 +268,8 @@ tracers:
         outcome: matches
         criterion: the same bins and reliable flags; every reliable lag within 0.10 of 1σ and every reliable lag
           error within 1%
-        note: The same 9 reliable bins. The largest reliable-bin difference is 0.057 s, 0.0037 of 1σ.
+        note: The same 25 bins and the same 9 reliable bins. The largest reliable-bin difference is 0.057 s, 0.0037
+          of 1σ; the 0.7–5 mHz mean is −16.797 ± 3.355 s against our −16.789 ± 3.355 s.
       R3:
         outcome: could not complete
         note: The files it could read in phase 1 did not say what R3 is, so no R3 value was committed before the
