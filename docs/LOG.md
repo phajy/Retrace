@@ -489,3 +489,31 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
     is the same quantity as the one added to the spec in `901e8ed`.
 * The later re-derivation at `d104bc4` could not complete R3 (see above). A re-derivation from `901e8ed` or later
   would be the first that can read R3's definition before comparing.
+
+**Session 1 continued, 2026-11-25 (UTC): a status page built from tracers**
+* The maintainer asked for a more attractive overview of how far each result has been checked, with a traffic-light
+  system and links to the evidence. Agreed design: a *tracer* is the record of one check, with links back to its
+  evidence. Trust is not counted, because two re-runs are not worth one re-derivation. Two lights per result, not one:
+  how far it has been checked, and how it compares with the paper. The lights are computed by fixed rules, never set by
+  hand, and say how far a result has been checked, not whether it is right.
+* New: `results/status.yaml` (the results and six tracers, taken from the score sheet and the reports; no new
+  check was run), `tools/status_page.py`, the `status` DVC stage, `results/STATUS.md` and `docs/index.html` (both
+  generated), and `docs/.nojekyll` so that GitHub Pages can serve `docs/` as it is. The rules are in
+  `docs/METHODOLOGY.md`, "Status page and tracers". The README, the score sheet and `CLAUDE.md` point to them.
+* Each tracer records the md5 of the outputs it checked, copied from `dvc.lock` at its commit.
+  `tools/status_page.py --verify-history` checks all 17 recorded checksums against git history, and checks that the
+  plain md5 of today's 4 outputs equals the md5 in `dvc.lock`: 21 PASS, 0 FAIL. A tracer goes stale when an output
+  it checked changes, judged per result. The script refuses to run if an output it reads is not a dependency of the
+  stage.
+* The rules were tested on altered copies of the record: a stale R3 re-derivation drops R3 to "re-run matched"
+  and leaves R1 unchanged; an R1 re-derivation that differs, as the latest one, turns R1 red; all R1 tracers stale
+  drops R1 to "computed"; a missing checksum or an unknown outcome word stops the script.
+* What the page shows now: R1 reproduced, with caveats, and agrees with the paper with differences (independently
+  checked); R3 reproduced, with caveats, and comparison only; R2 not started. R1 gets "with caveats" from the
+  rules, because both of its deciding checks recorded limits (the re-run's prompt was drafted by the explainer; the
+  GPT-5.6 re-derivation had the second process and was not fully blind). The README headline does not say this.
+* Still duplicated: the score sheet and `status.yaml` record the same checks. Until the score sheet's tables are
+  generated from `status.yaml`, both are updated in the same commit. The maintainer switched on GitHub Pages
+  (deploy from branch `main`, folder `/docs`) for the web version.
+* Correction: the session's summary at the end of the build said "seven tracers". There are six; the R3 attempt that
+  could not complete is part of the GPT-5.6 re-derivation's tracer, not a tracer of its own.

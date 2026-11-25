@@ -440,3 +440,39 @@ stages:
       md5: 4f6107fb1ae2498c573b8ba763d20e6b.dir
       size: 128835
       nfiles: 5
+  status:
+    cmd: python tools/status_page.py
+    deps:
+    - path: analysis/lags/lag_frequency.csv
+      hash: md5
+      md5: 65575e5cfa9b79ea56fae770108f018e
+      size: 4023
+    - path: analysis/lags/summary.json
+      hash: md5
+      md5: 269f66aa7da601e95a1c8546fd095f98
+      size: 3215
+    - path: reduction/filter/summary.json
+      hash: md5
+      md5: adca30f2fee3d11f7fcda22e40afec35
+      size: 7656
+    - path: results/compare/comparison.json
+      hash: md5
+      md5: 5461463fe6889b2cbb4a8c12ef598060
+      size: 35644
+    - path: results/status.yaml
+      hash: md5
+      md5: 6dcf535c100e72b0a6c460e35eaf3bcc
+      size: 9420
+    - path: tools/status_page.py
+      hash: md5
+      md5: 80a2ad3629687f021619ea7c3ae4916b
+      size: 33018
+    outs:
+    - path: docs/index.html
+      hash: md5
+      md5: c3d7e6f02668c57480db0e01a61fdd1f
+      size: 36312
+    - path: results/STATUS.md
+      hash: md5
+      md5: dfe66782283eeb85ae313b0ff3935e7d
+      size: 11248

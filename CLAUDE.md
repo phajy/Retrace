@@ -56,6 +56,9 @@ analysis was done is not published information. Use it only as an explicit assum
   labels in `.github/labels.sh`). Answer with a commit hash, numbers and a link to a committed figure.
   Post to GitHub only with Andy's go-ahead.
 - Plots shown on GitHub pages come from the `figures` DVC stage (`results/figures/`); never copy them by hand.
+- Every check that is run gets a tracer in `results/status.yaml`, in the same commit as its score-sheet row, with the
+  output md5s from `dvc.lock` at the checked commit (`python tools/status_page.py --verify-history` checks them).
+  The `status` stage generates `results/STATUS.md` and `docs/index.html`; never edit those or set a light by hand.
 - A verifier works from a clean clone and the written record only, never from an explainer's session.
 - The score sheet records who ran each check and whether they were independent of the explainer. Checks the
   explainer runs, comparisons with the paper included, never count as verification.

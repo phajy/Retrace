@@ -6,7 +6,8 @@ An entry changes only when a named check has actually been run, and the commit t
 Every check records who ran it and whether they were independent of the explainer. Only checks by someone other
 than the explainer count as verification. A result whose re-run and re-derivation have both matched is called
 *reproduced* ([what it means](../docs/METHODOLOGY.md#levels-of-checking)); its comparison with the publication is
-reported next to it.
+reported next to it. The same checks are recorded as tracers in [`status.yaml`](status.yaml), from which the
+[status page](STATUS.md) is generated; when a check is recorded, both are updated in the same commit.
 
 ## Results
 | ID | Result (published value) | Explainer | Re-run | Re-derived | Compared | Challenges |

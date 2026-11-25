@@ -82,6 +82,46 @@ they were independent of the explainer. Only checks by someone other than the ex
 comparison with the paper can be run by the explainer: it is then recorded under "Compared", marked as not
 independent, until a verifier re-runs it or writes their own version from the written plan.
 
+## Status page and tracers
+
+The status page shows, for each result, how far it has been checked and how it compares with the publication
+([`results/STATUS.md`](../results/STATUS.md), and a web version generated from the same record). A **tracer** is the
+record of one check that was actually run: the check type, who ran it and whether they were independent of the
+explainer, the commit, the outcome for each result, the criterion, any recorded limits, the report and issue, and the
+md5 checksums of the outputs it checked, copied from `dvc.lock` at that commit. You can follow a tracer back to the
+evidence. Tracers live in [`results/status.yaml`](../results/status.yaml). The `status` DVC stage
+(`tools/status_page.py`) generates the pages from that file. The lights are computed by the rules below; nobody
+sets a light by hand.
+
+**How far a result has been checked.** A check *counts* when it is a re-run or a re-derivation, was run by someone
+independent of the explainer, completed (matches or differs), and is not stale. For each of the two check types, the
+latest counting check decides (by date, then by order in the file). "Could not complete" counts neither way.
+
+| Light | Rule |
+|---|---|
+| Reproduced (green) | The deciding re-run and the deciding re-derivation both matched (the definition [above](#levels-of-checking)) |
+| Re-run matched, or re-derived matched (blue) | One of the two matched; the other type has no counting check |
+| Computed by the explainer only (grey) | No counting check |
+| Differs (red) | The deciding re-run or re-derivation differs |
+| Not started (grey) | The explainer has not computed the result |
+
+Two flags can be added:
+* **With caveats:** a deciding check recorded a limit (for example, the verifier was not fully blind).
+* **Stale:** an output a tracer checked no longer has the checksum the tracer recorded. A stale tracer stops counting
+  until someone checks again. Each result is judged on its own outputs. Staleness covers outputs only: a change to the
+  written method that leaves the outputs unchanged does not make a tracer stale.
+
+**Against the paper.** The light is the outcome of the comparison registered before the data existed, read from the
+comparison's output file: agrees (green), agrees with differences (amber), does not agree (red), and not covered by
+the plan, comparison only or not compared (grey). It says *independently checked* when a counting comparison by an
+independent verifier matched.
+
+The lights say how far a result has been checked, not whether it is right: none of these checks tests whether the
+method is right. Trust is not counted. Two re-runs are not worth one re-derivation, so a light depends on which kinds
+of check matched, not on how many tracers there are. Every light carries a word and an icon as well as a colour.
+The score sheet records the same checks in prose; when a check is recorded, both are updated in the same commit.
+Agreed on 2026-11-25 ([`LOG.md`](LOG.md)).
+
 ## Challenging a result: the check-request lifecycle
 
 ```mermaid

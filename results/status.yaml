@@ -1,0 +1,211 @@
+# Retrace status record: one entry per result, and one tracer per check.
+#
+# The `status` DVC stage (tools/status_page.py) reads this file and writes results/STATUS.md and docs/index.html.
+# The lights on those pages are computed from the tracers by the rules in docs/METHODOLOGY.md
+# ("Status page and tracers"). Nobody sets a light by hand, and nobody edits the two generated pages.
+#
+# A tracer records one check that was actually run. It names the check (as in docs/METHODOLOGY.md), who ran it,
+# whether they were independent of the explainer, the commit, the outcome for each result, the limits recorded for
+# it, its report and issue, and the md5 checksums of the outputs it checked, copied from dvc.lock at that commit.
+# `python tools/status_page.py --verify-history` checks those checksums against git history.
+#
+# The score sheet (results/SCORESHEET.md) records the same checks in prose. The two must agree; when a check is
+# recorded, update both in the same commit.
+
+repository: https://github.com/phajy/Retrace
+
+paper:
+  short: F09
+  authors: Fabian et al. 2009
+  journal: Nature 459, 540
+  title: Broad line emission from iron K- and L-shell transitions in the active galaxy 1H0707-495
+  arxiv: "0905.4383"
+  subject: X-ray reverberation lags in the active galaxy 1H 0707–495, from four XMM-Newton orbits in 2008
+  spec: docs/pilot-1h0707-lags.md
+
+results:
+  - id: R1
+    title: Lag–frequency spectrum, 0.3–1 vs 1–4 keV
+    published: 'Fig. 3: the soft band lags the hard band by "about 30 s" above about 0.6 mHz'
+    ours:
+      text: "{mean:minus1} ± {err:.1f} s, the weighted mean lag of the reliable bins in 0.7–5 mHz; the lag changes sign at {cross:sci1} Hz"
+      values:
+        mean: analysis/lags/summary.json:high_freq_mean_lag/7e-4_to_5e-3_Hz/weighted_mean_lag_s
+        err: analysis/lags/summary.json:high_freq_mean_lag/7e-4_to_5e-3_Hz/error_s
+        cross: analysis/lags/summary.json:positive_to_negative_crossing_hz/0
+    page: results/R1-lag-frequency.md
+    computed: {date: 2026-11-19, commit: b60e201}
+    outputs:
+      - analysis/lags/lag_frequency.csv
+      - analysis/lags/summary.json
+    comparison:
+      outcome_from: results/compare/comparison.json:outcome
+      page: results/compare/RESULT.md
+      note: The high-frequency lag and the sign change agree; 2 of the 8 bins compared differ by more than our own
+        binning and segmentation choices explain.
+
+  - id: R2
+    title: Mean lag above 7×10⁻⁴ Hz, 0.5–1 vs 3–7 keV
+    published: "Supplementary Information: −6 ± 18 s"
+    computed: null
+    outputs: []
+
+  - id: R3
+    title: Net EPIC-pn exposure after flare filtering
+    published: 330 ks net pn exposure
+    ours:
+      text: "{gti:.1f} ks"
+      values:
+        gti: reduction/filter/summary.json:totals/gti_total_ks
+    page: results/R3-net-exposure.md
+    computed: {date: 2026-11-19, commit: b60e201}
+    outputs:
+      - reduction/filter/summary.json
+    comparison:
+      only: F09 does not say how "net exposure" is defined, so the near-agreement is not evidence that our flare
+        screen matches theirs. No comparison rule was registered.
+
+tracers:
+  - id: rerun-2026-11-19-grok
+    check: re-run
+    date: 2026-11-19
+    by: Grok 4.7 High Fast in Cursor
+    short: Grok 4.7
+    independent: true
+    commit: 9eea9a1
+    report: verification/2026-11-19-grok-4.7-high-fast/REPORT.md
+    issue: 2
+    summary: dvc.lock unchanged; 16 of 16 git-tracked outputs, 10 of 10 raw downloads, 178 of 178 FITS column hashes
+      and 337 of 337 summary values identical.
+    caveats:
+      - Its prompt was drafted by the explainer for this one check, before the generic prompt existed.
+    results:
+      R1: {outcome: matches}
+      R3: {outcome: matches}
+    outputs:
+      analysis/lags/lag_frequency.csv: 65575e5cfa9b79ea56fae770108f018e
+      analysis/lags/summary.json: 269f66aa7da601e95a1c8546fd095f98
+      reduction/filter/summary.json: adca30f2fee3d11f7fcda22e40afec35
+
+  - id: challenge-1
+    check: challenge
+    title: "#1 background flares"
+    date: 2026-11-19
+    by: the explainer (Claude Opus 5.5 in Claude Code)
+    short: explainer
+    independent: false
+    commit: 9eea9a1
+    report: results/checks/issue-1/RESULT.md
+    issue: 1
+    summary: With background subtraction switched off, which leaves the end-of-orbit flares fully in, no reliable bin
+      moves by more than 0.34σ. Criteria posted to the issue before the run.
+    results:
+      R1: {outcome: confirmed}
+    outputs:
+      analysis/lags/lag_frequency.csv: 65575e5cfa9b79ea56fae770108f018e
+      analysis/lags/summary.json: 269f66aa7da601e95a1c8546fd095f98
+
+  - id: compare-2026-11-20-explainer
+    check: compared
+    date: 2026-11-20
+    by: the explainer (Claude Opus 5.5 in Claude Code), against F09 Fig. 3 as digitised by Grok 4.7 High Fast in
+      Cursor and Andy Young
+    short: explainer
+    independent: false
+    commit: b5d8b4b
+    report: results/compare/RESULT.md
+    summary: Plan fixed before digitising, amended before the comparison was run. The original rule and every
+      sensitivity variant give the same outcome.
+    caveats:
+      - Run by the explainer, who also wrote the plan and the comparison code.
+      - Neither digitiser was blind to our result.
+    results:
+      R1: {outcome: "agrees, with differences"}
+    outputs:
+      analysis/lags/lag_frequency.csv: 65575e5cfa9b79ea56fae770108f018e
+      analysis/lags/summary.json: 269f66aa7da601e95a1c8546fd095f98
+      results/compare/comparison.json: 5461463fe6889b2cbb4a8c12ef598060
+
+  - id: rederive-2026-11-20-grok
+    check: re-derived
+    date: 2026-11-20
+    by: Grok 4.7 High Fast in Cursor
+    short: Grok 4.7
+    independent: true
+    commit: 9cb723d
+    report: verification/2026-11-20-grok-4.7/REPORT.md
+    issue: 6
+    summary: Own code written from the written method and the raw archive files. It reports committing that code
+      and its criterion before opening our code or outputs.
+    caveats:
+      - "Not fully blind: before its phase 1 commit, a search of the whole repository showed it some of our numbers,
+        including the net exposure."
+      - The order of its two phases rests on its reading log, because its commit times are rounded to the minute.
+    results:
+      R1:
+        outcome: differs
+        criterion: every reliable bin and the 0.7–5 mHz mean within 0.10 of 1σ
+        note: The same 9 bins are reliable, but 2 of them and the 0.7–5 mHz mean differ by 0.10–0.16 of 1σ, because
+          the written record did not say which time bins count as gaps. The record was fixed on 2026-11-21.
+      R3:
+        outcome: matches
+        criterion: a difference of at most 100 s
+        note: Difference 0 s.
+        caveats:
+          - It chose the definition of R3 itself, because no file it could read in phase 1 defined R3 at this commit.
+    outputs:
+      analysis/lags/lag_frequency.csv: 65575e5cfa9b79ea56fae770108f018e
+      analysis/lags/summary.json: 269f66aa7da601e95a1c8546fd095f98
+      reduction/filter/summary.json: adca30f2fee3d11f7fcda22e40afec35
+
+  - id: compare-2026-11-20-grok
+    check: compared
+    date: 2026-11-20
+    by: Grok 4.7 High Fast in Cursor (same run), with its own code written from results/compare/PLAN.md
+    short: Grok 4.7
+    independent: true
+    commit: 9cb723d
+    report: verification/2026-11-20-grok-4.7/REPORT.md
+    issue: 6
+    summary: It did not open our comparison code, and opened our comparison output only after running its own.
+    caveats:
+      - "Not fully blind: before its phase 1 commit, a search of the whole repository showed it some of our numbers
+        and the comparison's outcome."
+    results:
+      R1:
+        outcome: matches
+        note: The same outcome (agrees, with differences) and the same two bins outside our own spread.
+    outputs:
+      analysis/lags/lag_frequency.csv: 65575e5cfa9b79ea56fae770108f018e
+      analysis/lags/summary.json: 269f66aa7da601e95a1c8546fd095f98
+      results/compare/comparison.json: 5461463fe6889b2cbb4a8c12ef598060
+
+  - id: rederive-2026-11-21-gpt56
+    check: re-derived
+    date: 2026-11-21
+    by: GPT-5.6 Sol High in Cursor
+    short: GPT-5.6
+    independent: true
+    commit: d104bc4
+    report: verification/2026-11-21-gpt56sol-solo/REPORT.md
+    issue: 8
+    summary: Own code written from the written method and the raw archive files. It reports committing that code
+      and its criterion before opening our code or outputs.
+    caveats:
+      - A second process, possibly a sub-agent, wrote into its first working folder. Its committed phase 1 files
+        include that process's unlabelled record and reading-log rows.
+      - "Not fully blind: files it could read in phase 1 show some of our numbers."
+    results:
+      R1:
+        outcome: matches
+        criterion: the same bins and reliable flags; every reliable lag within 0.10 of 1σ and every reliable lag
+          error within 1%
+        note: The same 9 reliable bins. The largest reliable-bin difference is 0.057 s, 0.0037 of 1σ.
+      R3:
+        outcome: could not complete
+        note: The files it could read in phase 1 did not say what R3 is. R3 was defined in the spec afterwards
+          (901e8ed).
+    outputs:
+      analysis/lags/lag_frequency.csv: 65575e5cfa9b79ea56fae770108f018e
+      analysis/lags/summary.json: 269f66aa7da601e95a1c8546fd095f98
+      reduction/filter/summary.json: adca30f2fee3d11f7fcda22e40afec35
