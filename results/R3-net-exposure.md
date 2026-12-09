@@ -49,7 +49,7 @@ strictly below 0.4 counts/s, a threshold set from the SAS-thread recipe before t
 | Standard GTIs before the flare screen | 429.4 ks |
 | After the flare screen, scaled by LIVETIME/ONTIME (a different quantity) | 303.9 ks |
 
-Per-exposure values, and the flare-screen diagnostics, are in the [filter stage](../reduction/filter/EXPLAIN.md) and
+Per-exposure values, and the flare-screen diagnostics, are in the [filter stage's results](../reduction/filter/RESULTS.md) and
 [`results/figures/`](figures).
 
 ## Provenance

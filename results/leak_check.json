@@ -1,0 +1,41 @@
+{
+  "what": "Numbers from the outputs, or outcomes, quoted in the files a re-derivation may read first (verification/method-files.txt). Made by tools/leak_check.py.",
+  "files_listed": 29,
+  "files_scanned": [
+    "CLAUDE.md",
+    "docs/METHODOLOGY.md",
+    "verification/README.md",
+    "verification/PROMPT.md",
+    "verification/method-files.txt",
+    "docs/pilot-1h0707-lags.md",
+    "docs/assumptions.md",
+    "params.yaml",
+    "dvc.yaml",
+    "reduction/raw/EXPLAIN.md",
+    "reduction/filter/EXPLAIN.md",
+    "analysis/lightcurves/EXPLAIN.md",
+    "analysis/lags/EXPLAIN.md",
+    "analysis/r2/EXPLAIN.md"
+  ],
+  "number_sources": [
+    "analysis/lags/lag_frequency.csv",
+    "analysis/lags/summary.json",
+    "analysis/lightcurves/content_hashes.json",
+    "analysis/lightcurves/summary.json",
+    "analysis/r2/content_hashes.json",
+    "analysis/r2/lag_frequency.csv",
+    "analysis/r2/summary.json",
+    "reduction/filter/content_hashes.json",
+    "reduction/filter/summary.json",
+    "results/answers/issue-4/coherence_noise.json",
+    "results/checks/issue-1/comparison.json",
+    "results/checks/issue-1/test_summary.json",
+    "results/compare/calibration.json",
+    "results/compare/comparison.csv",
+    "results/compare/comparison.json",
+    "results/r2/comparison.json"
+  ],
+  "n_numbers": 2874,
+  "n_hits": 0,
+  "hits": []
+}

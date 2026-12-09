@@ -40,9 +40,6 @@ in this proof of concept usually are), the maintainer opens the issue and the pu
 the report. The maintainer updates the [score sheet](../results/SCORESHEET.md).
 
 ## Reports so far
-| Date | Verifier | Check | Commit | Outcome | Report |
-|---|---|---|---|---|---|
-| 2026-11-19 | Grok 4.7 High Fast in Cursor | re-run of R1 and R3 | `9eea9a1` | matches | [REPORT.md](2026-11-19-grok-4.7-high-fast/REPORT.md), [#2](https://github.com/phajy/Retrace/issues/2) |
-| 2026-11-20 | Grok 4.7 High Fast in Cursor | re-derivation of R1 and R3; comparison of R1 with F09, own code from the plan | `9cb723d` | R3 matches; R1 differs (0.10–0.16σ in two bins and the high-frequency mean); comparison matches | [REPORT.md](2026-11-20-grok-4.7/REPORT.md), [#6](https://github.com/phajy/Retrace/issues/6) |
-| 2026-11-21 | GPT-5.6 Sol High in Cursor | re-derivation of R1 and R3 | `d104bc4` | R1 matches; R3 could not complete (the files phase 1 may read did not define it). A second process wrote into its first folder; see the [score sheet](../results/SCORESHEET.md#checks-run) | [REPORT.md](2026-11-21-gpt56sol-solo/REPORT.md), [#8](https://github.com/phajy/Retrace/issues/8) |
-| 2026-12-09 | Grok 4.7 Extra High in Cursor | re-run and re-derivation of R1, R2 and R3; comparison of R2 with F09, own code from the plan | `94aec27` | all match. Not fully blind: the README's status section quotes our numbers; see the [score sheet](../results/SCORESHEET.md#checks-run) | [REPORT.md](2026-12-09-grok-4.7/REPORT.md), [#11](https://github.com/phajy/Retrace/issues/11) |
+Each report is in its own folder here. The [score sheet](../results/SCORESHEET.md#checks-run) lists every check, with
+its outcome and limits. This file gives no outcomes, because a re-derivation reads it before it compares
+([`method-files.txt`](method-files.txt)).

@@ -30,7 +30,7 @@ Each analysis step is a node with everything needed to re-run and judge it:
 | Parameters | [`params.yaml`](../params.yaml). Every key is tagged with an assumption ID from [`assumptions.md`](assumptions.md). |
 | Environment | [`requirements.lock`](../requirements.lock) (exact package versions) and the versions listed in the README. |
 | Outputs | Checksums in [`dvc.lock`](../dvc.lock). FITS products are also hashed column by column, because headers can carry timestamps: the reference hashes are in git-tracked `content_hashes.json` files, and [`tools/fits_hashes.py`](../tools/fits_hashes.py) recomputes them from any file. |
-| Explanation | An `EXPLAIN.md` next to the outputs: what was done, why, assumptions, checks run, known problems. |
+| Explanation | An `EXPLAIN.md` next to the outputs: what was done, why, assumptions, which checks are run, known problems. It holds no number measured from the data: those go in a `RESULTS.md` next to it, so that a re-derivation can read the method without seeing them. The files a re-derivation reads first are listed in `verification/method-files.txt`, and the `leak_check` stage checks them. |
 
 ```mermaid
 flowchart LR
@@ -66,7 +66,7 @@ run) are listed on each result page, but they are not independent and do not cou
 **When a result is called reproduced.** A result is *reproduced* when verifiers independent of the explainer have
 re-run it and re-derived it, and both matched. A re-derivation matches under the criterion the verifier committed
 before comparing, which its report quotes (in the pilot, for example, every reliable lag within 0.10 of 1σ).
-* The result page says it in those words and names the checks, for example "R1 reproduced: re-run and independently
+* The result page says it in those words and names the checks, for example "Rn reproduced: re-run and independently
   re-derived from the raw data (both matched)".
 * It means that the result follows from the data and the written method, independently of the explainer's code. It does
   not mean that the method is right, or that the result agrees with the publication.

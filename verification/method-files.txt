@@ -1,0 +1,34 @@
+# The files a re-derivation may read before its phase 1 commit, each read whole.
+#
+# None of them may quote a number measured from the data or an outcome of a check. Measured numbers go in each
+# stage's RESULTS.md, next to its EXPLAIN.md. The leak_check stage (tools/leak_check.py) scans the prose files below
+# for every number in the pipeline's outputs and for outcome words next to a result ID, and fails if it finds one.
+# Published values (Fabian et al. 2009 and other papers) and parameters may appear.
+#
+# One path or glob per line. Lines starting with # are comments.
+
+# Set-up
+CLAUDE.md
+docs/METHODOLOGY.md
+verification/README.md
+verification/PROMPT.md
+verification/method-files.txt
+
+# The method
+docs/pilot-1h0707-lags.md
+docs/assumptions.md
+params.yaml
+dvc.yaml
+reduction/raw/EXPLAIN.md
+reduction/filter/EXPLAIN.md
+analysis/lightcurves/EXPLAIN.md
+analysis/lags/EXPLAIN.md
+analysis/r2/EXPLAIN.md
+
+# Environment and downloads (not scanned: package lists, configuration and checksums)
+requirements.txt
+requirements.lock
+.gitignore
+.dvcignore
+.dvc/config
+reduction/raw/*/*.dvc

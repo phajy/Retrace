@@ -710,3 +710,30 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
   mistakes entries, caught by the verifier. No code or number changed.
 * Left as they are: the FBKTSR files (the filter `EXPLAIN.md` already says the PPS GTIs are kept for comparison), the
   note on fetching the tag (accurate), and the 6-figure CSVs (already listed for the next change to the lags stage).
+
+**Session 1 continued, 2026-12-09 (UTC): keeping our numbers out of what a re-derivation reads first**
+* Three re-derivations in a row saw some of our numbers before their phase 1 commit, mostly through files they were
+  allowed to read or had to pass: the README's status box, the reports table in `verification/README.md`, and numbers
+  in the method text of the `EXPLAIN.md` files. The last verifier even used the flare times stated in the lags
+  `EXPLAIN.md` to settle what "full field" means. The maintainer asked for a way to avoid this that keeps the
+  repository useful. The explainer proposed separating method from numbers by file, checking it automatically, and
+  later limiting what is on disk during phase 1. This entry covers the first two; the prompt change is still to come.
+* **`verification/method-files.txt`** lists the files a re-derivation may read before its phase 1 commit, read whole.
+  The README is not on it, so it can keep showing results.
+* **`RESULTS.md` next to each stage's `EXPLAIN.md`** (filter, light curves, lags). The Results and Comparison sections,
+  and every measured number in the method text, moved there unchanged; `EXPLAIN.md` now gives the method, the rules,
+  the reasons and which checks are run, with links to the numbers. Measured values used as justifications were taken out
+  of A-01, A-03, A-04, A-08, A-09, A-10, A-13, A-19 and A-20 (they are in the stages' `RESULTS.md` or already in
+  `results/`). The reports table in `verification/README.md` was replaced by a link to the score sheet, and the
+  methodology's example "R1 reproduced" now says "Rn". No code, parameter or output changed.
+* **The `leak_check` stage** (`tools/leak_check.py`, tests in `tools/test_leak_check.py`) scans the prose files in the
+  list for every number in the pipeline's JSON and CSV outputs, in the forms a person would write them, and for outcome
+  words next to R1, R2 or R3. It fails if it finds one. On the files as they were before this change it found 81; it
+  now finds none, out of 2874 output numbers. Its limits are stated in the script: it does not check two-digit numbers
+  on their own (almost any such number matches some output), and it cannot catch a paraphrase. Four two-digit values in
+  the assumptions were moved by hand.
+* `CLAUDE.md`, the methodology, the README and `dvc.yaml` now describe `EXPLAIN.md` (method) and `RESULTS.md`
+  (numbers).
+* Still to do, for the maintainer's review: the prompt amendment (read only the listed files in phase 1, in a partial
+  clone that checks out only those files; no `git log` or GitHub pages before the phase 1 commit; write one's own
+  comparison code before the re-run). The partial clone has to be tested with `dvc update` first.

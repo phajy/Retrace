@@ -36,7 +36,7 @@ The same 9 bins are reliable in both runs.
 **Outside the criteria (reported for completeness).** Two bins that are unreliable in both runs move by more
 than 1σ:
 * At 2×10⁻⁵ Hz: +301 ± 459 s becomes +1206 ± 623 s (+2.0σ). Here K = 4, so there are too few estimates.
-* At 3.9×10⁻² Hz: −12.9 ± 1.6 s becomes +12.3 ± 1.6 s. This is the bin quoted in `analysis/lags/EXPLAIN.md` as the
+* At 3.9×10⁻² Hz: −12.9 ± 1.6 s becomes +12.3 ± 1.6 s. This is the bin quoted in `analysis/lags/EXPLAIN.md` (in `RESULTS.md` since 2026-12-09) as the
   example of an invalid analytic error at the noise floor, when the reliability flag (A-13) was added. A sign flip
   with an unchanged "±1.6 s" is consistent with that flag: at the noise floor the analytic errors mean nothing.
 

@@ -35,7 +35,10 @@ analysis was done is not published information. Use it only as an explicit assum
 - Pipeline in DVC: stages in `dvc.yaml`, parameters in `params.yaml`, lockfile `dvc.lock` committed.
 - Raw data are NOT stored by us: reference HEASARC (`https://nasa-heasarc.s3.amazonaws.com/...`)
   with `dvc import-url` so the URL and checksum are recorded.
-- Each stage writes `EXPLAIN.md` next to its outputs: what was done, why, assumptions, checks run.
+- Each stage writes `EXPLAIN.md` next to its outputs: what was done, why, assumptions, which checks are run. Numbers
+  measured from the data, check values and comparisons go in `RESULTS.md` next to it, never in `EXPLAIN.md`,
+  `docs/assumptions.md` or any other file in `verification/method-files.txt`: a re-derivation reads those first. The
+  `leak_check` stage checks this.
 - Compare FITS products by the content of their data columns, not file bytes (headers carry
   timestamps; some reduction tasks randomise within instrument bins). Stages that write FITS files
   record column hashes with `tools/fits_hashes.py` in a git-tracked `content_hashes.json`.

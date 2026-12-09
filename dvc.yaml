@@ -1,6 +1,7 @@
 # Retrace pilot pipeline. Stage 1 (fetch) is the set of `dvc import-url` records in
 # reduction/raw/*/*.dvc (see reduction/fetch_imports.sh). Each stage below writes
-# outputs plus a summary; the explanation lives in EXPLAIN.md next to them.
+# outputs plus a summary; the method is explained in EXPLAIN.md next to them, and the numbers in RESULTS.md
+# (leak_check, near the end, checks that the method files quote none of them).
 stages:
   filter:
     cmd: python reduction/filter/filter.py
@@ -217,6 +218,47 @@ stages:
       - compare_r2
     metrics:
       - results/r2/comparison.json:
+          cache: false
+
+  leak_check:
+    # The files a re-derivation may read before its phase 1 commit (verification/method-files.txt) must quote no
+    # number from the outputs and no outcome. tools/leak_check.py scans them and fails if it finds one; its tests run
+    # first. It cannot catch a paraphrase, so verifiers' reports of what they saw stay the backstop.
+    cmd: python tools/test_leak_check.py && python tools/leak_check.py
+    deps:
+      - tools/leak_check.py
+      - tools/test_leak_check.py
+      - CLAUDE.md
+      - docs/METHODOLOGY.md
+      - verification/README.md
+      - verification/PROMPT.md
+      - verification/method-files.txt
+      - docs/pilot-1h0707-lags.md
+      - docs/assumptions.md
+      - params.yaml
+      - reduction/raw/EXPLAIN.md
+      - reduction/filter/EXPLAIN.md
+      - analysis/lightcurves/EXPLAIN.md
+      - analysis/lags/EXPLAIN.md
+      - analysis/r2/EXPLAIN.md
+      - analysis/lags/lag_frequency.csv
+      - analysis/lags/summary.json
+      - analysis/lightcurves/content_hashes.json
+      - analysis/lightcurves/summary.json
+      - analysis/r2/content_hashes.json
+      - analysis/r2/lag_frequency.csv
+      - analysis/r2/summary.json
+      - reduction/filter/content_hashes.json
+      - reduction/filter/summary.json
+      - results/answers/issue-4/coherence_noise.json
+      - results/checks/issue-1/comparison.json
+      - results/checks/issue-1/test_summary.json
+      - results/compare/calibration.json
+      - results/compare/comparison.csv
+      - results/compare/comparison.json
+      - results/r2/comparison.json
+    metrics:
+      - results/leak_check.json:
           cache: false
 
   # status: the status pages and the score sheet. The lights are computed from the tracers in results/status.yaml by

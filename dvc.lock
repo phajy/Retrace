@@ -494,8 +494,8 @@ stages:
       size: 12605
     - path: results/R3-net-exposure.md
       hash: md5
-      md5: c29d3bdc6482ea44dd8d7b51f4c76ddc
-      size: 7220
+      md5: d520b85487c50c458aae16f1e999c979
+      size: 7230
     - path: results/SCORESHEET.md
       hash: md5
       md5: 8eb1fb1ad1046d6d27cfed39dcbe74bb
@@ -675,3 +675,135 @@ stages:
       hash: md5
       md5: c66a3b37421e5c35c7b9124bb2e18094
       size: 3883
+  leak_check:
+    cmd: python tools/test_leak_check.py && python tools/leak_check.py
+    deps:
+    - path: CLAUDE.md
+      hash: md5
+      md5: afa3967814517d9e17a60036636bc643
+      size: 7108
+    - path: analysis/lags/EXPLAIN.md
+      hash: md5
+      md5: 2cc50b0f49af92593a490ab66877f168
+      size: 9895
+    - path: analysis/lags/lag_frequency.csv
+      hash: md5
+      md5: 65575e5cfa9b79ea56fae770108f018e
+      size: 4023
+    - path: analysis/lags/summary.json
+      hash: md5
+      md5: 269f66aa7da601e95a1c8546fd095f98
+      size: 3215
+    - path: analysis/lightcurves/EXPLAIN.md
+      hash: md5
+      md5: 24f1f3ce850e126811f8e1d8866c2ef8
+      size: 1989
+    - path: analysis/lightcurves/content_hashes.json
+      hash: md5
+      md5: 7f7ee8c504e8524fd7424b0b64d5f4ee
+      size: 2654
+    - path: analysis/lightcurves/summary.json
+      hash: md5
+      md5: 03a7ec085601ce129e8aedb4ed549f03
+      size: 2602
+    - path: analysis/r2/EXPLAIN.md
+      hash: md5
+      md5: f284178d593eda7ff542f8f7c1f591fe
+      size: 9982
+    - path: analysis/r2/content_hashes.json
+      hash: md5
+      md5: 41c77c8436ddafbd08397061938e6c38
+      size: 2654
+    - path: analysis/r2/lag_frequency.csv
+      hash: md5
+      md5: b63e332e3ca1e9c73f007659855a3ff7
+      size: 3951
+    - path: analysis/r2/summary.json
+      hash: md5
+      md5: 04ccb2e9795e984c7ba535890c627f8b
+      size: 9161
+    - path: docs/METHODOLOGY.md
+      hash: md5
+      md5: 56189d92c1b6ad97f5c386c7da90ff98
+      size: 19273
+    - path: docs/assumptions.md
+      hash: md5
+      md5: 4a0de3edfa2372529b73ea2494e6700c
+      size: 13166
+    - path: docs/pilot-1h0707-lags.md
+      hash: md5
+      md5: 2894ccdd850e665e0e64d7095006813c
+      size: 5935
+    - path: params.yaml
+      hash: md5
+      md5: 912fc6913c848c4dab988ac3c0c8f1fe
+      size: 3510
+    - path: reduction/filter/EXPLAIN.md
+      hash: md5
+      md5: df2fcf4d2711aadb859053f4fbdb3b7e
+      size: 4987
+    - path: reduction/filter/content_hashes.json
+      hash: md5
+      md5: 4b41852bf145527e3847b1de426c8f57
+      size: 13332
+    - path: reduction/filter/summary.json
+      hash: md5
+      md5: adca30f2fee3d11f7fcda22e40afec35
+      size: 7656
+    - path: reduction/raw/EXPLAIN.md
+      hash: md5
+      md5: 46c3268e80aa974381dde88cad105f2d
+      size: 1995
+    - path: results/answers/issue-4/coherence_noise.json
+      hash: md5
+      md5: 8516be47161a3c8fcf10d10f78646601
+      size: 12712
+    - path: results/checks/issue-1/comparison.json
+      hash: md5
+      md5: fb2552af05017cd19a3110543da24db0
+      size: 9869
+    - path: results/checks/issue-1/test_summary.json
+      hash: md5
+      md5: 38790b7a1c9628a85870162160857041
+      size: 3223
+    - path: results/compare/calibration.json
+      hash: md5
+      md5: 6095ef2a1524023bf7fc9c3bac26e854
+      size: 16073
+    - path: results/compare/comparison.csv
+      hash: md5
+      md5: 6bc0c54a6610bfd789ca9ead36e8bf48
+      size: 2805
+    - path: results/compare/comparison.json
+      hash: md5
+      md5: 5461463fe6889b2cbb4a8c12ef598060
+      size: 35644
+    - path: results/r2/comparison.json
+      hash: md5
+      md5: c66a3b37421e5c35c7b9124bb2e18094
+      size: 3883
+    - path: tools/leak_check.py
+      hash: md5
+      md5: 2aa553d4bf2fa066c978bbfa3108e159
+      size: 8887
+    - path: tools/test_leak_check.py
+      hash: md5
+      md5: 4504255afc97823edd37f2b914544358
+      size: 4096
+    - path: verification/PROMPT.md
+      hash: md5
+      md5: 0a116eec17f1412c1c8e6cd66c89d8fa
+      size: 8832
+    - path: verification/README.md
+      hash: md5
+      md5: 3e96ae9af0f2aabd5353b551280710df
+      size: 3077
+    - path: verification/method-files.txt
+      hash: md5
+      md5: dcc66e0218d30e339f62b9ed60714ba2
+      size: 1085
+    outs:
+    - path: results/leak_check.json
+      hash: md5
+      md5: 01fc816695378ebf3780cdb0f6699f08
+      size: 1343
