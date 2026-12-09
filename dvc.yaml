@@ -158,6 +158,67 @@ stages:
       - results/compare/comparison.png:
           cache: false
 
+  # r2: R2, the mean lag between 0.5-1 keV and 3-7 keV above 7e-4 Hz: R1's method with only the bands changed
+  # (results/r2/PLAN.md, registered before R2 was computed; analysis/r2/EXPLAIN.md). r2.py refuses to run unless the
+  # git tag r2-registered exists and HEAD contains it, and first checks that, given R1's bands, it reproduces R1
+  # exactly (the deps on the lightcurves and lags outputs are for that check). It reads no F09 value.
+  r2:
+    cmd:
+      - python analysis/r2/test_r2.py
+      - python analysis/r2/r2.py
+    deps:
+      - analysis/r2/r2.py
+      - analysis/r2/test_r2.py
+      - results/r2/PLAN.md
+      - results/r2/compare_r2.py
+      - analysis/lightcurves/lightcurves.py
+      - analysis/lags/lags.py
+      - results/compare/compare.py
+      - tools/fits_hashes.py
+      - reduction/filter/output
+      - analysis/lightcurves/output
+      - analysis/lightcurves/content_hashes.json
+      - analysis/lags/output
+      - analysis/lags/lag_frequency.csv
+      - analysis/lags/summary.json
+    params:
+      - exposures
+      - lightcurves
+      - lags
+      - r2
+    outs:
+      - analysis/r2/output
+      - analysis/r2/content_hashes.json:
+          cache: false
+    metrics:
+      - analysis/r2/summary.json:
+          cache: false
+    plots:
+      - analysis/r2/lag_frequency.csv:
+          cache: false
+          x: f_mean_hz
+          y: lag_s
+      - analysis/r2/lag_frequency.png:
+          cache: false
+
+  # compare_r2: R2 against F09's -6 +- 18 s under the rule registered in results/r2/PLAN.md. The only stage that reads
+  # the compare_r2 section of params.yaml (F09's numbers). Its tests use made-up values only.
+  compare_r2:
+    cmd:
+      - python results/r2/test_compare_r2.py
+      - python results/r2/compare_r2.py
+    deps:
+      - results/r2/compare_r2.py
+      - results/r2/test_compare_r2.py
+      - results/r2/PLAN.md
+      - tools/status_page.py
+      - analysis/r2/summary.json
+    params:
+      - compare_r2
+    metrics:
+      - results/r2/comparison.json:
+          cache: false
+
   # status: the status pages and the score sheet. The lights are computed from the tracers in results/status.yaml by
   # the rules in docs/METHODOLOGY.md ("Status page and tracers"). A tracer is stale when an output it checked has
   # changed, so every output a tracer records is a dependency here (the script refuses to run if one is missing).

@@ -115,6 +115,8 @@ All open issues: <https://github.com/phajy/Retrace/issues>
 | 4 lags | Cross-spectrum, lag vs frequency, coherence, self-tests | [EXPLAIN](analysis/lags/EXPLAIN.md) | baseline done; sensitivity tests pending |
 | figures | Copies diagnostic plots into [`results/figures/`](results/figures) so GitHub can show them | `dvc.yaml` | done |
 | 5 compare | Comparison with digitised Fig. 3 points | [PLAN](results/compare/PLAN.md), [EXPLAIN](results/compare/EXPLAIN.md) | **done**: agrees, with differences ([result](results/compare/RESULT.md)) |
+| r2 | R2: lags between 0.5–1 and 3–7 keV by R1's method, and their mean above 7×10⁻⁴ Hz | [PLAN](results/r2/PLAN.md), [EXPLAIN](analysis/r2/EXPLAIN.md) | code and tests written; not run until the plan is registered |
+| compare_r2 | R2 against F09's −6 ± 18 s, under the registered rule | [EXPLAIN](results/r2/EXPLAIN.md) | code and tests written; not run |
 | status | Status pages ([`results/STATUS.md`](results/STATUS.md), `docs/index.html`), the [score sheet](results/SCORESHEET.md) and the status block on each result page, generated from the tracers in [`results/status.yaml`](results/status.yaml) | [rules](docs/METHODOLOGY.md#status-page-and-tracers) | done |
 | 6 report | Summary of what was and was not reproduced | — | not started |
 

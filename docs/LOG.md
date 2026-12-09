@@ -571,3 +571,60 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
 * Output is the same on a second run; all 103 relative links in the generated files and the two pages resolve;
   `--verify-history` 0 failures; `dvc status` clean.
 * Still hand-written: the README's "reproduced" paragraphs for R1 and R3, which state the levels in prose.
+
+**Session 1 continued, 2026-12-09 (UTC): R2 plan drafted, to be registered before R2 is computed**
+* The maintainer chose R2 as the next step. R2 is to be the first result whose assumptions, comparison rule, code and
+  tests are all fixed before our value exists (for R1, the comparison plan came after R1 had been computed).
+* **What F09 says about R2**, read from the arXiv source of 0905.4383v1 (Supplementary Information): one sentence
+  giving the bands, the lower frequency limit (7×10⁻⁴ Hz) and −6 ± 18 s, read by F09 as iron-L and iron-K varying
+  together. No method is given, so every choice is an assumption: A-21 (R1's method with only the bands changed),
+  A-22 (the frequency range, R1's upper limit), A-23 (the sign convention of F09's number, as in Fig. 3) and A-24
+  (F09's error taken as 1σ, rounding 0.5 s), all marked "proposed".
+* **No R2 value exists yet:** a search of the repository on 2026-12-09 found no light curves or lags in the R2 bands;
+  the only mentions are R2's definition and labels in the issue forms. R2 will use R1's four windows, because the
+  window placement depends only on exposure and flare times (`choose_segments` in `analysis/lags/lags.py`).
+* Drafted `results/r2/PLAN.md`: the definition, our own spread (R1's reference variants), the comparison rule
+  (z_F = (m − T)/√(S² + δ²) with T = −6 s, S = 18 s, δ = 0.5 s; agrees if |z_F| ≤ 1, does not agree if > 2, not
+  covered if no reliable bin lies in the range), what is reported alongside, and the order of work. The code is to be
+  run only on R1's bands (an identity test against R1's light curves and lag table) and on made-up data before the
+  registration commit, whose hash the maintainer records in a GitHub issue before the first run. Existing stages are
+  not to change, so the checks of R1 and R3 stay fresh. Nothing is committed yet; the maintainer reviews the plan first.
+
+**Session 1 continued, 2026-12-09 (UTC): R2 code and tests written, run only on R1's bands and made-up data**
+* The maintainer approved the draft plan for step 2 ("Write the code"). The plan's step 1, the review, can still
+  change it before registration.
+* **`analysis/r2/r2.py`** (stage `r2`) makes the 0.5–1 and 3–7 keV light curves from the filtered events and computes
+  the lags with the lightcurves and lags stages' functions, imported. The two loops held inline in `lightcurves.main`
+  and `lags.main` are written again. The R1 reference variants come from `compare.py`'s own functions. It writes the
+  lag table, `summary.json` (R2, the variants, our own spread, the sensitivity values), a figure, the light curves
+  and their column hashes. It reads no F09 value.
+* **Registration guard:** `r2.py` refuses to run unless the git tag `r2-registered` exists, points at a commit holding
+  the plan and the code, and is an ancestor of HEAD. A plain `dvc repro` therefore cannot compute R2 by accident
+  before registration.
+* **Identity check**, run by every R2 run and by the tests: given R1's bands, the same code reproduces exactly the
+  lightcurves stage's column hashes, the lags stage's unbinned cross spectrum, the data rows of
+  `analysis/lags/lag_frequency.csv` and the weighted means in its `summary.json`.
+* **`results/r2/compare_r2.py`** (stage `compare_r2`) applies the registered rule to `analysis/r2/summary.json` and
+  F09's numbers. Those are in a new `compare_r2` section of `params.yaml`, read by this stage only, and the stage
+  writes `results/r2/comparison.json`. A new `r2` section holds R2's bands and frequency ranges.
+* **Choices the plan left to the code**, now in `analysis/r2/EXPLAIN.md` and stated in the plan:
+  * m_v uses each variant's own reliable bins (R1's calibration used the baseline's);
+  * the window variants are binned on the baseline's bins;
+  * the PATTERN ≤ 12 sensitivity keeps the same windows;
+  * the lag table keeps R1's CRLF table rows, so the identity check can compare text.
+* **Tests:**
+  * `analysis/r2/test_r2.py`: 36 checks, all passed. They cover the identity check, and a full run with R1's bands
+    into a temporary folder, whose value is R1's 7×10⁻⁴–5×10⁻³ Hz mean, −16.789 ± 3.355 s. They also check that the
+    window variants equal `compare.segmented_spectrum`, the sign through the stage's own band assembly (+30.38 and
+    −30.38 s for ±30 s), the weighted mean, the guard on throw-away git repositories, and that `r2.py` never names
+    the `compare_r2` section.
+  * `results/r2/test_compare_r2.py`: 31 checks on made-up values, all passed.
+  * The tests use only R1's bands and made-up data.
+* **Before registration:**
+  * `python analysis/r2/r2.py` stopped at the guard ("there is no git tag r2-registered").
+  * `dvc status` lists only the two new stages as changed, so the `dvc.lock` checksums of R1's and R3's outputs are
+    unchanged.
+  * Assumptions A-21 to A-24 are marked "decided (pre-registered, R2 plan)".
+* **Registration:** the maintainer approved it ("Commit and tag"). The plan, the assumptions, the code, the tests and
+  this entry are one commit, tagged `r2-registered`. Next, the maintainer pushes the commit and the tag, and the
+  commit's hash is recorded in a GitHub issue. R2 is computed only after that.

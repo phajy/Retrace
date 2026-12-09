@@ -41,3 +41,20 @@ lags:
   segment_s: 100000          # A-09: segment length (s)
   max_gap_fill_s: 200        # A-10: interpolate gaps up to this length inside a segment
   freq_bin_factor: 1.4       # A-11: geometric bins, f_hi = 1.4 f_lo (Zoghbi et al. 2010 "1.4 times")
+
+# R2 (results/r2/PLAN.md): R1's method with only the bands changed. Read only by the r2 stage, which also uses
+# exposures, lightcurves.dt_s and pattern_max, and lags; lightcurves.bands_kev only for its identity check.
+r2:
+  bands_kev:                 # paper (Fabian et al. 2009, Supplementary Information); A-21
+    soft: [0.5, 1.0]
+    hard: [3.0, 7.0]
+  f_range_hz: [7.0e-4, 5.0e-3]       # A-22: the R2 value; F09 gives only the lower limit
+  f_range_alt_hz: [7.0e-4, 1.0e-2]   # A-22: sensitivity, reported alongside
+  pattern_max_alt: 12                # A-07: sensitivity, reported alongside
+
+# F09's R2 number, for the comparison only (results/r2/PLAN.md). Read only by the compare_r2 stage; never an input to
+# the analysis.
+compare_r2:
+  f09_mean_lag_s: -6         # paper (Fabian et al. 2009, Supplementary Information); A-23: sign as in F09 Fig. 3
+  f09_error_s: 18            # A-24: taken as 1 sigma
+  rounding_s: 0.5            # A-24: both numbers are given to the nearest second
