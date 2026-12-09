@@ -1,0 +1,126 @@
+{
+  "what": "R2 against F09's mean lag above 7e-4 Hz between 0.5-1 keV and 3-7 keV (Supplementary Information), under the rule registered in results/r2/PLAN.md.",
+  "sign_convention": "lag > 0: hard (3-7 keV) lags soft (0.5-1 keV); F09's value taken in the sense of its Fig. 3 (A-23)",
+  "f09": {
+    "T_s": -6.0,
+    "S_s": 18.0,
+    "delta_s": 0.5,
+    "note": "S taken as 1 sigma; delta: both numbers are given to the nearest second (A-24)"
+  },
+  "ours": {
+    "m_s": -28.119023369848478,
+    "e_s": 17.09599445145172,
+    "n_bins": 2,
+    "f_range_hz": [
+      0.0007,
+      0.005
+    ]
+  },
+  "z_F": -1.2283608184030568,
+  "z_C": -0.8908227440748376,
+  "rho": 0.9497774695250956,
+  "rho_similar": true,
+  "outcome": "agrees, with differences",
+  "outcome_reason": "1 < |z_F| = 1.228 <= 2",
+  "thresholds": {
+    "agrees": "|z_F| <= 1",
+    "agrees, with differences": "1 < |z_F| <= 2",
+    "does not agree": "|z_F| > 2",
+    "rho_similar": [
+      0.67,
+      1.5
+    ]
+  },
+  "difference_m_minus_T_s": -22.119023369848478,
+  "own_spread_s": 7.246178756810693,
+  "own_spread_from": "edges moved -0.10 bin",
+  "within_own_spread": false,
+  "fact_not_checked": {
+    "abs_m_over_e": 1.6447726073905415,
+    "note": "whether our R2 is consistent with zero; F09's reading of its number (iron-L and iron-K varying together) is not part of R2"
+  },
+  "alongside_never_replacing_the_outcome": {
+    "sensitivity": {
+      "f_range_alt": {
+        "lag_s": -28.119023369848478,
+        "error_s": 17.09599445145172,
+        "z_F": -1.2283608184030568
+      },
+      "all_bins_reliable_or_not": {
+        "lag_s": -25.247033054093126,
+        "error_s": 9.277581136621093,
+        "z_F": -1.0688673219806122
+      },
+      "one_broad_bin": {
+        "lag_s": -16.703932872290903,
+        "error_s": 5.4106421955641295,
+        "z_F": -0.5944336476022588
+      },
+      "pattern_max_12": {
+        "lag_s": -28.028311850401813,
+        "error_s": 17.009738739772946,
+        "z_F": -1.2233232326831565
+      },
+      "background_subtract_false": {
+        "lag_s": -24.014072070640395,
+        "error_s": 11.013708117050768,
+        "z_F": -1.000395900916084
+      },
+      "sign_of_F09_value_reversed": {
+        "T_s": 6.0,
+        "z_F": -1.8947704321715357,
+        "outcome_would_be": "agrees, with differences"
+      }
+    },
+    "reference_variants": {
+      "edges moved -0.10 bin": {
+        "lag_s": -35.36520212665917,
+        "error_s": 16.582028440240347,
+        "z_F": -1.630771083955021
+      },
+      "edges moved -0.05 bin": {
+        "lag_s": -34.251575235805674,
+        "error_s": 17.128121434328925,
+        "z_F": -1.5689267784370318
+      },
+      "edges moved +0.05 bin": {
+        "lag_s": -26.09498061843968,
+        "error_s": 16.612427124866418,
+        "z_F": -1.1159573560516214
+      },
+      "edges moved +0.10 bin": {
+        "lag_s": -31.89366917224303,
+        "error_s": 15.561697138924051,
+        "z_F": -1.4379825060102704
+      },
+      "one 95 ks window per orbit": {
+        "lag_s": -28.219542840674965,
+        "error_s": 16.36843415176978,
+        "z_F": -1.2339430802138645
+      },
+      "one 90 ks window per orbit": {
+        "lag_s": -31.216724437084057,
+        "error_s": 16.53609336183768,
+        "z_F": -1.4003889660519457
+      },
+      "one 80 ks window per orbit": {
+        "lag_s": -27.32303848749553,
+        "error_s": 17.051479605067836,
+        "z_F": -1.1841564869018588
+      },
+      "100 ks window at the end of the usable stretch": {
+        "lag_s": -27.806914412730176,
+        "error_s": 18.936964074740953,
+        "z_F": -1.211028117605816
+      }
+    }
+  },
+  "plan": {
+    "path": "results/r2/PLAN.md",
+    "md5": "be011a68d48ec3b9be7ae8847001188a",
+    "registered_commit": "10ae02705590e34ab83d0cbd37f91d038d22518f"
+  },
+  "inputs": {
+    "analysis/r2/summary.json": "04ccb2e9795e984c7ba535890c627f8b"
+  }
+}

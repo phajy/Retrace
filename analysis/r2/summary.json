@@ -1,0 +1,349 @@
+{
+  "what": "R2: inverse-variance weighted mean of the reliable binned lags between 0.5-1 keV and 3-7 keV with frequency in [0.0007, 0.005) Hz, R1's method with only the bands changed (results/r2/PLAN.md, A-21, A-22). No F09 value is read here.",
+  "label": null,
+  "registration": {
+    "tag": "r2-registered",
+    "commit": "10ae02705590e34ab83d0cbd37f91d038d22518f"
+  },
+  "plan": {
+    "path": "results/r2/PLAN.md",
+    "md5": "be011a68d48ec3b9be7ae8847001188a"
+  },
+  "sign_convention": "lag > 0: hard (3-7 keV) lags soft (0.5-1 keV); lag < 0: soft lags hard",
+  "bands_kev": {
+    "soft": [
+      0.5,
+      1.0
+    ],
+    "hard": [
+      3.0,
+      7.0
+    ]
+  },
+  "pattern_max": 4,
+  "dt_s": 10.0,
+  "background_subtract": true,
+  "timing_gti": "orbit",
+  "segment_s": 100000,
+  "freq_bin_factor": 1.4,
+  "n_segments": 4,
+  "segments": [
+    {
+      "exposure": "0511580101_PNS001",
+      "tstart": 318024395.52516305,
+      "tstop": 318124395.52516305,
+      "n_bins": 10000,
+      "mean_soft_cps": 1.58636,
+      "mean_hard_cps": 0.064505,
+      "flaring_time_in_window_s": 800.0,
+      "bins_interpolated": 11
+    },
+    {
+      "exposure": "0511580201_PNS001",
+      "tstart": 318192633.88417673,
+      "tstop": 318292633.88417673,
+      "n_bins": 10000,
+      "mean_soft_cps": 2.30964,
+      "mean_hard_cps": 0.07949500000000001,
+      "flaring_time_in_window_s": 23700.0,
+      "bins_interpolated": 6
+    },
+    {
+      "exposure": "0511580301_PNU002",
+      "tstart": 318370819.6369411,
+      "tstop": 318470819.6369411,
+      "n_bins": 10000,
+      "mean_soft_cps": 2.06075,
+      "mean_hard_cps": 0.06369,
+      "flaring_time_in_window_s": 31400.0,
+      "bins_interpolated": 2
+    },
+    {
+      "exposure": "0511580401_PNU002",
+      "tstart": 318550621.02297854,
+      "tstop": 318650621.02297854,
+      "n_bins": 10000,
+      "mean_soft_cps": 1.6991800000000001,
+      "mean_hard_cps": 0.05348000000000001,
+      "flaring_time_in_window_s": 26600.0,
+      "bins_interpolated": 3
+    }
+  ],
+  "counts": {
+    "0511580101_PNS001": {
+      "SRC_soft": 184065,
+      "BKG_soft": 1579,
+      "SRC_hard": 8650,
+      "BKG_hard": 1133
+    },
+    "0511580201_PNS001": {
+      "SRC_soft": 236872,
+      "BKG_soft": 1967,
+      "SRC_hard": 9751,
+      "BKG_hard": 1732
+    },
+    "0511580301_PNU002": {
+      "SRC_soft": 216346,
+      "BKG_soft": 1876,
+      "SRC_hard": 9013,
+      "BKG_hard": 2346
+    },
+    "0511580401_PNU002": {
+      "SRC_soft": 173908,
+      "BKG_soft": 2075,
+      "SRC_hard": 8753,
+      "BKG_hard": 3383
+    }
+  },
+  "identity_check": {
+    "what": "Given R1's bands, the r2 code reproduces R1's outputs exactly",
+    "bands_kev": {
+      "soft": [
+        0.3,
+        1.0
+      ],
+      "hard": [
+        1.0,
+        4.0
+      ]
+    },
+    "light_curve_column_hashes_same_as_lightcurves_stage": true,
+    "unbinned_cross_spectrum_same_as_lags_stage": true,
+    "lag_table_rows_same_as_lag_frequency_csv": true,
+    "weighted_means_same_as_lags_summary": true,
+    "per_bin_on_baseline_edges_same_as_bin_spectra": true,
+    "inputs": {
+      "content_hashes.json": "7f7ee8c504e8524fd7424b0b64d5f4ee",
+      "unbinned_cross_spectrum.npz": "129040dccad52c9379f6d73a3937aad8",
+      "lag_frequency.csv": "65575e5cfa9b79ea56fae770108f018e",
+      "summary.json": "269f66aa7da601e95a1c8546fd095f98"
+    },
+    "passed": true
+  },
+  "r2": {
+    "f_range_hz": [
+      0.0007,
+      0.005
+    ],
+    "n_bins": 2,
+    "weighted_mean_lag_s": -28.119023369848478,
+    "error_s": 17.09599445145172
+  },
+  "bins_in_range": [
+    {
+      "f_lo_hz": 0.0007937147724604287,
+      "f_hi_hz": 0.0011112006814446,
+      "f_mean_hz": 0.0009550000000000001,
+      "K": 128,
+      "lag_s": -39.634874126337785,
+      "lag_err_s": 23.350276645140326,
+      "coh_raw": 0.16595775231474735,
+      "coh_intrinsic": 0.6481756303487511,
+      "reliable": 1
+    },
+    {
+      "f_lo_hz": 0.0011112006814446,
+      "f_hi_hz": 0.00155568095402244,
+      "f_mean_hz": 0.0013350000000000002,
+      "K": 176,
+      "lag_s": -14.813596783252022,
+      "lag_err_s": 25.099115546444484,
+      "coh_raw": 0.06023351207982813,
+      "coh_intrinsic": 0.32444239087537136,
+      "reliable": 1
+    },
+    {
+      "f_lo_hz": 0.00155568095402244,
+      "f_hi_hz": 0.002177953335631416,
+      "f_mean_hz": 0.0018650000000000001,
+      "K": 248,
+      "lag_s": -54.46643070429387,
+      "lag_err_s": 20.793585787296763,
+      "coh_raw": 0.03284272914059645,
+      "coh_intrinsic": null,
+      "reliable": 0
+    },
+    {
+      "f_lo_hz": 0.002177953335631416,
+      "f_hi_hz": 0.0030491346698839823,
+      "f_mean_hz": 0.0026100000000000003,
+      "K": 348,
+      "lag_s": -11.312162734051027,
+      "lag_err_s": 15.561327481025241,
+      "coh_raw": 0.021586350626821335,
+      "coh_intrinsic": null,
+      "reliable": 0
+    },
+    {
+      "f_lo_hz": 0.0030491346698839823,
+      "f_hi_hz": 0.004268788537837575,
+      "f_mean_hz": 0.003655,
+      "K": 488,
+      "lag_s": -13.924937315086995,
+      "lag_err_s": 23.876530150243266,
+      "coh_raw": 0.0033962197761579866,
+      "coh_intrinsic": null,
+      "reliable": 0
+    }
+  ],
+  "reliable_bins_f_range_hz": [
+    0.00024500000000000005,
+    0.0013350000000000002
+  ],
+  "reference_variants": {
+    "edges moved -0.10 bin": {
+      "f_range_hz": [
+        0.0007,
+        0.005
+      ],
+      "n_bins": 2,
+      "weighted_mean_lag_s": -35.36520212665917,
+      "error_s": 16.582028440240347
+    },
+    "edges moved -0.05 bin": {
+      "f_range_hz": [
+        0.0007,
+        0.005
+      ],
+      "n_bins": 2,
+      "weighted_mean_lag_s": -34.251575235805674,
+      "error_s": 17.128121434328925
+    },
+    "edges moved +0.05 bin": {
+      "f_range_hz": [
+        0.0007,
+        0.005
+      ],
+      "n_bins": 2,
+      "weighted_mean_lag_s": -26.09498061843968,
+      "error_s": 16.612427124866418
+    },
+    "edges moved +0.10 bin": {
+      "f_range_hz": [
+        0.0007,
+        0.005
+      ],
+      "n_bins": 3,
+      "weighted_mean_lag_s": -31.89366917224303,
+      "error_s": 15.561697138924051
+    },
+    "one 95 ks window per orbit": {
+      "f_range_hz": [
+        0.0007,
+        0.005
+      ],
+      "n_bins": 2,
+      "weighted_mean_lag_s": -28.219542840674965,
+      "error_s": 16.36843415176978
+    },
+    "one 90 ks window per orbit": {
+      "f_range_hz": [
+        0.0007,
+        0.005
+      ],
+      "n_bins": 2,
+      "weighted_mean_lag_s": -31.216724437084057,
+      "error_s": 16.53609336183768
+    },
+    "one 80 ks window per orbit": {
+      "f_range_hz": [
+        0.0007,
+        0.005
+      ],
+      "n_bins": 2,
+      "weighted_mean_lag_s": -27.32303848749553,
+      "error_s": 17.051479605067836
+    },
+    "100 ks window at the end of the usable stretch": {
+      "f_range_hz": [
+        0.0007,
+        0.005
+      ],
+      "n_bins": 2,
+      "weighted_mean_lag_s": -27.806914412730176,
+      "error_s": 18.936964074740953
+    }
+  },
+  "own_spread": {
+    "value_s": 7.246178756810693,
+    "from": "edges moved -0.10 bin",
+    "rule": "largest |m_v - m| over the reference variants that have a value (PLAN.md)",
+    "left_out_no_reliable_bin": []
+  },
+  "sensitivity": {
+    "f_range_alt": {
+      "f_range_hz": [
+        0.0007,
+        0.01
+      ],
+      "n_bins": 2,
+      "weighted_mean_lag_s": -28.119023369848478,
+      "error_s": 17.09599445145172
+    },
+    "all_bins_reliable_or_not": {
+      "f_range_hz": [
+        0.0007,
+        0.005
+      ],
+      "n_bins": 5,
+      "weighted_mean_lag_s": -25.247033054093126,
+      "error_s": 9.277581136621093
+    },
+    "one_broad_bin": {
+      "f_lo_hz": 0.0007,
+      "f_hi_hz": 0.005,
+      "f_mean_hz": 0.002845,
+      "n_freq": 430,
+      "K": 1720,
+      "lag_s": -16.703932872290903,
+      "lag_err_s": 5.4106421955641295,
+      "coh_raw": 0.030139020623607207,
+      "coh_intrinsic": 0.5253711508279482,
+      "reliable": 1
+    },
+    "pattern_max_12": {
+      "pattern_max": 12,
+      "n_segments": 4,
+      "value": {
+        "f_range_hz": [
+          0.0007,
+          0.005
+        ],
+        "n_bins": 2,
+        "weighted_mean_lag_s": -28.028311850401813,
+        "error_s": 17.009738739772946
+      }
+    },
+    "background_subtract_false": {
+      "background_subtract": false,
+      "n_segments": 4,
+      "value": {
+        "f_range_hz": [
+          0.0007,
+          0.005
+        ],
+        "n_bins": 4,
+        "weighted_mean_lag_s": -24.014072070640395,
+        "error_s": 11.013708117050768
+      }
+    }
+  },
+  "self_test_sign": {
+    "injected_lag_s": 30.0,
+    "injected_sense": "hard delayed relative to soft (expect lag > 0)",
+    "white_noise_median_lag_s_1e-4_to_3e-3_Hz": 29.809010703855684,
+    "passed": true,
+    "red_noise_leak_diagnostic": {
+      "psd": "~f^-2 above ~2.5e-4 Hz, 32 segments, rectangular window",
+      "median_lag_s_1e-4_to_3e-3_Hz": 27.658463715281318,
+      "ratio_recovered_to_injected": 0.9219487905093773,
+      "note": "red-noise leakage biases |lag| low for steep PSDs; see EXPLAIN.md"
+    }
+  },
+  "stingray_cross_check": {
+    "stingray_n_segments": 4,
+    "same_frequency_grid": true,
+    "max_abs_lag_difference_s": 9.094947017729282e-13,
+    "passed": true
+  }
+}

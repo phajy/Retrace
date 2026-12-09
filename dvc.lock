@@ -488,3 +488,174 @@ stages:
       hash: md5
       md5: 5149c529c3bf7e521f41f891742bc944
       size: 12147
+  r2:
+    cmd:
+    - python analysis/r2/test_r2.py
+    - python analysis/r2/r2.py
+    deps:
+    - path: analysis/lags/lag_frequency.csv
+      hash: md5
+      md5: 65575e5cfa9b79ea56fae770108f018e
+      size: 4023
+    - path: analysis/lags/lags.py
+      hash: md5
+      md5: 4b4b1149fb2323893254aea94f1711c2
+      size: 18994
+    - path: analysis/lags/output
+      hash: md5
+      md5: 7aed2a2cd1811a1305cd734f41daa98d.dir
+      size: 201268
+      nfiles: 1
+    - path: analysis/lags/summary.json
+      hash: md5
+      md5: 269f66aa7da601e95a1c8546fd095f98
+      size: 3215
+    - path: analysis/lightcurves/content_hashes.json
+      hash: md5
+      md5: 7f7ee8c504e8524fd7424b0b64d5f4ee
+      size: 2654
+    - path: analysis/lightcurves/lightcurves.py
+      hash: md5
+      md5: 66825183195bd15510c449fbf4cb03b6
+      size: 6641
+    - path: analysis/lightcurves/output
+      hash: md5
+      md5: e4ff83a3d9cba241eefe714faea9f063.dir
+      size: 2003947
+      nfiles: 8
+    - path: analysis/r2/r2.py
+      hash: md5
+      md5: 166c87905ec371ed162422e5b56977cc
+      size: 26389
+    - path: analysis/r2/test_r2.py
+      hash: md5
+      md5: f0ed259b38ac36d361cf0c6cc8c18cfd
+      size: 10613
+    - path: reduction/filter/output
+      hash: md5
+      md5: 2f37220141a0f185b23a6cf249b858c4.dir
+      size: 56526931
+      nfiles: 10
+    - path: results/compare/compare.py
+      hash: md5
+      md5: 1ca00a8d86bb4d8d8b2d06ab6f789b67
+      size: 52734
+    - path: results/r2/PLAN.md
+      hash: md5
+      md5: be011a68d48ec3b9be7ae8847001188a
+      size: 9861
+    - path: results/r2/compare_r2.py
+      hash: md5
+      md5: 1457412eaf821a604c787bfcbcb204b7
+      size: 7531
+    - path: tools/fits_hashes.py
+      hash: md5
+      md5: 7a4c38e1dc4e7d9eac93d27108e561c8
+      size: 1549
+    params:
+      params.yaml:
+        exposures:
+        - obsid: '0511580101'
+          expo: PNS001
+          include: true
+        - obsid: '0511580201'
+          expo: PNS001
+          include: true
+        - obsid: '0511580201'
+          expo: PNU027
+          include: false
+        - obsid: '0511580301'
+          expo: PNU002
+          include: true
+        - obsid: '0511580401'
+          expo: PNU002
+          include: true
+        lags:
+          background_subtract: true
+          timing_gti: orbit
+          segment_s: 100000
+          max_gap_fill_s: 200
+          freq_bin_factor: 1.4
+        lightcurves:
+          dt_s: 10
+          pattern_max: 4
+          bands_kev:
+            soft:
+            - 0.3
+            - 1.0
+            hard:
+            - 1.0
+            - 4.0
+        r2:
+          bands_kev:
+            soft:
+            - 0.5
+            - 1.0
+            hard:
+            - 3.0
+            - 7.0
+          f_range_hz:
+          - 0.0007
+          - 0.005
+          f_range_alt_hz:
+          - 0.0007
+          - 0.01
+          pattern_max_alt: 12
+    outs:
+    - path: analysis/r2/content_hashes.json
+      hash: md5
+      md5: 41c77c8436ddafbd08397061938e6c38
+      size: 2654
+    - path: analysis/r2/lag_frequency.csv
+      hash: md5
+      md5: b63e332e3ca1e9c73f007659855a3ff7
+      size: 3951
+    - path: analysis/r2/lag_frequency.png
+      hash: md5
+      md5: ba5ad47546b311684ab0a891b1120e2d
+      size: 53244
+    - path: analysis/r2/output
+      hash: md5
+      md5: 7a85ccb888ddf1e37f7fea0bd60efaaa.dir
+      size: 1946548
+      nfiles: 5
+    - path: analysis/r2/summary.json
+      hash: md5
+      md5: 04ccb2e9795e984c7ba535890c627f8b
+      size: 9161
+  compare_r2:
+    cmd:
+    - python results/r2/test_compare_r2.py
+    - python results/r2/compare_r2.py
+    deps:
+    - path: analysis/r2/summary.json
+      hash: md5
+      md5: 04ccb2e9795e984c7ba535890c627f8b
+      size: 9161
+    - path: results/r2/PLAN.md
+      hash: md5
+      md5: be011a68d48ec3b9be7ae8847001188a
+      size: 9861
+    - path: results/r2/compare_r2.py
+      hash: md5
+      md5: 1457412eaf821a604c787bfcbcb204b7
+      size: 7531
+    - path: results/r2/test_compare_r2.py
+      hash: md5
+      md5: 29f75aad18842cecf4d0c322bf4b3bac
+      size: 7084
+    - path: tools/status_page.py
+      hash: md5
+      md5: 3c42d1cf44a0f104d58adc21f13985ce
+      size: 45799
+    params:
+      params.yaml:
+        compare_r2:
+          f09_mean_lag_s: -6
+          f09_error_s: 18
+          rounding_s: 0.5
+    outs:
+    - path: results/r2/comparison.json
+      hash: md5
+      md5: c66a3b37421e5c35c7b9124bb2e18094
+      size: 3883
