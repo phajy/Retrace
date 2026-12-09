@@ -1,0 +1,70 @@
+/Users/phajy/GitHub/Retrace-checks/R2-check/.venv/lib/python3.15/site-packages/stingray/utils.py:54: UserWarning: The recommended numba package is not installed. Some functionality might be slower.
+  warnings.warn(
+self-test passed: 25 bins, empty bin 1.400000e-05-1.960000e-05 Hz, median lag 29.994821 s
+loading P0511580101PNS001PIEVLI0000.FTZ
+  0511580101 PNS001: centroid 0.770 arcsec, fit rms 0.291/0.311 pix, BACKRAT 1.000000, intersection 110.3268 ks, window +4.100 ks, outside flare 0.800 ks, gaps 11
+loading P0511580201PNS001PIEVLI0000.FTZ
+  0511580201 PNS001: centroid 0.711 arcsec, fit rms 0.289/0.325 pix, BACKRAT 1.000000, intersection 76.2838 ks, window +0.000 ks, outside flare 23.700 ks, gaps 6
+loading P0511580301PNU002PIEVLI0000.FTZ
+  0511580301 PNU002: centroid 1.862 arcsec, fit rms 0.289/0.298 pix, BACKRAT 1.000000, intersection 68.5931 ks, window +0.000 ks, outside flare 31.400 ks, gaps 2
+loading P0511580401PNU002PIEVLI0000.FTZ
+  0511580401 PNU002: centroid 1.847 arcsec, fit rms 0.289/0.303 pix, BACKRAT 1.000000, intersection 73.3900 ks, window +0.000 ks, outside flare 26.600 ks, gaps 3
+{
+  "r3_gti_total_ks": 328.5938048570752,
+  "r3_per_exposure_s": {
+    "0511580101_PNS001": 110326.78827440739,
+    "0511580201_PNS001": 76283.8419520855,
+    "0511580301_PNU002": 68593.13636744022,
+    "0511580401_PNU002": 73390.03826314211
+  },
+  "r1_high_freq_mean_lag_s": -16.789131939569263,
+  "r1_high_freq_mean_err_s": 3.3553378354805523,
+  "r1_high_freq_mean_n": 5,
+  "r1_n_reliable": 9,
+  "r2_mean_lag_s": -28.119023369848478,
+  "r2_mean_err_s": 17.09599445145172,
+  "r2_mean_n": 2,
+  "r2_n_reliable": 6,
+  "windows": [
+    {
+      "id": "0511580101_PNS001",
+      "offset_ks": 4.1,
+      "outside_flare_ks": 0.8,
+      "n_gap_bins": 11,
+      "intersection_ks": 110.32678827440739,
+      "centroid_offset_arcsec": 0.7697868436777339,
+      "fit_rms_x": 0.2906518381854271,
+      "backrat": 1.0
+    },
+    {
+      "id": "0511580201_PNS001",
+      "offset_ks": 0.0,
+      "outside_flare_ks": 23.7,
+      "n_gap_bins": 6,
+      "intersection_ks": 76.2838419520855,
+      "centroid_offset_arcsec": 0.7106625225984039,
+      "fit_rms_x": 0.28875631861222345,
+      "backrat": 1.0
+    },
+    {
+      "id": "0511580301_PNU002",
+      "offset_ks": 0.0,
+      "outside_flare_ks": 31.4,
+      "n_gap_bins": 2,
+      "intersection_ks": 68.59313636744022,
+      "centroid_offset_arcsec": 1.8619600754799213,
+      "fit_rms_x": 0.2888526785689815,
+      "backrat": 1.0
+    },
+    {
+      "id": "0511580401_PNU002",
+      "offset_ks": 0.0,
+      "outside_flare_ks": 26.6,
+      "n_gap_bins": 3,
+      "intersection_ks": 73.3900382631421,
+      "centroid_offset_arcsec": 1.8472489515758248,
+      "fit_rms_x": 0.28888637068819595,
+      "backrat": 1.0
+    }
+  ]
+}

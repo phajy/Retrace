@@ -1,0 +1,1153 @@
+{
+  "self_test": {
+    "median_lag_s": 29.99482122698386,
+    "n_bins": 25,
+    "empty_bin_hz": [
+      1.3999999986e-05,
+      1.95999999804e-05
+    ]
+  },
+  "r3_gti_total_s": 328593.8048570752,
+  "r3_gti_total_ks": 328.5938048570752,
+  "r3_per_exposure_s": {
+    "0511580101_PNS001": 110326.78827440739,
+    "0511580201_PNS001": 76283.8419520855,
+    "0511580301_PNU002": 68593.13636744022,
+    "0511580401_PNU002": 73390.03826314211
+  },
+  "exposures": [
+    {
+      "obsid": "0511580101",
+      "expo": "PNS001",
+      "centroid": {
+        "iterations": 6,
+        "n_events": 336395,
+        "offset_arcsec": 0.7697868436777339,
+        "shift_pix": 0.0
+      },
+      "centroid_rawx": 37.03367099143088,
+      "centroid_rawy": 190.63955639827847,
+      "background_rawx": 12.033670991430881,
+      "background_rawy": 190.63955639827847,
+      "fit_rms_x": 0.2906518381854271,
+      "fit_rms_y": 0.31070348303573336,
+      "fit_k": 2,
+      "fit_n_sample": 317586,
+      "scale_x_arcsec": 0.05000000000000004,
+      "scale_y_arcsec": 0.05000000000000004,
+      "src_events_not_on_ccd4": 0,
+      "src_area": {
+        "n_grid": 15373,
+        "n_good": 15373,
+        "fully_on_good_pixels": true,
+        "area_arcsec2": 3848.4510006474966,
+        "grid_area_arcsec2": 3843.25,
+        "geometric_area_arcsec2": 3848.4510006474966
+      },
+      "bkg_area": {
+        "n_grid": 15373,
+        "n_good": 15373,
+        "fully_on_good_pixels": true,
+        "area_arcsec2": 3848.4510006474966,
+        "grid_area_arcsec2": 3843.25,
+        "geometric_area_arcsec2": 3848.4510006474966
+      },
+      "backrat": 1.0,
+      "standard_gti_s": 121519.48777979612,
+      "flare_gti_s": 110400.0,
+      "intersection_s": 110326.78827440739,
+      "flare_info": {
+        "n_bins": 1216,
+        "n_kept": 1104,
+        "n_dropped_no_exposure": 0,
+        "counts_sum": 34315.0
+      },
+      "n_bins": 12159,
+      "span_s": 121590.0,
+      "window": {
+        "start_index": 410,
+        "offset_s": 4100.0,
+        "time_outside_flare_s": 800.0,
+        "n_valid_windows": 2159,
+        "n_gap_bins": 11,
+        "n_partial_bins": 5,
+        "n_zero_bins": 6
+      },
+      "bands_ev": {
+        "r1_soft": [
+          300,
+          1000
+        ],
+        "r1_hard": [
+          1000,
+          4000
+        ],
+        "r2_soft": [
+          500,
+          1000
+        ],
+        "r2_hard": [
+          3000,
+          7000
+        ]
+      }
+    },
+    {
+      "obsid": "0511580201",
+      "expo": "PNS001",
+      "centroid": {
+        "iterations": 6,
+        "n_events": 430465,
+        "offset_arcsec": 0.7106625225984039,
+        "shift_pix": 0.0
+      },
+      "centroid_rawx": 36.97308626436066,
+      "centroid_rawy": 190.8099032324811,
+      "background_rawx": 11.97308626436066,
+      "background_rawy": 190.8099032324811,
+      "fit_rms_x": 0.28875631861222345,
+      "fit_rms_y": 0.32488306258331756,
+      "fit_k": 2,
+      "fit_n_sample": 412647,
+      "scale_x_arcsec": 0.05000000000000004,
+      "scale_y_arcsec": 0.05000000000000004,
+      "src_events_not_on_ccd4": 0,
+      "src_area": {
+        "n_grid": 15373,
+        "n_good": 15373,
+        "fully_on_good_pixels": true,
+        "area_arcsec2": 3848.4510006474966,
+        "grid_area_arcsec2": 3843.25,
+        "geometric_area_arcsec2": 3848.4510006474966
+      },
+      "bkg_area": {
+        "n_grid": 15373,
+        "n_good": 15373,
+        "fully_on_good_pixels": true,
+        "area_arcsec2": 3848.4510006474966,
+        "grid_area_arcsec2": 3843.25,
+        "geometric_area_arcsec2": 3848.4510006474966
+      },
+      "backrat": 1.0,
+      "standard_gti_s": 102097.55832713842,
+      "flare_gti_s": 76300.0,
+      "intersection_s": 76283.8419520855,
+      "flare_info": {
+        "n_bins": 1022,
+        "n_kept": 763,
+        "n_dropped_no_exposure": 0,
+        "counts_sum": 68424.0
+      },
+      "n_bins": 10211,
+      "span_s": 102110.0,
+      "window": {
+        "start_index": 0,
+        "offset_s": 0.0,
+        "time_outside_flare_s": 23700.0,
+        "n_valid_windows": 212,
+        "n_gap_bins": 6,
+        "n_partial_bins": 5,
+        "n_zero_bins": 1
+      },
+      "bands_ev": {
+        "r1_soft": [
+          300,
+          1000
+        ],
+        "r1_hard": [
+          1000,
+          4000
+        ],
+        "r2_soft": [
+          500,
+          1000
+        ],
+        "r2_hard": [
+          3000,
+          7000
+        ]
+      }
+    },
+    {
+      "obsid": "0511580301",
+      "expo": "PNU002",
+      "centroid": {
+        "iterations": 8,
+        "n_events": 387921,
+        "offset_arcsec": 1.8619600754799213,
+        "shift_pix": 0.0
+      },
+      "centroid_rawx": 37.163300624709564,
+      "centroid_rawy": 189.84235613359854,
+      "background_rawx": 12.163300624709564,
+      "background_rawy": 189.84235613359854,
+      "fit_rms_x": 0.2888526785689815,
+      "fit_rms_y": 0.29754240299783297,
+      "fit_k": 2,
+      "fit_n_sample": 416128,
+      "scale_x_arcsec": 0.05000000000000004,
+      "scale_y_arcsec": 0.05000000000000004,
+      "src_events_not_on_ccd4": 0,
+      "src_area": {
+        "n_grid": 15373,
+        "n_good": 15373,
+        "fully_on_good_pixels": true,
+        "area_arcsec2": 3848.4510006474966,
+        "grid_area_arcsec2": 3843.25,
+        "geometric_area_arcsec2": 3848.4510006474966
+      },
+      "bkg_area": {
+        "n_grid": 15373,
+        "n_good": 15373,
+        "fully_on_good_pixels": true,
+        "area_arcsec2": 3848.4510006474966,
+        "grid_area_arcsec2": 3843.25,
+        "geometric_area_arcsec2": 3848.4510006474966
+      },
+      "backrat": 1.0,
+      "standard_gti_s": 103983.9440997243,
+      "flare_gti_s": 68600.0,
+      "intersection_s": 68593.13636744022,
+      "flare_info": {
+        "n_bins": 1042,
+        "n_kept": 686,
+        "n_dropped_no_exposure": 0,
+        "counts_sum": 105088.0
+      },
+      "n_bins": 10410,
+      "span_s": 104100.0,
+      "window": {
+        "start_index": 0,
+        "offset_s": 0.0,
+        "time_outside_flare_s": 31400.0,
+        "n_valid_windows": 398,
+        "n_gap_bins": 2,
+        "n_partial_bins": 2,
+        "n_zero_bins": 0
+      },
+      "bands_ev": {
+        "r1_soft": [
+          300,
+          1000
+        ],
+        "r1_hard": [
+          1000,
+          4000
+        ],
+        "r2_soft": [
+          500,
+          1000
+        ],
+        "r2_hard": [
+          3000,
+          7000
+        ]
+      }
+    },
+    {
+      "obsid": "0511580401",
+      "expo": "PNU002",
+      "centroid": {
+        "iterations": 9,
+        "n_events": 308745,
+        "offset_arcsec": 1.8472489515758248,
+        "shift_pix": 0.0
+      },
+      "centroid_rawx": 36.790341097904985,
+      "centroid_rawy": 190.42859525826796,
+      "background_rawx": 11.790341097904985,
+      "background_rawy": 190.42859525826796,
+      "fit_rms_x": 0.28888637068819595,
+      "fit_rms_y": 0.3028286868288824,
+      "fit_k": 2,
+      "fit_n_sample": 392259,
+      "scale_x_arcsec": 0.05000000000000004,
+      "scale_y_arcsec": 0.05000000000000004,
+      "src_events_not_on_ccd4": 0,
+      "src_area": {
+        "n_grid": 15373,
+        "n_good": 15373,
+        "fully_on_good_pixels": true,
+        "area_arcsec2": 3848.4510006474966,
+        "grid_area_arcsec2": 3843.25,
+        "geometric_area_arcsec2": 3848.4510006474966
+      },
+      "bkg_area": {
+        "n_grid": 15373,
+        "n_good": 15373,
+        "fully_on_good_pixels": true,
+        "area_arcsec2": 3848.4510006474966,
+        "grid_area_arcsec2": 3843.25,
+        "geometric_area_arcsec2": 3848.4510006474966
+      },
+      "backrat": 1.0,
+      "standard_gti_s": 101797.40952175856,
+      "flare_gti_s": 73400.0,
+      "intersection_s": 73390.03826314211,
+      "flare_info": {
+        "n_bins": 1019,
+        "n_kept": 734,
+        "n_dropped_no_exposure": 0,
+        "counts_sum": 104931.0
+      },
+      "n_bins": 10180,
+      "span_s": 101800.0,
+      "window": {
+        "start_index": 0,
+        "offset_s": 0.0,
+        "time_outside_flare_s": 26600.0,
+        "n_valid_windows": 181,
+        "n_gap_bins": 3,
+        "n_partial_bins": 3,
+        "n_zero_bins": 0
+      },
+      "bands_ev": {
+        "r1_soft": [
+          300,
+          1000
+        ],
+        "r1_hard": [
+          1000,
+          4000
+        ],
+        "r2_soft": [
+          500,
+          1000
+        ],
+        "r2_hard": [
+          3000,
+          7000
+        ]
+      }
+    }
+  ],
+  "r1": {
+    "noise_soft": 325284.53121378133,
+    "noise_hard": 68711.07059762569,
+    "counts": [
+      {
+        "soft": {
+          "src_counts_window": 268303.0,
+          "bkg_counts_window": 2056.0,
+          "src_counts_exposed": 268226.0,
+          "bkg_counts_exposed": 2056.0
+        },
+        "hard": {
+          "src_counts_window": 56779.0,
+          "bkg_counts_window": 782.0,
+          "src_counts_exposed": 56767.0,
+          "bkg_counts_exposed": 782.0
+        },
+        "obsid": "0511580101",
+        "expo": "PNS001"
+      },
+      {
+        "soft": {
+          "src_counts_window": 384618.0,
+          "bkg_counts_window": 3106.0,
+          "src_counts_exposed": 384526.0,
+          "bkg_counts_exposed": 3105.0
+        },
+        "hard": {
+          "src_counts_window": 87790.0,
+          "bkg_counts_window": 1835.0,
+          "src_counts_exposed": 87770.0,
+          "bkg_counts_exposed": 1835.0
+        },
+        "obsid": "0511580201",
+        "expo": "PNS001"
+      },
+      {
+        "soft": {
+          "src_counts_window": 347486.0,
+          "bkg_counts_window": 2864.0,
+          "src_counts_exposed": 347460.0,
+          "bkg_counts_exposed": 2864.0
+        },
+        "hard": {
+          "src_counts_window": 69504.0,
+          "bkg_counts_window": 2075.0,
+          "src_counts_exposed": 69495.0,
+          "bkg_counts_exposed": 2075.0
+        },
+        "obsid": "0511580301",
+        "expo": "PNU002"
+      },
+      {
+        "soft": {
+          "src_counts_window": 289138.0,
+          "bkg_counts_window": 3103.0,
+          "src_counts_exposed": 289112.0,
+          "bkg_counts_exposed": 3101.0
+        },
+        "hard": {
+          "src_counts_window": 52528.0,
+          "bkg_counts_window": 3447.0,
+          "src_counts_exposed": 52525.0,
+          "bkg_counts_exposed": 3447.0
+        },
+        "obsid": "0511580401",
+        "expo": "PNU002"
+      }
+    ],
+    "high_freq_mean_lag_s": -16.789131939569263,
+    "high_freq_mean_err_s": 3.3553378354805523,
+    "high_freq_mean_n": 5,
+    "high_freq_mean_bin_indices": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "f_range_hz": [
+      0.0007,
+      0.005
+    ],
+    "bins": [
+      {
+        "f_lo_hz": 9.999999990000001e-06,
+        "f_hi_hz": 1.3999999986e-05,
+        "f_mean_hz": 1e-05,
+        "n_freq": 1,
+        "K": 4,
+        "lag_s": -1333.2238717365074,
+        "lag_err_s": 1204.2134014471303,
+        "coherence_raw": 0.9562066280678759,
+        "coherence_intrinsic": 0.9568281377654702,
+        "coherence_intrinsic_err": 0.03121152000280823,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 1.95999999804e-05,
+        "f_hi_hz": 2.7439999972559997e-05,
+        "f_mean_hz": 2e-05,
+        "n_freq": 1,
+        "K": 4,
+        "lag_s": 300.6146857621063,
+        "lag_err_s": 458.52380243471,
+        "coherence_raw": 0.9741268678027108,
+        "coherence_intrinsic": 0.9756272712254466,
+        "coherence_intrinsic_err": 0.017480300806411914,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 2.7439999972559997e-05,
+        "f_hi_hz": 3.841599996158399e-05,
+        "f_mean_hz": 3.0000000000000004e-05,
+        "n_freq": 1,
+        "K": 4,
+        "lag_s": -782.7611128573868,
+        "lag_err_s": 484.0404460465445,
+        "coherence_raw": 0.9375611169039285,
+        "coherence_intrinsic": 0.9412664412042839,
+        "coherence_intrinsic_err": 0.04289164205708975,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 3.841599996158399e-05,
+        "f_hi_hz": 5.3782399946217584e-05,
+        "f_mean_hz": 4.5e-05,
+        "n_freq": 2,
+        "K": 8,
+        "lag_s": 452.7445949437427,
+        "lag_err_s": 197.48146756845642,
+        "coherence_raw": 0.9524865787073147,
+        "coherence_intrinsic": 0.9561998341807219,
+        "coherence_intrinsic_err": 0.022439669103323377,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 5.3782399946217584e-05,
+        "f_hi_hz": 7.529535992470461e-05,
+        "f_mean_hz": 6.500000000000001e-05,
+        "n_freq": 2,
+        "K": 8,
+        "lag_s": 119.79954472958393,
+        "lag_err_s": 160.7444810282631,
+        "coherence_raw": 0.9354912948038381,
+        "coherence_intrinsic": 0.9380491772098138,
+        "coherence_intrinsic_err": 0.03199676802910422,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 7.529535992470461e-05,
+        "f_hi_hz": 0.00010541350389458646,
+        "f_mean_hz": 9e-05,
+        "n_freq": 3,
+        "K": 12,
+        "lag_s": 141.1480380989002,
+        "lag_err_s": 170.12875008468484,
+        "coherence_raw": 0.8182421189772454,
+        "coherence_intrinsic": 0.8242931334412185,
+        "coherence_intrinsic_err": 0.07902748097577168,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.00010541350389458646,
+        "f_hi_hz": 0.00014757890545242104,
+        "f_mean_hz": 0.000125,
+        "n_freq": 4,
+        "K": 16,
+        "lag_s": 105.60760594111042,
+        "lag_err_s": 84.01049775633818,
+        "coherence_raw": 0.8777206373003605,
+        "coherence_intrinsic": 0.885218663630268,
+        "coherence_intrinsic_err": 0.043169657279982614,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.00014757890545242104,
+        "f_hi_hz": 0.00020661046763338945,
+        "f_mean_hz": 0.00017500000000000003,
+        "n_freq": 6,
+        "K": 24,
+        "lag_s": 162.77661294168712,
+        "lag_err_s": 53.072602390823434,
+        "coherence_raw": 0.8595035047899621,
+        "coherence_intrinsic": 0.8715140029309065,
+        "coherence_intrinsic_err": 0.03978782694366488,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.00020661046763338945,
+        "f_hi_hz": 0.0002892546546867452,
+        "f_mean_hz": 0.00024500000000000005,
+        "n_freq": 8,
+        "K": 32,
+        "lag_s": 210.5301158116164,
+        "lag_err_s": 32.28897965882116,
+        "coherence_raw": 0.8634700854400321,
+        "coherence_intrinsic": 0.8819550891932426,
+        "coherence_intrinsic_err": 0.03154532677318734,
+        "reliable": true
+      },
+      {
+        "f_lo_hz": 0.0002892546546867452,
+        "f_hi_hz": 0.0004049565165614433,
+        "f_mean_hz": 0.00034500000000000004,
+        "n_freq": 12,
+        "K": 48,
+        "lag_s": 91.33803213630193,
+        "lag_err_s": 29.351294506064153,
+        "coherence_raw": 0.720140099941745,
+        "coherence_intrinsic": 0.7553256745191551,
+        "coherence_intrinsic_err": 0.05762419842105096,
+        "reliable": true
+      },
+      {
+        "f_lo_hz": 0.0004049565165614433,
+        "f_hi_hz": 0.0005669391231860205,
+        "f_mean_hz": 0.000485,
+        "n_freq": 16,
+        "K": 64,
+        "lag_s": 18.885847920991637,
+        "lag_err_s": 21.516701059078233,
+        "coherence_raw": 0.6450337858966995,
+        "coherence_intrinsic": 0.7194351161039156,
+        "coherence_intrinsic_err": 0.059017305708175864,
+        "reliable": true
+      },
+      {
+        "f_lo_hz": 0.0005669391231860205,
+        "f_hi_hz": 0.0007937147724604287,
+        "f_mean_hz": 0.00068,
+        "n_freq": 23,
+        "K": 92,
+        "lag_s": -12.417350923876562,
+        "lag_err_s": 14.391174280480804,
+        "coherence_raw": 0.5897459831886596,
+        "coherence_intrinsic": 0.7268595313099324,
+        "coherence_intrinsic_err": 0.0489863005308945,
+        "reliable": true
+      },
+      {
+        "f_lo_hz": 0.0007937147724604287,
+        "f_hi_hz": 0.0011112006814446,
+        "f_mean_hz": 0.0009550000000000001,
+        "n_freq": 32,
+        "K": 128,
+        "lag_s": -16.280566352607174,
+        "lag_err_s": 10.171281864486367,
+        "coherence_raw": 0.511880354978617,
+        "coherence_intrinsic": 0.7430044915644636,
+        "coherence_intrinsic_err": 0.042329761253177854,
+        "reliable": true
+      },
+      {
+        "f_lo_hz": 0.0011112006814446,
+        "f_hi_hz": 0.00155568095402244,
+        "f_mean_hz": 0.0013350000000000002,
+        "n_freq": 44,
+        "K": 176,
+        "lag_s": -31.679741123563655,
+        "lag_err_s": 8.058573330967949,
+        "coherence_raw": 0.3833837546884743,
+        "coherence_intrinsic": 0.9122176559181768,
+        "coherence_intrinsic_err": 0.05547397601047172,
+        "reliable": true
+      },
+      {
+        "f_lo_hz": 0.00155568095402244,
+        "f_hi_hz": 0.002177953335631416,
+        "f_mean_hz": 0.0018650000000000001,
+        "n_freq": 62,
+        "K": 248,
+        "lag_s": -16.935449845797788,
+        "lag_err_s": 5.768859083700003,
+        "coherence_raw": 0.3061267097006365,
+        "coherence_intrinsic": 0.8571946502185667,
+        "coherence_intrinsic_err": 0.05519798289145283,
+        "reliable": true
+      },
+      {
+        "f_lo_hz": 0.002177953335631416,
+        "f_hi_hz": 0.0030491346698839823,
+        "f_mean_hz": 0.0026100000000000003,
+        "n_freq": 87,
+        "K": 348,
+        "lag_s": -12.696460048241493,
+        "lag_err_s": 7.246703172591394,
+        "coherence_raw": 0.09234046122113215,
+        "coherence_intrinsic": 0.8199104417357178,
+        "coherence_intrinsic_err": 0.13255694354388758,
+        "reliable": true
+      },
+      {
+        "f_lo_hz": 0.0030491346698839823,
+        "f_hi_hz": 0.004268788537837575,
+        "f_mean_hz": 0.003655,
+        "n_freq": 122,
+        "K": 488,
+        "lag_s": -6.505395856713988,
+        "lag_err_s": 8.256826978005448,
+        "coherence_raw": 0.02770681200672847,
+        "coherence_intrinsic": 0.5546589675085536,
+        "coherence_intrinsic_err": 0.15158139832183024,
+        "reliable": true
+      },
+      {
+        "f_lo_hz": 0.004268788537837575,
+        "f_hi_hz": 0.005976303952972604,
+        "f_mean_hz": 0.00512,
+        "n_freq": 171,
+        "K": 684,
+        "lag_s": -14.22328898638177,
+        "lag_err_s": 8.156103644623466,
+        "coherence_raw": 0.010506587440406485,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.005976303952972604,
+        "f_hi_hz": 0.008366825534161645,
+        "f_mean_hz": 0.007170000000000001,
+        "n_freq": 239,
+        "K": 956,
+        "lag_s": -14.117070404691729,
+        "lag_err_s": 30.81252939133896,
+        "coherence_raw": 0.00027135729243668626,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.008366825534161645,
+        "f_hi_hz": 0.011713555747826303,
+        "f_mean_hz": 0.01004,
+        "n_freq": 335,
+        "K": 1340,
+        "lag_s": 27.396585817893445,
+        "lag_err_s": 19.565773128891912,
+        "coherence_raw": 0.00024487117068981023,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.011713555747826303,
+        "f_hi_hz": 0.016398978046956822,
+        "f_mean_hz": 0.014055000000000002,
+        "n_freq": 468,
+        "K": 1872,
+        "lag_s": -17.769340760221912,
+        "lag_err_s": 7.3697438079621485,
+        "coherence_raw": 0.0006301793557530682,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.016398978046956822,
+        "f_hi_hz": 0.02295856926573955,
+        "f_mean_hz": 0.019675,
+        "n_freq": 656,
+        "K": 2624,
+        "lag_s": -19.731670194207947,
+        "lag_err_s": 4.311441378643836,
+        "coherence_raw": 0.0006703178290832799,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.02295856926573955,
+        "f_hi_hz": 0.03214199697203537,
+        "f_mean_hz": 0.027549999999999998,
+        "n_freq": 919,
+        "K": 3676,
+        "lag_s": 14.210470673808079,
+        "lag_err_s": 3.96200079624724,
+        "coherence_raw": 0.0002890925314965077,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.03214199697203537,
+        "f_hi_hz": 0.04499879576084951,
+        "f_mean_hz": 0.03857,
+        "n_freq": 1285,
+        "K": 5140,
+        "lag_s": -12.886633657446637,
+        "lag_err_s": 1.599046560095678,
+        "coherence_raw": 0.0006473578474240263,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.04499879576084951,
+        "f_hi_hz": 0.06299831406518931,
+        "f_mean_hz": 0.047495,
+        "n_freq": 500,
+        "K": 2000,
+        "lag_s": 0.48575231198253593,
+        "lag_err_s": 4.718274189202997,
+        "coherence_raw": 0.00012608498650817164,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      }
+    ]
+  },
+  "r2": {
+    "noise_soft": 194807.27165382326,
+    "noise_hard": 9644.883483443899,
+    "counts": [
+      {
+        "soft": {
+          "src_counts_window": 159710.0,
+          "bkg_counts_window": 1210.0,
+          "src_counts_exposed": 159655.0,
+          "bkg_counts_exposed": 1210.0
+        },
+        "hard": {
+          "src_counts_window": 6848.0,
+          "bkg_counts_window": 401.0,
+          "src_counts_exposed": 6846.0,
+          "bkg_counts_exposed": 401.0
+        },
+        "obsid": "0511580101",
+        "expo": "PNS001"
+      },
+      {
+        "soft": {
+          "src_counts_window": 232820.0,
+          "bkg_counts_window": 1887.0,
+          "src_counts_exposed": 232767.0,
+          "bkg_counts_exposed": 1887.0
+        },
+        "hard": {
+          "src_counts_window": 9215.0,
+          "bkg_counts_window": 1266.0,
+          "src_counts_exposed": 9211.0,
+          "bkg_counts_exposed": 1266.0
+        },
+        "obsid": "0511580201",
+        "expo": "PNS001"
+      },
+      {
+        "soft": {
+          "src_counts_window": 207785.0,
+          "bkg_counts_window": 1731.0,
+          "src_counts_exposed": 207770.0,
+          "bkg_counts_exposed": 1731.0
+        },
+        "hard": {
+          "src_counts_window": 8128.0,
+          "bkg_counts_window": 1759.0,
+          "src_counts_exposed": 8128.0,
+          "bkg_counts_exposed": 1759.0
+        },
+        "obsid": "0511580301",
+        "expo": "PNU002"
+      },
+      {
+        "soft": {
+          "src_counts_window": 171859.0,
+          "bkg_counts_window": 1954.0,
+          "src_counts_exposed": 171844.0,
+          "bkg_counts_exposed": 1953.0
+        },
+        "hard": {
+          "src_counts_window": 8149.0,
+          "bkg_counts_window": 2802.0,
+          "src_counts_exposed": 8148.0,
+          "bkg_counts_exposed": 2801.0
+        },
+        "obsid": "0511580401",
+        "expo": "PNU002"
+      }
+    ],
+    "mean_lag_s": -28.119023369848478,
+    "mean_err_s": 17.09599445145172,
+    "mean_n": 2,
+    "mean_bin_indices": [
+      12,
+      13
+    ],
+    "f_range_hz": [
+      0.0007,
+      0.005
+    ],
+    "bands_kev": {
+      "soft": [
+        0.5,
+        1.0
+      ],
+      "hard": [
+        3.0,
+        7.0
+      ]
+    },
+    "bins": [
+      {
+        "f_lo_hz": 9.999999990000001e-06,
+        "f_hi_hz": 1.3999999986e-05,
+        "f_mean_hz": 1e-05,
+        "n_freq": 1,
+        "K": 4,
+        "lag_s": -2689.90829210733,
+        "lag_err_s": 1167.68872965836,
+        "coherence_raw": 0.9587148966384924,
+        "coherence_intrinsic": 0.9741674781765567,
+        "coherence_intrinsic_err": 0.022621393821255328,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 1.95999999804e-05,
+        "f_hi_hz": 2.7439999972559997e-05,
+        "f_mean_hz": 2e-05,
+        "n_freq": 1,
+        "K": 4,
+        "lag_s": 1005.172117165886,
+        "lag_err_s": 725.9982898705648,
+        "coherence_raw": 0.9375711755052731,
+        "coherence_intrinsic": 0.9585201332623473,
+        "coherence_intrinsic_err": 0.034854552090905315,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 2.7439999972559997e-05,
+        "f_hi_hz": 3.841599996158399e-05,
+        "f_mean_hz": 3.0000000000000004e-05,
+        "n_freq": 1,
+        "K": 4,
+        "lag_s": -577.4903334578754,
+        "lag_err_s": 1146.7458962135538,
+        "coherence_raw": 0.7279137726035986,
+        "coherence_intrinsic": 0.7684076063619636,
+        "coherence_intrinsic_err": 0.19193180036262217,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 3.841599996158399e-05,
+        "f_hi_hz": 5.3782399946217584e-05,
+        "f_mean_hz": 4.5e-05,
+        "n_freq": 2,
+        "K": 8,
+        "lag_s": 134.90113514014607,
+        "lag_err_s": 260.9971521436883,
+        "coherence_raw": 0.9198517366159643,
+        "coherence_intrinsic": 0.981617646709024,
+        "coherence_intrinsic_err": 0.031060800011609824,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 5.3782399946217584e-05,
+        "f_hi_hz": 7.529535992470461e-05,
+        "f_mean_hz": 6.500000000000001e-05,
+        "n_freq": 2,
+        "K": 8,
+        "lag_s": 167.69010540186585,
+        "lag_err_s": 172.9279312829619,
+        "coherence_raw": 0.9260920934118393,
+        "coherence_intrinsic": 0.9610545890086949,
+        "coherence_intrinsic_err": 0.025689538609584332,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 7.529535992470461e-05,
+        "f_hi_hz": 0.00010541350389458646,
+        "f_mean_hz": 9e-05,
+        "n_freq": 3,
+        "K": 12,
+        "lag_s": 32.28406681734999,
+        "lag_err_s": 237.89142835706141,
+        "coherence_raw": 0.6971926632933435,
+        "coherence_intrinsic": 0.7525618363653374,
+        "coherence_intrinsic_err": 0.11841195489815458,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.00010541350389458646,
+        "f_hi_hz": 0.00014757890545242104,
+        "f_mean_hz": 0.000125,
+        "n_freq": 4,
+        "K": 16,
+        "lag_s": 377.3061139571584,
+        "lag_err_s": 127.05636321929339,
+        "coherence_raw": 0.7583476905607085,
+        "coherence_intrinsic": 0.8482343013425652,
+        "coherence_intrinsic_err": 0.06504781460394134,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.00014757890545242104,
+        "f_hi_hz": 0.00020661046763338945,
+        "f_mean_hz": 0.00017500000000000003,
+        "n_freq": 6,
+        "K": 24,
+        "lag_s": 222.24614461477333,
+        "lag_err_s": 85.83673734774217,
+        "coherence_raw": 0.7004831943493055,
+        "coherence_intrinsic": 0.8133939279112941,
+        "coherence_intrinsic_err": 0.06634854622372811,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.00020661046763338945,
+        "f_hi_hz": 0.0002892546546867452,
+        "f_mean_hz": 0.00024500000000000005,
+        "n_freq": 8,
+        "K": 32,
+        "lag_s": 304.43922426195184,
+        "lag_err_s": 58.588647946058074,
+        "coherence_raw": 0.6576379085847865,
+        "coherence_intrinsic": 0.7736458217208609,
+        "coherence_intrinsic_err": 0.0690330825743368,
+        "reliable": true
+      },
+      {
+        "f_lo_hz": 0.0002892546546867452,
+        "f_hi_hz": 0.0004049565165614433,
+        "f_mean_hz": 0.00034500000000000004,
+        "n_freq": 12,
+        "K": 48,
+        "lag_s": 214.12133531844742,
+        "lag_err_s": 58.53104855513294,
+        "coherence_raw": 0.39286508868897363,
+        "coherence_intrinsic": 0.565956510255123,
+        "coherence_intrinsic_err": 0.1235949297068905,
+        "reliable": true
+      },
+      {
+        "f_lo_hz": 0.0004049565165614433,
+        "f_hi_hz": 0.0005669391231860205,
+        "f_mean_hz": 0.000485,
+        "n_freq": 16,
+        "K": 64,
+        "lag_s": 97.0182058830372,
+        "lag_err_s": 60.816193616884654,
+        "coherence_raw": 0.18531065218299625,
+        "coherence_intrinsic": 0.3330281881744915,
+        "coherence_intrinsic_err": 0.20773177350192937,
+        "reliable": true
+      },
+      {
+        "f_lo_hz": 0.0005669391231860205,
+        "f_hi_hz": 0.0007937147724604287,
+        "f_mean_hz": 0.00068,
+        "n_freq": 23,
+        "K": 92,
+        "lag_s": -35.14633348492375,
+        "lag_err_s": 42.274778083221406,
+        "coherence_raw": 0.14279884349610883,
+        "coherence_intrinsic": 0.42054711336755696,
+        "coherence_intrinsic_err": 0.15689285425025623,
+        "reliable": true
+      },
+      {
+        "f_lo_hz": 0.0007937147724604287,
+        "f_hi_hz": 0.0011112006814446,
+        "f_mean_hz": 0.0009550000000000001,
+        "n_freq": 32,
+        "K": 128,
+        "lag_s": -39.634874126337785,
+        "lag_err_s": 23.350276645140326,
+        "coherence_raw": 0.16595775231474735,
+        "coherence_intrinsic": 0.6481756303487511,
+        "coherence_intrinsic_err": 0.14550999113980242,
+        "reliable": true
+      },
+      {
+        "f_lo_hz": 0.0011112006814446,
+        "f_hi_hz": 0.00155568095402244,
+        "f_mean_hz": 0.0013350000000000002,
+        "n_freq": 44,
+        "K": 176,
+        "lag_s": -14.813596783252022,
+        "lag_err_s": 25.099115546444484,
+        "coherence_raw": 0.06023351207982813,
+        "coherence_intrinsic": 0.32444239087537136,
+        "coherence_intrinsic_err": 0.14700423087049,
+        "reliable": true
+      },
+      {
+        "f_lo_hz": 0.00155568095402244,
+        "f_hi_hz": 0.002177953335631416,
+        "f_mean_hz": 0.0018650000000000001,
+        "n_freq": 62,
+        "K": 248,
+        "lag_s": -54.46643070429387,
+        "lag_err_s": 20.793585787296763,
+        "coherence_raw": 0.03284272914059645,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.002177953335631416,
+        "f_hi_hz": 0.0030491346698839823,
+        "f_mean_hz": 0.0026100000000000003,
+        "n_freq": 87,
+        "K": 348,
+        "lag_s": -11.312162734051027,
+        "lag_err_s": 15.561327481025241,
+        "coherence_raw": 0.021586350626821335,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.0030491346698839823,
+        "f_hi_hz": 0.004268788537837575,
+        "f_mean_hz": 0.003655,
+        "n_freq": 122,
+        "K": 488,
+        "lag_s": -13.924937315086995,
+        "lag_err_s": 23.876530150243266,
+        "coherence_raw": 0.0033962197761579866,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.004268788537837575,
+        "f_hi_hz": 0.005976303952972604,
+        "f_mean_hz": 0.00512,
+        "n_freq": 171,
+        "K": 684,
+        "lag_s": 31.14037752179281,
+        "lag_err_s": 24.17304424936573,
+        "coherence_raw": 0.0012073325104444105,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.005976303952972604,
+        "f_hi_hz": 0.008366825534161645,
+        "f_mean_hz": 0.007170000000000001,
+        "n_freq": 239,
+        "K": 956,
+        "lag_s": 38.80225584128652,
+        "lag_err_s": 166.45544230580168,
+        "coherence_raw": 9.300665529527424e-06,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.008366825534161645,
+        "f_hi_hz": 0.011713555747826303,
+        "f_mean_hz": 0.01004,
+        "n_freq": 335,
+        "K": 1340,
+        "lag_s": -14.859596198921796,
+        "lag_err_s": 19.242431083544076,
+        "coherence_raw": 0.0002531676444274578,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.011713555747826303,
+        "f_hi_hz": 0.016398978046956822,
+        "f_mean_hz": 0.014055000000000002,
+        "n_freq": 468,
+        "K": 1872,
+        "lag_s": 16.741634820444375,
+        "lag_err_s": 12.757301659131645,
+        "coherence_raw": 0.00021039416483958467,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.016398978046956822,
+        "f_hi_hz": 0.02295856926573955,
+        "f_mean_hz": 0.019675,
+        "n_freq": 656,
+        "K": 2624,
+        "lag_s": -7.434218792269461,
+        "lag_err_s": 4.27381426045803,
+        "coherence_raw": 0.0006821647996833009,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.02295856926573955,
+        "f_hi_hz": 0.03214199697203537,
+        "f_mean_hz": 0.027549999999999998,
+        "n_freq": 919,
+        "K": 3676,
+        "lag_s": 15.17870524646612,
+        "lag_err_s": 3.6260777552845616,
+        "coherence_raw": 0.00034511785197119,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.03214199697203537,
+        "f_hi_hz": 0.04499879576084951,
+        "f_mean_hz": 0.03857,
+        "n_freq": 1285,
+        "K": 5140,
+        "lag_s": -0.26105663292575576,
+        "lag_err_s": 4.304981129642963,
+        "coherence_raw": 8.9364813690911e-05,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      },
+      {
+        "f_lo_hz": 0.04499879576084951,
+        "f_hi_hz": 0.06299831406518931,
+        "f_mean_hz": 0.047495,
+        "n_freq": 500,
+        "K": 2000,
+        "lag_s": 9.998761143905645,
+        "lag_err_s": 1.677508830425712,
+        "coherence_raw": 0.000996602158241124,
+        "coherence_intrinsic": null,
+        "coherence_intrinsic_err": null,
+        "reliable": false
+      }
+    ]
+  }
+}
