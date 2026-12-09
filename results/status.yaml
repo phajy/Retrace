@@ -50,8 +50,23 @@ results:
   - id: R2
     title: Mean lag above 7×10⁻⁴ Hz, 0.5–1 vs 3–7 keV
     published: "Supplementary Information, −6 ± 18 s"
-    computed: null
-    outputs: []
+    ours:
+      text: "{mean:minus1} ± {err:.1f} s, the weighted mean lag of the {n} reliable bins in 0.7–5 mHz, by R1's method with
+        only the bands changed; registered before it was computed"
+      values:
+        mean: analysis/r2/summary.json:r2/weighted_mean_lag_s
+        err: analysis/r2/summary.json:r2/error_s
+        n: analysis/r2/summary.json:r2/n_bins
+    page: results/R2-mean-lag.md
+    computed: {date: 2026-12-09, commit: 168240d}
+    outputs:
+      - analysis/r2/lag_frequency.csv
+      - analysis/r2/summary.json
+    comparison:
+      outcome_from: results/r2/comparison.json:outcome
+      page: results/R2-mean-lag.md
+      note: Our mean lag is 1.2 of F09's error bars from F09's value, and the difference (22 s) is larger than our own
+        binning and segmentation choices move it (7 s). Only 2 frequency bins in the range are reliable.
 
   - id: R3
     title: Net EPIC-pn exposure after flare filtering
@@ -279,6 +294,40 @@ tracers:
       analysis/lags/lag_frequency.csv: 65575e5cfa9b79ea56fae770108f018e
       analysis/lags/summary.json: 269f66aa7da601e95a1c8546fd095f98
       reduction/filter/summary.json: adca30f2fee3d11f7fcda22e40afec35
+
+  - id: compare-2026-12-09-explainer-r2
+    check: compared
+    date: 2026-12-09
+    by: the explainer (Claude Opus 5.5 in Claude Code), under the rule registered before R2 was computed
+    short: explainer
+    independent: false
+    commit: 168240d
+    commit_note: plan, rule, code and tests registered at `10ae027`
+    report: results/R2-mean-lag.md
+    plan: results/r2/PLAN.md
+    issue: 9
+    independence: >-
+      the explainer wrote the plan, the code and the tests, and ran the comparison. The plan, the rule, the code and
+      the tests were committed, tagged and recorded in a GitHub issue before R2 was computed. A verifier can make it
+      independent by re-running the `r2` and `compare_r2` stages, or by re-deriving R2 from the spec and the plan
+    outcome_detail: >-
+      **agrees, with differences**: −28.1 ± 17.1 s against F09's −6 ± 18 s, z_F = −1.23; the difference (22.1 s) is
+      larger than our own spread (7.2 s); only 2 bins in the range are reliable. Every reference variant, and every
+      value reported alongside except one broad frequency bin (z_F = −0.59), has 1 < |z_F| ≤ 2
+    summary: The plan, the rule, the code and the tests were registered (a tagged commit, recorded in a GitHub issue)
+      before R2 was computed. Every reference variant gives the same outcome.
+    caveats:
+      - Run by the explainer, who also wrote the plan and the code.
+      - Only 2 frequency bins in the range are reliable, because the 3–7 keV band is faint.
+    results:
+      R2:
+        outcome: "agrees, with differences"
+        note: Our mean lag (−28.1 ± 17.1 s) is 1.23 of F09's error bars below F09's −6 ± 18 s. The difference is
+          larger than our own binning and segmentation choices move it (7.2 s).
+    outputs:
+      analysis/r2/lag_frequency.csv: b63e332e3ca1e9c73f007659855a3ff7
+      analysis/r2/summary.json: 04ccb2e9795e984c7ba535890c627f8b
+      results/r2/comparison.json: c66a3b37421e5c35c7b9124bb2e18094
 
 # Mistakes caught, in the order they were recorded. Text is Markdown, with links relative to results/.
 mistakes:

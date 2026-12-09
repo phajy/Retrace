@@ -36,9 +36,16 @@ Fabian et al. 2009 (*Nature* 459, 540; arXiv:0905.4383; Fig. 3), using public XM
 > latest re-derivation could not complete R3, because the files it may read first did not define it; they now do.
 > The paper quotes 330 ks against our 328.6 ks, but it does not define "net", so this is not evidence that the two
 > flare screens match.
+>
+> **R2 (mean lag, 0.5–1 vs 3–7 keV) computed on 2026-12-09, under a plan registered before the value existed**
+> ([#9](https://github.com/phajy/Retrace/issues/9)). Our −28.1 ± 17.1 s against the paper's −6 ± 18 s **agrees, with
+> differences**: they are 1.23 of the paper's error bars apart, more than our own binning and segment choices explain.
+> Only 2 frequency bins are reliable, because the 3–7 keV band is faint. The explainer computed and compared it; no one
+> else has re-run or re-derived it yet.
+>
 > Details:
-> [R1 result page](results/R1-lag-frequency.md), [R3 result page](results/R3-net-exposure.md),
-> [score sheet](results/SCORESHEET.md).
+> [R1 result page](results/R1-lag-frequency.md), [R2 result page](results/R2-mean-lag.md),
+> [R3 result page](results/R3-net-exposure.md), [score sheet](results/SCORESHEET.md).
 
 ## The pilot in one figure
 
@@ -115,8 +122,8 @@ All open issues: <https://github.com/phajy/Retrace/issues>
 | 4 lags | Cross-spectrum, lag vs frequency, coherence, self-tests | [EXPLAIN](analysis/lags/EXPLAIN.md) | baseline done; sensitivity tests pending |
 | figures | Copies diagnostic plots into [`results/figures/`](results/figures) so GitHub can show them | `dvc.yaml` | done |
 | 5 compare | Comparison with digitised Fig. 3 points | [PLAN](results/compare/PLAN.md), [EXPLAIN](results/compare/EXPLAIN.md) | **done**: agrees, with differences ([result](results/compare/RESULT.md)) |
-| r2 | R2: lags between 0.5–1 and 3–7 keV by R1's method, and their mean above 7×10⁻⁴ Hz | [PLAN](results/r2/PLAN.md), [EXPLAIN](analysis/r2/EXPLAIN.md) | code and tests written; not run until the plan is registered |
-| compare_r2 | R2 against F09's −6 ± 18 s, under the registered rule | [EXPLAIN](results/r2/EXPLAIN.md) | code and tests written; not run |
+| r2 | R2: lags between 0.5–1 and 3–7 keV by R1's method, and their mean above 7×10⁻⁴ Hz | [PLAN](results/r2/PLAN.md), [EXPLAIN](analysis/r2/EXPLAIN.md) | done (registered at `10ae027`, run 2026-12-09) |
+| compare_r2 | R2 against F09's −6 ± 18 s, under the registered rule | [EXPLAIN](results/r2/EXPLAIN.md) | **done**: agrees, with differences ([result](results/R2-mean-lag.md)) |
 | status | Status pages ([`results/STATUS.md`](results/STATUS.md), `docs/index.html`), the [score sheet](results/SCORESHEET.md) and the status block on each result page, generated from the tracers in [`results/status.yaml`](results/status.yaml) | [rules](docs/METHODOLOGY.md#status-page-and-tracers) | done |
 | 6 report | Summary of what was and was not reproduced | — | not started |
 

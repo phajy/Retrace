@@ -3,12 +3,12 @@
 
 *Broad line emission from iron K- and L-shell transitions in the active galaxy 1H0707-495*, Nature 459, 540 ([arXiv:0905.4383](https://arxiv.org/abs/0905.4383)). X-ray reverberation lags in the active galaxy 1H 0707–495, from four XMM-Newton orbits in 2008.
 
-Each light is computed from *tracers*, the records of individual checks, by fixed [rules](../docs/METHODOLOGY.md#status-page-and-tracers). The lights say how far a result has been checked, not whether it is right. Last check recorded: 2026-11-21. A [web version](https://phajy.github.io/Retrace/) and the [score sheet](SCORESHEET.md), which lists every check and every mistake caught in full, are generated from the same record.
+Each light is computed from *tracers*, the records of individual checks, by fixed [rules](../docs/METHODOLOGY.md#status-page-and-tracers). The lights say how far a result has been checked, not whether it is right. Last check recorded: 2026-12-09. A [web version](https://phajy.github.io/Retrace/) and the [score sheet](SCORESHEET.md), which lists every check and every mistake caught in full, are generated from the same record.
 
 | Result | How far it has been checked | Against the paper |
 |---|---|---|
 | [R1](#r1) Lag–frequency spectrum, 0.3–1 vs 1–4 keV | 🟢 **Reproduced** · ⚠️ with caveats | 🟡 **Agrees with the paper, with differences** · independently checked |
-| [R2](#r2) Mean lag above 7×10⁻⁴ Hz, 0.5–1 vs 3–7 keV | ⚪ **Not started** | ⚪ **Not compared** |
+| [R2](#r2) Mean lag above 7×10⁻⁴ Hz, 0.5–1 vs 3–7 keV | ⚪ **Computed by the explainer only** | 🟡 **Agrees with the paper, with differences** |
 | [R3](#r3) Net EPIC-pn exposure after flare filtering | 🟢 **Reproduced** · ⚠️ with caveats | ⚪ **Comparison only** |
 
 ## R1
@@ -54,9 +54,18 @@ Tracers, newest first:
 
 **Mean lag above 7×10⁻⁴ Hz, 0.5–1 vs 3–7 keV**
 
-* **How far it has been checked:** ⚪ **Not started**
-* **Against the paper:** ⚪ **Not compared**
+* **How far it has been checked:** ⚪ **Computed by the explainer only**
+* **Against the paper:** 🟡 **Agrees with the paper, with differences**. Our mean lag is 1.2 of F09's error bars from F09's value, and the difference (22 s) is larger than our own binning and segmentation choices move it (7 s). Only 2 frequency bins in the range are reliable.
 * **F09:** Supplementary Information, −6 ± 18 s
+* **Ours:** −28.1 ± 17.1 s, the weighted mean lag of the 2 reliable bins in 0.7–5 mHz, by R1's method with only the bands changed; registered before it was computed
+* **Result page:** [results/R2-mean-lag.md](R2-mean-lag.md)
+
+Tracers, newest first:
+
+* <a id="compare-2026-12-09-explainer-r2"></a>🟡 **compared** · explainer · 2026-12-09 · [`168240d`](https://github.com/phajy/Retrace/commit/168240d) · **agrees, with differences** · not independent · [report](R2-mean-lag.md) · [#9](https://github.com/phajy/Retrace/issues/9)
+  Run by the explainer (Claude Opus 5.5 in Claude Code), under the rule registered before R2 was computed. Our mean lag (−28.1 ± 17.1 s) is 1.23 of F09's error bars below F09's −6 ± 18 s. The difference is larger than our own binning and segmentation choices move it (7.2 s). The plan, the rule, the code and the tests were registered (a tagged commit, recorded in a GitHub issue) before R2 was computed. Every reference variant gives the same outcome.
+  * ⚠️ Run by the explainer, who also wrote the plan and the code.
+  * ⚠️ Only 2 frequency bins in the range are reliable, because the 3–7 keV band is faint.
 
 ## R3
 
@@ -96,8 +105,11 @@ Tracers, newest first:
 |---|---|
 | `analysis/lags/lag_frequency.csv` | `65575e5cfa9b79ea56fae770108f018e` |
 | `analysis/lags/summary.json` | `269f66aa7da601e95a1c8546fd095f98` |
+| `analysis/r2/lag_frequency.csv` | `b63e332e3ca1e9c73f007659855a3ff7` |
+| `analysis/r2/summary.json` | `04ccb2e9795e984c7ba535890c627f8b` |
 | `reduction/filter/summary.json` | `adca30f2fee3d11f7fcda22e40afec35` |
 | `results/compare/comparison.json` | `5461463fe6889b2cbb4a8c12ef598060` |
+| `results/r2/comparison.json` | `c66a3b37421e5c35c7b9124bb2e18094` |
 
 Source: [`results/status.yaml`](status.yaml). Generator: [`tools/status_page.py`](../tools/status_page.py).
 Text and data: CC BY 4.0.

@@ -234,6 +234,9 @@ stages:
       - analysis/lags/summary.json
       - reduction/filter/summary.json
       - results/compare/comparison.json
+      - analysis/r2/lag_frequency.csv
+      - analysis/r2/summary.json
+      - results/r2/comparison.json
     outs:
       - results/STATUS.md:
           cache: false
@@ -242,6 +245,9 @@ stages:
       - results/SCORESHEET.md:
           cache: false
       - results/R1-lag-frequency.md:
+          cache: false
+          persist: true
+      - results/R2-mean-lag.md:
           cache: false
           persist: true
       - results/R3-net-exposure.md:

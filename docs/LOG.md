@@ -628,3 +628,27 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
 * **Registration:** the maintainer approved it ("Commit and tag"). The plan, the assumptions, the code, the tests and
   this entry are one commit, tagged `r2-registered`. Next, the maintainer pushes the commit and the tag, and the
   commit's hash is recorded in a GitHub issue. R2 is computed only after that.
+
+**Session 1 continued, 2026-12-09 (UTC): R2 registered, computed and compared**
+* **Registration:** commit `10ae027`, tagged `r2-registered`, committed at 16:30:26 and pushed by the maintainer with
+  the tag. Its hash was recorded in [#9](https://github.com/phajy/Retrace/issues/9), created at 16:33:16 by GitHub's
+  clock (posted with the maintainer's go-ahead).
+* **Run:** `dvc repro compare_r2`, 16:33:28 to 16:33:55 on the explainer's clock. Upstream stages were unchanged and
+  skipped. Inside the stages, both test files passed again (36 and 31 checks), the identity check passed, and so did
+  the sign self-test and the Stingray cross-check. `dvc.lock` gained the two new stages (171 lines added, none
+  removed), so the checks of R1 and R3 stay fresh (`--verify-history` 0 failures before the new tracer was added).
+* **Result:** R2 = −28.1 ± 17.1 s, from 2 reliable bins (0.79–1.11 and 1.11–1.56 mHz). Under the registered rule
+  z_F = −1.23, so **agrees, with differences**. |m − T| = 22.1 s is not within our own spread (7.2 s, from bin edges
+  moved by −0.10 of a bin). z_C = −0.89, and ρ = 0.95 (similar errors). Every reference variant has
+  1.12 ≤ |z_F| ≤ 1.63. Of the values reported alongside, only one broad bin (−16.7 ± 5.4 s, z_F = −0.59) would give
+  "agrees"; without background subtraction z_F = −1.0004.
+* **Why only 2 bins:** the 3–7 keV band is 25 to 32 times fainter than 0.5–1 keV in the windows. Above 1.56 mHz its
+  power is less than 3σ above the Poisson noise, so the intrinsic coherence is undefined and those bins are flagged.
+  A reliable bin at 0.57–0.79 mHz is outside R2, because its mean frequency (0.68 mHz) is below 0.7 mHz.
+* **Committed:** the outputs and `dvc.lock` (the two new stages only) in `168240d`; then, in the next commit, the
+  page and the tracer.
+* **Recorded:** the R2 entry and a `compared` tracer (the explainer, not independent) in `results/status.yaml`, and the
+  result page `results/R2-mean-lag.md`, which joins the `status` stage as a persistent out. The R2 outputs and the
+  comparison are deps of that stage. Lights: R2 "Computed by the explainer only" and "Agrees with the paper, with
+  differences"; R1 and R3 unchanged. `results/r2/PLAN.md` was not edited after the run. It is a dependency of the
+  `r2` stage, so this account is here and on the result page instead.
