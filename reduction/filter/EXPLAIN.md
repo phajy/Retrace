@@ -7,10 +7,12 @@ Script: `filter.py` · parameters: `params.yaml` → `exposures`, `filter` · nu
 ## What was done and why
 1. **Source position.** Iterative centroid of PATTERN ≤ 4, FLAG == 0 events with PI 300–10 000 eV (both
    ends included), starting at the header RA_OBJ/DEC_OBJ (A-03). Each step takes the mean sky X and Y of the
-   events within 20″ of the current position, until it moves less than 0.001 sky pixel. Result: 0.7–1.9″ from RA_OBJ in all exposures,
+   events within 20″ of the current position, until it moves less than 0.001 sky pixel. Result: 0.7–1.9″ from RA_OBJ in all exposures
+   (a diagnostic only: the small-angle distance √((Δα cos δ)² + Δδ²) between the centroid's RA/Dec and RA_OBJ/DEC_OBJ),
    all source-region events on CCD 4, at RAWX ≈ 37, RAWY ≈ 190–191. The Large Window active rows are RAWY 103–199,
    so the 35″ (8.5 pixel) circle just fits inside the chip.
-2. **Source region.** 35″ circle (paper).
+2. **Source region.** 35″ circle (paper). Like the background circle, it leaves out its edge: an event is inside
+   when its distance from the centre is less than 35″.
 3. **Background region** (A-04). 35″ circle on CCD 4 at the same RAWY as the source (same distance
    from the readout node, K13), centred 25 RAWX pixels away (103″). Sky↔RAW positions use an affine
    least-squares fit of RAWX and RAWY to sky X and Y. The fit uses the FLAG == 0 events on CCD 4, thinned to
@@ -18,7 +20,7 @@ Script: `filter.py` · parameters: `params.yaml` → `exposures`, `filter` · nu
 4. **Effective areas.** A 0.5″ grid in each circle is mapped to RAW pixels and looked up in a mask of
    pixels that recorded FLAG == 0 events. Both circles are fully on good pixels:
    3848.45 arcsec² each, so `BACKRAT` (background → source scaling) = 1.000.
-5. **Flare screen** (A-05). Full-field PATTERN == 0, FLAG == 0 events with PI 10 000–12 000 eV (both
+5. **Flare screen** (A-05). Full-field (every CCD in the event list) PATTERN == 0, FLAG == 0 events with PI 10 000–12 000 eV (both
    ends included) are counted in 100 s bins. The bins start at the first CCD-4 standard GTI start, and the last
    bin reaches to or past the last stop. A bin's rate is its counts divided by the part of the bin inside the
    CCD-4 standard GTIs; bins with none are dropped. Bins with a rate below 0.4 c/s (strictly) are kept.

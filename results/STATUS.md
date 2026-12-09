@@ -8,7 +8,7 @@ Each light is computed from *tracers*, the records of individual checks, by fixe
 | Result | How far it has been checked | Against the paper |
 |---|---|---|
 | [R1](#r1) Lag–frequency spectrum, 0.3–1 vs 1–4 keV | 🟢 **Reproduced** · ⚠️ with caveats | 🟡 **Agrees with the paper, with differences** · independently checked |
-| [R2](#r2) Mean lag above 7×10⁻⁴ Hz, 0.5–1 vs 3–7 keV | ⚪ **Computed by the explainer only** | 🟡 **Agrees with the paper, with differences** |
+| [R2](#r2) Mean lag above 7×10⁻⁴ Hz, 0.5–1 vs 3–7 keV | 🟢 **Reproduced** · ⚠️ with caveats | 🟡 **Agrees with the paper, with differences** · independently checked |
 | [R3](#r3) Net EPIC-pn exposure after flare filtering | 🟢 **Reproduced** · ⚠️ with caveats | ⚪ **Comparison only** |
 
 ## R1
@@ -23,12 +23,15 @@ Each light is computed from *tracers*, the records of individual checks, by fixe
 
 Caveats on the checks that set the light:
 
-* **re-run, Grok 4.7:** Its prompt was drafted by the explainer for this one check, before the generic prompt existed. ([tracer](#rerun-2026-11-19-grok))
-* **re-derived, GPT-5.6:** A second process, possibly a sub-agent, wrote into its first working folder. Its committed phase 1 files include that process's unlabelled record and reading-log rows. ([tracer](#rederive-2026-11-21-gpt56))
-* **re-derived, GPT-5.6:** Not fully blind: files it could read in phase 1 show some of our numbers. ([tracer](#rederive-2026-11-21-gpt56))
+* **re-derived, Grok 4.7:** Not fully blind: before its phase 1 commit it read the README's status section, which quotes R1, R2 and R3 and R2's comparison outcome. ([tracer](#rederive-2026-12-09-grok))
 
 Tracers, newest first:
 
+* <a id="rederive-2026-12-09-grok"></a>✅ **re-derived** · Grok 4.7 · 2026-12-09 · [`94aec27`](https://github.com/phajy/Retrace/commit/94aec27) · **matches** · independent · [report](../verification/2026-12-09-grok-4.7/REPORT.md) · [#11](https://github.com/phajy/Retrace/issues/11)
+  Run by Grok 4.7 Extra High in Cursor (same run). Criterion: the same reliable flags; every reliable lag and the 0.7–5 mHz mean within 0.10 of 1σ. The same 25 bins and the same 9 reliable bins. Every value equals ours to the last digit, including the 0.7–5 mHz mean, −16.789 ± 3.355 s. Own code written from the written method and the raw archive files, committed with its criterion before it opened our code or outputs. Its numbers equal ours to the last digit.
+  * ⚠️ Not fully blind: before its phase 1 commit it read the README's status section, which quotes R1, R2 and R3 and R2's comparison outcome.
+* <a id="rerun-2026-12-09-grok"></a>✅ **re-run** · Grok 4.7 · 2026-12-09 · [`94aec27`](https://github.com/phajy/Retrace/commit/94aec27) · **matches** · independent · [report](../verification/2026-12-09-grok-4.7/REPORT.md) · [#11](https://github.com/phajy/Retrace/issues/11)
+  Run by Grok 4.7 Extra High in Cursor (AI agent, run by Andy Young). Ran the pipeline from a clean clone. Every git-tracked output, including both content_hashes.json files, came out identical to the committed one.
 * <a id="rederive-2026-11-21-gpt56"></a>✅ **re-derived** · GPT-5.6 · 2026-11-21 · [`d104bc4`](https://github.com/phajy/Retrace/commit/d104bc4) · **matches** · independent · [report](../verification/2026-11-21-gpt56sol-solo/REPORT.md) · [#8](https://github.com/phajy/Retrace/issues/8)
   Run by GPT-5.6 Sol High in Cursor (AI agent, run by Andy Young). Criterion: the same bins and reliable flags; every reliable lag within 0.10 of 1σ and every reliable lag error within 1%. The same 25 bins and the same 9 reliable bins. The largest reliable-bin difference is 0.057 s, 0.0037 of 1σ; the 0.7–5 mHz mean is −16.797 ± 3.355 s against our −16.789 ± 3.355 s. Own code written from the written method and the raw archive files. It reports committing that code and its criterion before opening our code or outputs.
   * ⚠️ A second process, possibly a sub-agent, wrote into its first working folder. Its committed phase 1 files include that process's unlabelled record and reading-log rows.
@@ -54,14 +57,26 @@ Tracers, newest first:
 
 **Mean lag above 7×10⁻⁴ Hz, 0.5–1 vs 3–7 keV**
 
-* **How far it has been checked:** ⚪ **Computed by the explainer only**
-* **Against the paper:** 🟡 **Agrees with the paper, with differences**. Our mean lag is 1.2 of F09's error bars from F09's value, and the difference (22 s) is larger than our own binning and segmentation choices move it (7 s). Only 2 frequency bins in the range are reliable.
+* **How far it has been checked:** 🟢 **Reproduced** · ⚠️ with caveats
+* **Against the paper:** 🟡 **Agrees with the paper, with differences** · independently checked. Our mean lag is 1.2 of F09's error bars from F09's value, and the difference (22 s) is larger than our own binning and segmentation choices move it (7 s). Only 2 frequency bins in the range are reliable.
 * **F09:** Supplementary Information, −6 ± 18 s
 * **Ours:** −28.1 ± 17.1 s, the weighted mean lag of the 2 reliable bins in 0.7–5 mHz, by R1's method with only the bands changed; registered before it was computed
 * **Result page:** [results/R2-mean-lag.md](R2-mean-lag.md)
 
+Caveats on the checks that set the light:
+
+* **re-derived, Grok 4.7:** Not fully blind: before its phase 1 commit it read the README's status section, which quotes R1, R2 and R3 and R2's comparison outcome. ([tracer](#rederive-2026-12-09-grok))
+
 Tracers, newest first:
 
+* <a id="compare-2026-12-09-grok-r2"></a>✅ **compared** · Grok 4.7 · 2026-12-09 · [`94aec27`](https://github.com/phajy/Retrace/commit/94aec27) · **matches** · independent · [report](../verification/2026-12-09-grok-4.7/REPORT.md) · [#11](https://github.com/phajy/Retrace/issues/11)
+  Run by Grok 4.7 Extra High in Cursor (same run). The same outcome (agrees, with differences), the same z_F (−1.23) and the same finding that the 22.1 s difference is larger than our own spread (7.2 s). It wrote its own comparison code from the plan and did not open ours. It took the reference variants from our summary, as the plan says.
+  * ⚠️ Not blind to the answer: our comparison numbers (printed by `dvc metrics show` during its re-run) and R2's outcome (in the README's status section) were visible before it wrote its comparison code.
+* <a id="rederive-2026-12-09-grok"></a>✅ **re-derived** · Grok 4.7 · 2026-12-09 · [`94aec27`](https://github.com/phajy/Retrace/commit/94aec27) · **matches** · independent · [report](../verification/2026-12-09-grok-4.7/REPORT.md) · [#11](https://github.com/phajy/Retrace/issues/11)
+  Run by Grok 4.7 Extra High in Cursor (same run). Criterion: the same reliable flags; every reliable lag and the mean within 0.10 of 1σ. The same 25 bins and the same 6 reliable bins, 2 of them in the range. Its R2 equals ours to the last digit, −28.1 ± 17.1 s. Own code written from the written method and the raw archive files, committed with its criterion before it opened our code or outputs. Its numbers equal ours to the last digit.
+  * ⚠️ Not fully blind: before its phase 1 commit it read the README's status section, which quotes R1, R2 and R3 and R2's comparison outcome.
+* <a id="rerun-2026-12-09-grok"></a>✅ **re-run** · Grok 4.7 · 2026-12-09 · [`94aec27`](https://github.com/phajy/Retrace/commit/94aec27) · **matches** · independent · [report](../verification/2026-12-09-grok-4.7/REPORT.md) · [#11](https://github.com/phajy/Retrace/issues/11)
+  Run by Grok 4.7 Extra High in Cursor (AI agent, run by Andy Young). Ran the pipeline from a clean clone. Every git-tracked output, including both content_hashes.json files, came out identical to the committed one.
 * <a id="compare-2026-12-09-explainer-r2"></a>🟡 **compared** · explainer · 2026-12-09 · [`168240d`](https://github.com/phajy/Retrace/commit/168240d) · **agrees, with differences** · not independent · [report](R2-mean-lag.md) · [#9](https://github.com/phajy/Retrace/issues/9)
   Run by the explainer (Claude Opus 5.5 in Claude Code), under the rule registered before R2 was computed. Our mean lag (−28.1 ± 17.1 s) is 1.23 of F09's error bars below F09's −6 ± 18 s. The difference is larger than our own binning and segmentation choices move it (7.2 s). The plan, the rule, the code and the tests were registered (a tagged commit, recorded in a GitHub issue) before R2 was computed. Every reference variant gives the same outcome.
   * ⚠️ Run by the explainer, who also wrote the plan and the code.
@@ -79,13 +94,15 @@ Tracers, newest first:
 
 Caveats on the checks that set the light:
 
-* **re-run, Grok 4.7:** Its prompt was drafted by the explainer for this one check, before the generic prompt existed. ([tracer](#rerun-2026-11-19-grok))
-* **re-derived, Grok 4.7:** Not fully blind: before its phase 1 commit, a search of the whole repository showed it some of our numbers, including the net exposure. ([tracer](#rederive-2026-11-20-grok))
-* **re-derived, Grok 4.7:** The order of its two phases rests on its reading log, because its commit times are rounded to the minute. ([tracer](#rederive-2026-11-20-grok))
-* **re-derived, Grok 4.7:** It chose the definition of R3 itself, because no file it could read in phase 1 defined R3 at this commit. ([tracer](#rederive-2026-11-20-grok))
+* **re-derived, Grok 4.7:** Not fully blind: before its phase 1 commit it read the README's status section, which quotes R1, R2 and R3 and R2's comparison outcome. ([tracer](#rederive-2026-12-09-grok))
 
 Tracers, newest first:
 
+* <a id="rederive-2026-12-09-grok"></a>✅ **re-derived** · Grok 4.7 · 2026-12-09 · [`94aec27`](https://github.com/phajy/Retrace/commit/94aec27) · **matches** · independent · [report](../verification/2026-12-09-grok-4.7/REPORT.md) · [#11](https://github.com/phajy/Retrace/issues/11)
+  Run by Grok 4.7 Extra High in Cursor (same run). Criterion: a difference of at most 1 s. Its value is 328 593.8048570752 s, the same as ours (difference 0 s), for each of the four exposures as well as the total. Own code written from the written method and the raw archive files, committed with its criterion before it opened our code or outputs. Its numbers equal ours to the last digit.
+  * ⚠️ Not fully blind: before its phase 1 commit it read the README's status section, which quotes R1, R2 and R3 and R2's comparison outcome.
+* <a id="rerun-2026-12-09-grok"></a>✅ **re-run** · Grok 4.7 · 2026-12-09 · [`94aec27`](https://github.com/phajy/Retrace/commit/94aec27) · **matches** · independent · [report](../verification/2026-12-09-grok-4.7/REPORT.md) · [#11](https://github.com/phajy/Retrace/issues/11)
+  Run by Grok 4.7 Extra High in Cursor (AI agent, run by Andy Young). Ran the pipeline from a clean clone. Every git-tracked output, including both content_hashes.json files, came out identical to the committed one.
 * <a id="rederive-2026-11-21-gpt56"></a>➖ **re-derived** · GPT-5.6 · 2026-11-21 · [`d104bc4`](https://github.com/phajy/Retrace/commit/d104bc4) · **could not complete** · independent · [report](../verification/2026-11-21-gpt56sol-solo/REPORT.md) · [#8](https://github.com/phajy/Retrace/issues/8)
   Run by GPT-5.6 Sol High in Cursor (AI agent, run by Andy Young). The files it could read in phase 1 did not say what R3 is, so no R3 value was committed before the comparison. Its labelled post-comparison extraction gives the same value as ours (difference 0 s), and it does not count that. R3 was defined in the spec afterwards (901e8ed). Own code written from the written method and the raw archive files. It reports committing that code and its criterion before opening our code or outputs.
   * ⚠️ A second process, possibly a sub-agent, wrote into its first working folder. Its committed phase 1 files include that process's unlabelled record and reading-log rows.

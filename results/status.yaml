@@ -329,6 +329,122 @@ tracers:
       analysis/r2/summary.json: 04ccb2e9795e984c7ba535890c627f8b
       results/r2/comparison.json: c66a3b37421e5c35c7b9124bb2e18094
 
+  - id: rerun-2026-12-09-grok
+    check: re-run
+    date: 2026-12-09
+    by: Grok 4.7 Extra High in Cursor (AI agent, run by Andy Young)
+    short: Grok 4.7
+    independent: true
+    commit: 94aec27
+    report: verification/2026-12-09-grok-4.7/REPORT.md
+    issue: 11
+    independence: >-
+      a model family different from the explainer's, in a new session and a clean clone, with the generic prompt
+      (`verification/PROMPT.md`, as amended and reviewed on 2026-12-09) and only its three fields filled in. It ran the
+      pipeline after its phase 1 commit for the re-derivation
+    outcome_detail: >-
+      **matches** for R1, R2 and R3: `dvc repro` ran the filter, light-curve, lag and `r2` stages (the last with its
+      tests) without error. Afterwards `git diff` against the commit was empty, including both `content_hashes.json`
+      files, and `dvc status` was clean
+    summary: Ran the pipeline from a clean clone. Every git-tracked output, including both content_hashes.json files,
+      came out identical to the committed one.
+    results:
+      R1: {outcome: matches}
+      R2: {outcome: matches}
+      R3: {outcome: matches}
+    outputs:
+      analysis/lags/lag_frequency.csv: 65575e5cfa9b79ea56fae770108f018e
+      analysis/lags/summary.json: 269f66aa7da601e95a1c8546fd095f98
+      analysis/r2/lag_frequency.csv: b63e332e3ca1e9c73f007659855a3ff7
+      analysis/r2/summary.json: 04ccb2e9795e984c7ba535890c627f8b
+      reduction/filter/summary.json: adca30f2fee3d11f7fcda22e40afec35
+
+  - id: rederive-2026-12-09-grok
+    check: re-derived
+    check_detail: from the raw archive files
+    date: 2026-12-09
+    by: Grok 4.7 Extra High in Cursor (same run)
+    short: Grok 4.7
+    independent: true
+    commit: 94aec27
+    report: verification/2026-12-09-grok-4.7/REPORT.md
+    issue: 11
+    independence: >-
+      the same verifier and run as the re-run at `94aec27`. It wrote its own code from the written method, and
+      committed that code, its outputs and its match criterion (`fca0b0b`) before opening our code or outputs. Limit,
+      from its report: it was not fully blind. On its way to the README sections phase 1 may read, it read the
+      README's status section, which quotes R1, R2 and R3 and R2's comparison outcome; `verification/README.md`
+      quotes earlier checks. Noted on receipt: its phase 1 code reads only `params.yaml` and the raw files, and the
+      explainer re-ran it on the same raw files and got its committed outputs byte for byte
+    outcome_detail: >-
+      **R1, R2 and R3: matches** under its own criterion, committed before comparing (the same reliable flags; every
+      reliable lag, and the R1 and R2 means, within 0.10 of 1σ; R3 within 1 s). All three are identical to ours to
+      the last digit: R3 328.5938048570752 ks; the 0.7–5 mHz R1 mean −16.789131939569263 ± 3.3553378354805523 s; R2
+      −28.119023369848478 ± 17.09599445145172 s. Both spectra have the same 25 bins and the same reliable bins (9
+      and 6)
+    summary: Own code written from the written method and the raw archive files, committed with its criterion before
+      it opened our code or outputs. Its numbers equal ours to the last digit.
+    caveats:
+      - "Not fully blind: before its phase 1 commit it read the README's status section, which quotes R1, R2 and R3
+        and R2's comparison outcome."
+    results:
+      R1:
+        outcome: matches
+        criterion: the same reliable flags; every reliable lag and the 0.7–5 mHz mean within 0.10 of 1σ
+        note: The same 25 bins and the same 9 reliable bins. Every value equals ours to the last digit, including
+          the 0.7–5 mHz mean, −16.789 ± 3.355 s.
+      R2:
+        outcome: matches
+        criterion: the same reliable flags; every reliable lag and the mean within 0.10 of 1σ
+        note: The same 25 bins and the same 6 reliable bins, 2 of them in the range. Its R2 equals ours to the last
+          digit, −28.1 ± 17.1 s.
+      R3:
+        outcome: matches
+        criterion: a difference of at most 1 s
+        note: Its value is 328 593.8048570752 s, the same as ours (difference 0 s), for each of the four exposures
+          as well as the total.
+    outputs:
+      analysis/lags/lag_frequency.csv: 65575e5cfa9b79ea56fae770108f018e
+      analysis/lags/summary.json: 269f66aa7da601e95a1c8546fd095f98
+      analysis/r2/lag_frequency.csv: b63e332e3ca1e9c73f007659855a3ff7
+      analysis/r2/summary.json: 04ccb2e9795e984c7ba535890c627f8b
+      reduction/filter/summary.json: adca30f2fee3d11f7fcda22e40afec35
+
+  - id: compare-2026-12-09-grok-r2
+    check: compared
+    check_detail: with the verifier's own code written from `results/r2/PLAN.md`
+    date: 2026-12-09
+    by: Grok 4.7 Extra High in Cursor (same run)
+    short: Grok 4.7
+    independent: true
+    commit: 94aec27
+    report: verification/2026-12-09-grok-4.7/REPORT.md
+    issue: 11
+    plan: results/r2/PLAN.md
+    independence: >-
+      the same verifier and run as the re-derivation at `94aec27`, after its phase 1 commit. It read the plan before
+      writing its code and did not open `compare_r2.py`. Limit, noted on receipt from its reading log: it was not
+      blind to the answer. A minute before it wrote its code, `dvc metrics show` (part of its re-run) printed our
+      `results/r2/comparison.json`, and the README's status section, read at the start, quotes R2's outcome
+    outcome_detail: >-
+      **matches** the committed comparison: agrees, with differences; z_F = −1.23, z_C = −0.89 and ρ = 0.95, each
+      equal to ours to the last digit; the difference (22.1 s) is larger than our own spread (7.2 s); the sign-reversed
+      z_F is −1.89
+    summary: It wrote its own comparison code from the plan and did not open ours. It took the reference variants
+      from our summary, as the plan says.
+    caveats:
+      - "Not blind to the answer: our comparison numbers (printed by `dvc metrics show` during its re-run) and R2's
+        outcome (in the README's status section) were visible before it wrote its comparison code."
+    results:
+      R2:
+        outcome: matches
+        note: The same outcome (agrees, with differences), the same z_F (−1.23) and the same finding that the 22.1 s
+          difference is larger than our own spread (7.2 s).
+    outputs:
+      analysis/r2/lag_frequency.csv: b63e332e3ca1e9c73f007659855a3ff7
+      analysis/r2/summary.json: 04ccb2e9795e984c7ba535890c627f8b
+      results/r2/comparison.json: c66a3b37421e5c35c7b9124bb2e18094
+
 # Mistakes caught, in the order they were recorded. Text is Markdown, with links relative to results/.
 mistakes:
   - date: 2026-11-19
@@ -468,6 +584,23 @@ mistakes:
     caught_by: explainer (Claude)
     how: a scan of the files phase 1 may read, while preparing the first verification of R2
     fixed_in: '2026-12-09, the commit after `76a04d2`: the table says "done" with a link, and a note says why'
+  - date: 2026-12-09
+    what: >-
+      The comment beside `dvc repro` in the README's "Reproduce it yourself" listed the stages up to `compare`, not
+      `r2`, `compare_r2` or `status`, which the command also runs
+    caught_by: verifier (Grok 4.7 Extra High in Cursor)
+    how: re-run ([report](../verification/2026-12-09-grok-4.7/REPORT.md), [#11](https://github.com/phajy/Retrace/issues/11))
+    fixed_in: '2026-12-09: the comment names every stage'
+  - date: 2026-12-09
+    what: >-
+      Five details the written record did not give: that the 35″ circles leave out their edge (`filter.py` uses
+      `<`); the formula for the source offset from RA_OBJ, a diagnostic only; that the "full-field" flare screen
+      counts every CCD; the formula for the error of the weighted mean, (Σ 1/σ²)^(−1/2); and that R1's 0.7–5 mHz
+      window is set in `lags.py`, not in `params.yaml`. None changes a number: the verifier included the edge, and
+      its re-derivation still equals ours to the last digit
+    caught_by: verifier (Grok 4.7 Extra High in Cursor)
+    how: re-derivation ([report](../verification/2026-12-09-grok-4.7/REPORT.md), [#11](https://github.com/phajy/Retrace/issues/11)); the explainer confirmed each in `filter.py` and `lags.py`
+    fixed_in: '2026-12-09: stated in the filter `EXPLAIN.md` and in A-14. No code or number changed'
 
 # Planted-mistake tests, recorded only after the verifier has reported (docs/METHODOLOGY.md).
 planted: []

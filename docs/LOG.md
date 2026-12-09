@@ -673,3 +673,40 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
   repository and the tool's codebase search or index. Both re-derivations so far saw some of our numbers through
   such a search, and the results are now quoted in more places. The same rule was added to the re-derivation line of
   `verification/README.md`.
+
+**Session 1 continued, 2026-12-09 (UTC): the first verification of R2, and a third of R1 and R3**
+* The maintainer started Grok 4.7 Extra High in Cursor in a new empty folder with the generic prompt, filling in only
+  its three fields. Commit: `94aec27`. Tasks: re-run R1, R2 and R3; re-derive them from the raw archive files; compare
+  R2 with the paper using its own code written from `results/r2/PLAN.md`. It worked from 19:21:52 to 19:57:48 with no
+  messages from a person. It committed phase 1 (`fca0b0b`, 19:50:23) and its report (`34e3d61`) on
+  `verification/2026-12-09-grok-4.7`, which the maintainer pushed. With the maintainer's go-ahead, the explainer
+  opened [#10](https://github.com/phajy/Retrace/pull/10) to merge it and posted the summary as
+  [#11](https://github.com/phajy/Retrace/issues/11).
+* **Checked by the explainer on receipt:**
+  * The prompt quoted in the report is the reviewed one at `94aec27`, word for word, with the three fields filled in.
+  * No phase 1 file changed after `fca0b0b`; the reading log only gained rows (and the commit hash in one line).
+  * Its phase 1 code reads only `params.yaml` (without the `compare_r2` block) and the raw FITS files, and imports none
+    of our modules. It has 4 generic lines in common with our code, out of 430.
+  * Re-run here on our raw files with the same package versions, its phase 1 code gave its four committed output files
+    byte for byte.
+  * By script, its numbers equal ours to the last digit: R3, each exposure's R3, the R1 and R2 means and their errors.
+    Its lags are within 2×10⁻⁵ of 1σ of our 6-figure CSVs, with the same reliable bins.
+* **Outcomes:** every check matches. R2 is now reproduced (with caveats), and its comparison with the paper is
+  independently checked. R1's and R3's lights do not change. Three tracers were added.
+* **Limits, recorded as caveats:**
+  * Not fully blind, again. It read the README's status section, which quotes R1, R2 and R3 and R2's outcome, on its
+    way to the sections phase 1 may read. The pre-run fix covered only the "Pipeline" table, because the status section
+    was taken to be outside phase 1, but a reader passes it to reach those sections. This is the third re-derivation
+    with this caveat. The fix (keep only a link at the top of the README, or move the four method sections to a file of
+    their own) is the maintainer's choice and has not been made.
+  * Its comparison was not blind to the answer. `dvc metrics show`, run as part of its re-run, printed our
+    `results/r2/comparison.json` a minute before it wrote its own comparison code, and the README's status section
+    quotes the outcome. The prompt forbids only reading our comparison code first, so no rule was broken. A generic
+    prompt change (write your own comparison code before the re-run) is proposed for the maintainer's review and has
+    not been made.
+* **Record fixes from its report:** the README comment beside `dvc repro` now names every stage, and five details are
+  now stated in the filter `EXPLAIN.md` and in A-14 (the circles leave out their edge, the source-offset formula,
+  "full field" means every CCD, the error of the weighted mean, and where R1's 0.7–5 mHz window is set). Two
+  mistakes entries, caught by the verifier. No code or number changed.
+* Left as they are: the FBKTSR files (the filter `EXPLAIN.md` already says the PPS GTIs are kept for comparison), the
+  note on fetching the tag (accurate), and the 6-figure CSVs (already listed for the next change to the lags stage).

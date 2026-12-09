@@ -12,7 +12,7 @@ shows at a glance how far each result has been checked, with a *tracer* for ever
 **The pilot:** reproduce the X-ray time lags in the active galaxy 1H 0707–495 reported by
 Fabian et al. 2009 (*Nature* 459, 540; arXiv:0905.4383; Fig. 3), using public XMM-Newton data.
 
-> **Status (2026-11-21): R1 reproduced: re-run and independently re-derived from the raw data (both matched).**
+> **Status (2026-12-09): R1, R2 and R3 reproduced: each re-run and independently re-derived from the raw data (all matched).**
 > * **Re-run:** an independent verifier ran the pipeline from a clean clone and got identical outputs
 >   ([report](verification/2026-11-19-grok-4.7-high-fast/REPORT.md), [#2](https://github.com/phajy/Retrace/issues/2)).
 > * **Re-derived:** a second independent verifier wrote its own code from our written method and the raw data, and
@@ -21,6 +21,9 @@ Fabian et al. 2009 (*Nature* 459, 540; arXiv:0905.4383; Fig. 3), using public XM
 >   written record did not say which time bins count as gaps
 >   ([report](verification/2026-11-20-grok-4.7/REPORT.md), [#6](https://github.com/phajy/Retrace/issues/6)). The
 >   record was fixed before the second.
+> * **Latest check (2026-12-09):** a third independent verifier re-ran the pipeline and re-derived R1, R2 and R3 from
+>   the raw data with its own code. Its numbers equal ours to the last digit ([report](verification/2026-12-09-grok-4.7/REPORT.md), [#11](https://github.com/phajy/Retrace/issues/11)). It was not fully
+>   blind: this status section, which it read first, quotes our numbers.
 >
 > "Reproduced" means that our result follows from the data and the written method, independently of our code
 > ([what it means](docs/METHODOLOGY.md#levels-of-checking)). It does not mean that the method is right, or that every
@@ -37,11 +40,12 @@ Fabian et al. 2009 (*Nature* 459, 540; arXiv:0905.4383; Fig. 3), using public XM
 > The paper quotes 330 ks against our 328.6 ks, but it does not define "net", so this is not evidence that the two
 > flare screens match.
 >
-> **R2 (mean lag, 0.5–1 vs 3–7 keV) computed on 2026-12-09, under a plan registered before the value existed**
-> ([#9](https://github.com/phajy/Retrace/issues/9)). Our −28.1 ± 17.1 s against the paper's −6 ± 18 s **agrees, with
-> differences**: they are 1.23 of the paper's error bars apart, more than our own binning and segment choices explain.
-> Only 2 frequency bins are reliable, because the 3–7 keV band is faint. The explainer computed and compared it; no one
-> else has re-run or re-derived it yet.
+> **R2 (mean lag, 0.5–1 vs 3–7 keV) reproduced: computed on 2026-12-09 under a plan registered before the value
+> existed** ([#9](https://github.com/phajy/Retrace/issues/9)), then re-run and independently re-derived the same day
+> (both matched). Our −28.1 ± 17.1 s against the paper's −6 ± 18 s **agrees, with differences**: they are 1.23 of the
+> paper's error bars apart, more than our own binning and segment choices explain. Only 2 frequency bins are reliable,
+> because the 3–7 keV band is faint. The verifier also wrote its own comparison from the plan and got the same outcome,
+> though it had seen ours first ([report](verification/2026-12-09-grok-4.7/REPORT.md), [#11](https://github.com/phajy/Retrace/issues/11)).
 >
 > Details:
 > [R1 result page](results/R1-lag-frequency.md), [R2 result page](results/R2-mean-lag.md),
@@ -140,7 +144,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.lock
 dvc update -R reduction/raw   # download the raw data again from HEASARC (~0.9 GB)
 git diff --stat reduction/raw # must be empty: the downloads match the recorded checksums
-dvc repro                     # filter -> lightcurves -> lags -> figures, compare_calibration, compare
+dvc repro                     # filter -> lightcurves -> lags -> r2; then figures, compare_calibration, compare, compare_r2, status
 git status --short            # any git-tracked output that differs from the committed version
 dvc metrics show              # summary numbers
 ```
