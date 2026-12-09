@@ -652,3 +652,24 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
   comparison are deps of that stage. Lights: R2 "Computed by the explainer only" and "Agrees with the paper, with
   differences"; R1 and R3 unchanged. `results/r2/PLAN.md` was not edited after the run. It is a dependency of the
   `r2` stage, so this account is here and on the result page instead.
+* **Published:** the maintainer pushed both commits (`main` at `76a04d2`; the site build succeeded). The result was
+  posted on [#9](https://github.com/phajy/Retrace/issues/9) at 18:59:54 with the maintainer's go-ahead, and the issue
+  stays open for verification reports. GitHub's own record of the registration push: the site build for `10ae027`
+  started at 16:31:36, before the issue (16:33:16) and the run (16:33:28).
+
+**Session 1 continued, 2026-12-09 (UTC): the record prepared for the first verification of R2**
+* The maintainer asked how to start the next verifier. The recommendation was a new empty folder and Cursor session,
+  given the generic prompt with only its three fields filled in. The tasks: re-runs and re-derivations of R1, R2 and
+  R3, and R2's comparison with the paper using the verifier's own code from `results/r2/PLAN.md`.
+* **Mistake caught by the explainer** while scanning the files phase 1 may read: the README's "Pipeline" table gave
+  both comparison outcomes ("agrees, with differences"): R1's since 2026-11-20 and R2's from `76a04d2`. For R2 that
+  tells a blind re-deriver its value is 1 to 2 of F09's error bars from −6 s. The table now says "done" with a link,
+  and a note under it says why. Recorded in the mistakes list. The scan found no R1, R2 or R3 number in those files
+  (README sections "How it works", "Pipeline", "Reproduce it yourself" and "Repository map"; the spec;
+  `docs/assumptions.md`; `params.yaml`; `dvc.yaml`; the stages' `EXPLAIN.md` files without their Results or
+  Comparison sections).
+* **Prompt amendment (step 6),** drafted by the explainer and approved by the maintainer without changes: before the phase 1 commit, search only the files
+  phase 1 may read, the two verification files and the verifier's own files. That rules out searching the whole
+  repository and the tool's codebase search or index. Both re-derivations so far saw some of our numbers through
+  such a search, and the results are now quoted in more places. The same rule was added to the re-derivation line of
+  `verification/README.md`.

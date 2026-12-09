@@ -460,6 +460,14 @@ mistakes:
       re-derivation ([report](../verification/2026-11-21-gpt56sol-solo/REPORT.md),
       [#8](https://github.com/phajy/Retrace/issues/8))
     fixed_in: '2026-11-21: reworded'
+  - date: 2026-12-09
+    what: >-
+      The README's "Pipeline" table, one of the sections a re-derivation may read before its phase 1 commit, gave the
+      outcome of both comparisons with the paper ("agrees, with differences"): R1's since 2026-11-20 and R2's from
+      `76a04d2`. For R2 this tells a blind re-deriver that its value is 1 to 2 of F09's error bars from −6 s
+    caught_by: explainer (Claude)
+    how: a scan of the files phase 1 may read, while preparing the first verification of R2
+    fixed_in: '2026-12-09, the commit after `76a04d2`: the table says "done" with a link, and a note says why'
 
 # Planted-mistake tests, recorded only after the verifier has reported (docs/METHODOLOGY.md).
 planted: []

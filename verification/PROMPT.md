@@ -7,7 +7,13 @@ reviewed version. Any later change to the prompt is reviewed again and recorded 
 **Amended on 2026-11-21:** step 3 now says how sub-agents or parallel agents may be used. Drafted by the explainer and
 reviewed by the maintainer on the same day without changes. Reason: in the 2026-11-21 re-derivation, a second worker
 shared the verifier's folder and opened the explainer's code while the verifier was still in phase 1 (see
-`docs/LOG.md`). The commit that made this amendment holds the current reviewed version.
+`docs/LOG.md`). The commit that made this amendment holds the reviewed version.
+
+**Amended on 2026-12-09:** step 6 now limits searches before the phase 1 commit to the files phase 1 may read.
+Drafted by the explainer and reviewed by the maintainer on 2026-12-09, without changes. Reason: in both re-derivations so far
+(2026-11-20 and 2026-11-21), a search of the whole repository before the phase 1 commit showed the verifier some of
+the explainer's numbers, and the results are now quoted in more places (see `docs/LOG.md`). The commit that made this
+amendment holds the current version.
 
 ## Why one prompt for every check
 Whoever writes a verifier's instructions can steer it ([Independence and its limits](../docs/METHODOLOGY.md#independence-and-its-limits)).
@@ -80,6 +86,8 @@ RE-DERIVED (two phases, in this order)
    * Do not open the explainer's code for these stages, their committed outputs (summary.json,
      content_hashes.json, tables, figures, the checksums in dvc.lock), docs/LOG.md, or anything under
      results/ or verification/ other than verification/README.md and verification/PROMPT.md.
+   * Search only within the files the first point allows, verification/README.md, verification/PROMPT.md
+     and your own files: no search of the whole repository, and no codebase search or index from your tool.
    * Do not run the explainer's pipeline (dvc repro). You may download the inputs it names (for example
      dvc update -R reduction/raw).
    * Write your own code from the method. Any general library is fine; say which you used.
