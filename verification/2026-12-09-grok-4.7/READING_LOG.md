@@ -27,4 +27,20 @@ All times are UTC. Times between two clock readings are the interval in which th
 | 2026-12-09T19:33–19:36Z | verifier | Stingray 2.3.2 `stingray/fourier.py`, `intrinsic_coherence` and `bias_term` | Library called by the written method. Not the explainer's code. |
 | 2026-12-09T19:46Z | verifier | `.gitignore` | Decide what the phase 1 commit must not add. |
 
-Not opened before the phase 1 commit: the explainer's stage scripts, `summary.json`, `content_hashes.json`, tables and figures, `dvc.lock`, `docs/LOG.md`, anything under `results/`, and the earlier reports under `verification/` other than `verification/README.md`. `verification/PROMPT.md` was not opened; the prompt used is the one in the task message, copied into the final report.
+Not opened before the phase 1 commit (`fca0b0b`, 2026-12-09): the explainer's stage scripts, `summary.json`, `content_hashes.json`, tables and figures, `dvc.lock`, `docs/LOG.md`, anything under `results/`, and the earlier reports under `verification/` other than `verification/README.md`. `verification/PROMPT.md` was not opened; the prompt used is the one in the task message, copied into the report.
+
+Phase 2, after that commit:
+
+| Time (UTC) | Who | File | Why |
+|---|---|---|---|
+| 2026-12-09T19:50:56Z | verifier | `dvc status`; `analysis/lags/summary.json`; `analysis/r2/summary.json`; `reduction/filter/summary.json` | Compare the phase 1 numbers with the explainer's summaries. |
+| 2026-12-09T19:51:42Z | verifier | `analysis/lags/lag_frequency.csv`, `analysis/r2/lag_frequency.csv` | Bin-by-bin comparison. The tables are written at 6 significant figures. |
+| 2026-12-09T19:52:07–19:52:44Z | verifier | `dvc repro` (runs the explainer's scripts; the log is in the terminal and is summarised in `outputs/rerun_status.txt`) | Re-run. |
+| 2026-12-09T19:52Z | verifier | `results/r2/PLAN.md` | The comparison plan, read before `compare_r2_own.py` was written. |
+| 2026-12-09T19:53:46Z | verifier | `git status`, `git diff`, `dvc status`, `dvc metrics show` | Re-run comparison with the committed outputs. The metrics dump includes `results/r2/comparison.json`. A short summary of that dump was printed before the comparison script existed; it showed error bars and bin counts, not `z_F` or the outcome word. |
+| 2026-12-09T19:54Z | verifier | `compare_r2_own.py` written and run | Own comparison from the plan. Output: `outputs/r2_comparison_own.json`. |
+| 2026-12-09T19:55Z | verifier | `results/r2/comparison.json` | Compare the own comparison with the explainer's. |
+| 2026-12-09T19:55Z | verifier | `reduction/filter/filter.py` lines 100–179 and 260–308 | Explain the sub-microarcsec difference in the quoted source offset. |
+| 2026-12-09T19:56Z | verifier | `analysis/lags/lags.py` lines 280–314 | Explain a one-ULP difference in one summary error. The CSV writer uses `.6g`. |
+
+`results/r2/compare_r2.py` was not opened. The comparison outputs already agreed with the plan's rule. No sub-agent opened any file.

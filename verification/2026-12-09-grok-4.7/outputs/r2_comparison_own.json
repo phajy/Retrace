@@ -1,0 +1,145 @@
+{
+  "rule": "results/r2/PLAN.md, Comparison rule",
+  "inputs": {
+    "m_s": -28.119023369848478,
+    "e_s": 17.09599445145172,
+    "n_reliable_bins": 2,
+    "T_s": -6.0,
+    "S_s": 18.0,
+    "rounding_s": 0.5,
+    "own_spread_s": 7.246178756810693,
+    "own_spread_from": "edges moved -0.10 bin",
+    "phase1_m_equals_summary": true
+  },
+  "z_F": -1.2283608184030568,
+  "abs_z_F": 1.2283608184030568,
+  "z_C": -0.8908227440748376,
+  "rho_e_over_S": 0.9497774695250956,
+  "errors_called_similar": true,
+  "abs_m_minus_T_s": 22.119023369848478,
+  "abs_diff_within_own_spread": false,
+  "consistent_with_zero_abs_m_over_e": 1.6447726073905415,
+  "outcome": "agrees, with differences",
+  "sign_convention_reversed": {
+    "T_s": 6.0,
+    "z_F": -1.8947704321715357,
+    "abs_z_F": 1.8947704321715357
+  },
+  "alongside_from_r2_summary_not_recomputed": {
+    "f_range_alt": {
+      "f_range_hz": [
+        0.0007,
+        0.01
+      ],
+      "n_bins": 2,
+      "weighted_mean_lag_s": -28.119023369848478,
+      "error_s": 17.09599445145172
+    },
+    "all_bins_reliable_or_not": {
+      "f_range_hz": [
+        0.0007,
+        0.005
+      ],
+      "n_bins": 5,
+      "weighted_mean_lag_s": -25.247033054093126,
+      "error_s": 9.277581136621093
+    },
+    "one_broad_bin": {
+      "lag_s": -16.703932872290903,
+      "lag_err_s": 5.4106421955641295,
+      "reliable": 1
+    },
+    "pattern_max_12": {
+      "f_range_hz": [
+        0.0007,
+        0.005
+      ],
+      "n_bins": 2,
+      "weighted_mean_lag_s": -28.028311850401813,
+      "error_s": 17.009738739772946
+    },
+    "background_subtract_false": {
+      "f_range_hz": [
+        0.0007,
+        0.005
+      ],
+      "n_bins": 4,
+      "weighted_mean_lag_s": -24.014072070640395,
+      "error_s": 11.013708117050768
+    },
+    "reference_variants": {
+      "edges moved -0.10 bin": {
+        "f_range_hz": [
+          0.0007,
+          0.005
+        ],
+        "n_bins": 2,
+        "weighted_mean_lag_s": -35.36520212665917,
+        "error_s": 16.582028440240347
+      },
+      "edges moved -0.05 bin": {
+        "f_range_hz": [
+          0.0007,
+          0.005
+        ],
+        "n_bins": 2,
+        "weighted_mean_lag_s": -34.251575235805674,
+        "error_s": 17.128121434328925
+      },
+      "edges moved +0.05 bin": {
+        "f_range_hz": [
+          0.0007,
+          0.005
+        ],
+        "n_bins": 2,
+        "weighted_mean_lag_s": -26.09498061843968,
+        "error_s": 16.612427124866418
+      },
+      "edges moved +0.10 bin": {
+        "f_range_hz": [
+          0.0007,
+          0.005
+        ],
+        "n_bins": 3,
+        "weighted_mean_lag_s": -31.89366917224303,
+        "error_s": 15.561697138924051
+      },
+      "one 95 ks window per orbit": {
+        "f_range_hz": [
+          0.0007,
+          0.005
+        ],
+        "n_bins": 2,
+        "weighted_mean_lag_s": -28.219542840674965,
+        "error_s": 16.36843415176978
+      },
+      "one 90 ks window per orbit": {
+        "f_range_hz": [
+          0.0007,
+          0.005
+        ],
+        "n_bins": 2,
+        "weighted_mean_lag_s": -31.216724437084057,
+        "error_s": 16.53609336183768
+      },
+      "one 80 ks window per orbit": {
+        "f_range_hz": [
+          0.0007,
+          0.005
+        ],
+        "n_bins": 2,
+        "weighted_mean_lag_s": -27.32303848749553,
+        "error_s": 17.051479605067836
+      },
+      "100 ks window at the end of the usable stretch": {
+        "f_range_hz": [
+          0.0007,
+          0.005
+        ],
+        "n_bins": 2,
+        "weighted_mean_lag_s": -27.806914412730176,
+        "error_s": 18.936964074740953
+      }
+    }
+  }
+}
