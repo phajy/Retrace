@@ -1,0 +1,59 @@
+{
+  "r3_gti_total_ks": 328.5938048570752,
+  "r3_per_exposure_s": {
+    "0511580101_PNS001": 110326.78827440739,
+    "0511580201_PNS001": 76283.8419520855,
+    "0511580301_PNU002": 68593.13636744022,
+    "0511580401_PNU002": 73390.03826314211
+  },
+  "r1_high_freq_mean_lag_s": -16.789131939569263,
+  "r1_high_freq_mean_err_s": 3.3553378354805523,
+  "r1_high_freq_mean_n": 5,
+  "r1_n_reliable": 9,
+  "r2_mean_lag_s": -28.119023369848478,
+  "r2_mean_err_s": 17.09599445145172,
+  "r2_mean_n": 2,
+  "r2_n_reliable": 6,
+  "windows": [
+    {
+      "id": "0511580101_PNS001",
+      "offset_ks": 4.1,
+      "outside_flare_ks": 0.8,
+      "n_gap_bins": 11,
+      "intersection_ks": 110.32678827440739,
+      "centroid_offset_arcsec": 0.7697868436777339,
+      "fit_rms_x": 0.2906518381854271,
+      "backrat": 1.0
+    },
+    {
+      "id": "0511580201_PNS001",
+      "offset_ks": 0.0,
+      "outside_flare_ks": 23.7,
+      "n_gap_bins": 6,
+      "intersection_ks": 76.2838419520855,
+      "centroid_offset_arcsec": 0.7106625225984039,
+      "fit_rms_x": 0.28875631861222345,
+      "backrat": 1.0
+    },
+    {
+      "id": "0511580301_PNU002",
+      "offset_ks": 0.0,
+      "outside_flare_ks": 31.4,
+      "n_gap_bins": 2,
+      "intersection_ks": 68.59313636744022,
+      "centroid_offset_arcsec": 1.8619600754799213,
+      "fit_rms_x": 0.2888526785689815,
+      "backrat": 1.0
+    },
+    {
+      "id": "0511580401_PNU002",
+      "offset_ks": 0.0,
+      "outside_flare_ks": 26.6,
+      "n_gap_bins": 3,
+      "intersection_ks": 73.3900382631421,
+      "centroid_offset_arcsec": 1.8472489515758248,
+      "fit_rms_x": 0.28888637068819595,
+      "backrat": 1.0
+    }
+  ]
+}
