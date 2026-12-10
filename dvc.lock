@@ -724,8 +724,8 @@ stages:
       size: 9161
     - path: docs/METHODOLOGY.md
       hash: md5
-      md5: 56189d92c1b6ad97f5c386c7da90ff98
-      size: 19273
+      md5: 517a6ba7509c5a5b8ae9062d808603fa
+      size: 19410
     - path: docs/assumptions.md
       hash: md5
       md5: 83a674d53853b6181eebe8d14b167170

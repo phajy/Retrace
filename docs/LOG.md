@@ -793,3 +793,20 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
   rules.
 * **Reviewed by the maintainer on 2026-12-10, without changes.** The draft marker in `verification/PROMPT.md` became an
   amendment note dated 2026-12-10; the prompt text itself is as drafted. The next verifier gets this version.
+
+**Session 1 continued, 2026-12-10 (UTC): planted-mistake test protocol drafted**
+* The maintainer asked what to do next: another verifier run, or the badge design. The explainer's advice: the two
+  open issues need no further run (#9's registration is fulfilled, and #11's report is recorded); another check of
+  the same kind would add little, since every check so far matches; a planted-mistake test is the missing evidence,
+  because nothing yet shows that the checks would catch an error. The maintainer chose the planted test.
+* `verification/PLANTED.md` (reviewed by the maintainer on 2026-12-10, without changes) fixes the protocol and the
+  scoring before the mistake is chosen:
+  * The maintainer chooses and seals the mistake, with its hash kept outside the repository.
+  * The planter is the maintainer or a separate, unlinked session, never the explainer's session, so the explainer
+    can review the report blind.
+  * The verifier gets the planted commit with the generic prompt, and the same tasks and model as the 2026-12-09
+    check, which serves as the control.
+  * Scoring is mechanical first: the verifier's phase 1 outputs against the planted outputs, by the verifier's own
+    match criterion. The report is scored second, as caught, partly caught or missed, with the route recorded.
+  * The verifier's branch is built on the planted commit, so it is never merged: only its report folder is copied to
+    main. The planted commit adds no tracers.

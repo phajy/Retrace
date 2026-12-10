@@ -235,7 +235,8 @@ What the pilot's comparison with Fabian et al. 2009, Fig. 3 taught us ([plan](..
   * The record says so, and the outcome under the original rule is reported too.
   * Future comparisons should be planned or run by someone other than the explainer where possible.
 * *Planted-mistake tests* measure whether the checks catch errors. A deliberate error is introduced on a
-  branch, recorded privately by the maintainer, and revealed after the verifier reports.
+  branch, recorded privately by the maintainer, and revealed after the verifier reports. The protocol and its
+  scoring rules are in [`verification/PLANTED.md`](../verification/PLANTED.md), fixed before the mistake is chosen.
 
 ## What is simplified in this proof of concept
 
