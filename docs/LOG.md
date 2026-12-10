@@ -737,3 +737,34 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
 * Still to do, for the maintainer's review: the prompt amendment (read only the listed files in phase 1, in a partial
   clone that checks out only those files; no `git log` or GitHub pages before the phase 1 commit; write one's own
   comparison code before the re-run). The partial clone has to be tested with `dvc update` first.
+
+**Session 1 continued, 2026-12-09 (UTC): the archive's raw files found replaced**
+* **HEASARC replaced all ten raw files today.** While testing a partial clone for verifiers, `dvc update` of the
+  smallest file changed its record. Between 22:32:06 and 22:33:46 UTC on 2026-12-09, the archive's S3 bucket replaced every file our imports name
+  with a new processing (SAS 21.0.0, pipeline products made on 2024-11-22; ours are SAS 18.0.0, 2019, M-01). None now
+  matches our recorded size and checksum. In the one small file compared (0201 PNU027 flare time series), the RATE
+  table's data and its FLCUTTHR keyword changed; the event lists were not downloaded. The bucket keeps earlier
+  versions: for all ten files, the bucket's version list includes one with our recorded checksum, and the one tested
+  (0201 PNU027 flare time series, dated 2023-08-05) downloads by its version ID with our recorded size and checksum.
+  In a scratch clone, `dvc import-url --force` with `?versionId=` added to the URL recreated that record with only the
+  URL changed (same checksum, size and output md5), and `dvc update` then left it unchanged. Nothing recorded so far
+  is affected (our results and every check used the recorded bytes), but a re-run or re-derivation that downloads from
+  HEASARC today gets different files, and `git diff --stat reduction/raw` is no longer empty after `dvc update`. No
+  record was changed; the fix is the maintainer's decision. Whether HEASARC keeps earlier versions indefinitely is not
+  known.
+
+**Session 1 continued, 2026-12-09 (UTC): raw-data imports pinned to the archive versions we used**
+* The maintainer decided to pin the ten imports to the archive versions first imported on 2026-11-19 (see the previous
+  entry: HEASARC replaced all ten files today). For each file, the bucket's version list has exactly one version with
+  our recorded ETag and size. Its version ID was added to the URL in the `.dvc` file (`?versionId=…`), using `dvc
+  import-url --force --no-exec` and `dvc commit`, so nothing was downloaded again. The checksum, size and output md5 of
+  every record came out as recorded; each record's diff is the URL and its own md5, written back in the original key
+  order.
+* Checks: `dvc status` up to date (no stage downstream changed); `dvc update -R reduction/raw` changed no record; in a
+  scratch clone with no data and no cache, `dvc update` of the smallest file downloaded the pinned version with our
+  md5. The ten event lists were not downloaded again.
+* `reduction/fetch_imports.sh` now carries the version IDs (a script check confirms they give the recorded URLs).
+  `reduction/raw/EXPLAIN.md`, assumption M-01 and the README say why. How long HEASARC keeps earlier versions is not
+  known. If one goes, `dvc update` fails; the maintainer decided (2026-12-10) that the fallback is then to re-run
+  everything from scratch on the newer versions, which is acceptable for a proof of concept, so no copy of our own is
+  kept.

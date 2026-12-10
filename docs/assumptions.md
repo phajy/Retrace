@@ -19,7 +19,7 @@ The sign convention is also given: a negative lag means the soft band follows th
 
 | ID | Choice (current value) | Source / reasoning | Sensitivity test | Status |
 |---|---|---|---|---|
-| M-01 | **Method difference:** reduction v0 uses the HEASARC PPS event lists (processed with SAS 18.0.0, 2019 calibration), filtered in Python, not SAS 8.0.0. | Spec plan (v0). | Reduction v1: reprocess the ODFs with SAS and compare. | open |
+| M-01 | **Method difference:** reduction v0 uses the HEASARC PPS event lists (processed with SAS 18.0.0, 2019 calibration), filtered in Python, not SAS 8.0.0. HEASARC replaced them with SAS 21.0.0 products on 2026-12-09; the imports are pinned to the 2019 versions (`reduction/raw/EXPLAIN.md`). | Spec plan (v0). | Reduction v1: reprocess the ODFs with SAS and compare. The 2024 PPS products could be tested the same way. | open |
 | A-01 | Exclude the short exposure 0511580201 **PNU027** (3.3 ks, right after PNS001). | It is 3.3 ks long and mostly flaring (the flare screen keeps little of it; [`reduction/filter/RESULTS.md`](../reduction/filter/RESULTS.md)). It cannot hold a 100 ks segment (A-09). F09 does not mention it. | Only relevant for short-segment analyses; include it in a `flare_gti` run. | decided |
 | A-02 | Keep events with **FLAG == 0** only. | Standard conservative XMM selection for spectra/timing (SAS threads). F09 silent. | `#XMMEA_EP` instead. | open |
 | A-03 | Source centre = **iterative centroid** (20″ radius, 0.3–10 keV, PATTERN ≤ 4), starting at RA_OBJ/DEC_OBJ. | K13: regions "centered on the maximum source emission". The offsets from RA_OBJ are small compared with 35″ ([`reduction/filter/RESULTS.md`](../reduction/filter/RESULTS.md)). | Not needed; could fix at the SIMBAD position. | decided |

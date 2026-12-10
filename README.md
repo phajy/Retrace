@@ -150,7 +150,9 @@ dvc repro                     # filter -> lightcurves -> lags -> r2; then figure
 git status --short            # any git-tracked output that differs from the committed version
 dvc metrics show              # summary numbers
 ```
-No public DVC remote is set up. The raw data come straight from the archive, and the small outputs
+No public DVC remote is set up. The raw data come straight from the archive: each `.dvc` file names the archive's
+version of the file, because HEASARC replaced the files with a newer processing on 2026-12-09 and keeps the earlier
+versions ([details](reduction/raw/EXPLAIN.md)). The small outputs
 (summary numbers, tables, figures, column hashes) are in git, so `git status` and `git diff` after
 `dvc repro` show any difference from the committed results. These instructions were tested from a fresh
 clone at commit `9eea9a1` by an independent verifier on macOS (arm64), with the same Python and package

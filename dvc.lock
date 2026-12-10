@@ -728,8 +728,8 @@ stages:
       size: 19273
     - path: docs/assumptions.md
       hash: md5
-      md5: 4a0de3edfa2372529b73ea2494e6700c
-      size: 13166
+      md5: 83a674d53853b6181eebe8d14b167170
+      size: 13354
     - path: docs/pilot-1h0707-lags.md
       hash: md5
       md5: 2894ccdd850e665e0e64d7095006813c
@@ -752,8 +752,8 @@ stages:
       size: 7656
     - path: reduction/raw/EXPLAIN.md
       hash: md5
-      md5: 46c3268e80aa974381dde88cad105f2d
-      size: 1995
+      md5: b2facfae9687dc012d355715e22a06fc
+      size: 3653
     - path: results/answers/issue-4/coherence_noise.json
       hash: md5
       md5: 8516be47161a3c8fcf10d10f78646601
