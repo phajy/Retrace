@@ -768,3 +768,28 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
   known. If one goes, `dvc update` fails; the maintainer decided (2026-12-10) that the fallback is then to re-run
   everything from scratch on the newer versions, which is acceptable for a proof of concept, so no copy of our own is
   kept.
+
+**Session 1 continued, 2026-12-09 (UTC): the restricted clone tested and the prompt amendment drafted**
+* **Restricted clone, tested in scratch folders** at `729454b`. A partial clone (`--filter=blob:none --no-checkout`)
+  with a sparse checkout built from `verification/method-files.txt` puts 29 of the commit's 181 files on disk; the
+  README, the results and the code are not checked out, and their contents are not downloaded. A plain `git add` of the
+  verifier's own folder is refused outside the sparse set; adding the folder to the checkout first (`git
+  sparse-checkout add /verification/<date>-<you>/`) works, and so does the phase 1 commit. `git sparse-checkout
+  disable` then brings in all files, with the phase 1 commit on the branch and a clean `git status`. `dvc update` works
+  in the partial checkout (tested on the smallest raw file, with 363 of the commit's file contents not downloaded
+  before and after), but DVC rewrites each raw-data folder's `.gitignore`, so those four files were added to the list
+  (33 files on disk). Limit: in a partial clone, git commands that read files (`git show`, `git log -p`, `git grep`,
+  `git cat-file`) silently download them, so the restriction stops reading on the way and indexing, not a deliberate
+  command. The prompt forbids those commands. (The explainer's first `dvc update` test ran in a clone where a `git
+  cat-file` check had already downloaded every file's contents, which is how this was noticed; the test was repeated
+  in a fresh clone.)
+* **Prompt amendment drafted** (steps 1, 5, 6, 8 and 9 of `verification/PROMPT.md`, marked as a draft for the
+  maintainer's review): phase 1 in the partial clone, reading and searching only the files on disk and the downloaded
+  inputs; no `git log`, `git show` or GitHub pages before the phase 1 commit; widen after it. For a comparison with the
+  verifier's own code: add only the plan and the published values it names to the checkout, write and commit the code,
+  then widen, get the inputs, run the code and commit its outputs, all before opening the explainer's comparison or
+  re-running it. Step 1 was run as written in a fresh clone (29 files on disk at `729454b`, no README and no
+  `results/`), and adding one plan file and one folder afterwards works. `verification/README.md` says the same in two
+  rules.
+* **Reviewed by the maintainer on 2026-12-10, without changes.** The draft marker in `verification/PROMPT.md` became an
+  amendment note dated 2026-12-10; the prompt text itself is as drafted. The next verifier gets this version.

@@ -32,3 +32,4 @@ requirements.lock
 .dvcignore
 .dvc/config
 reduction/raw/*/*.dvc
+reduction/raw/*/.gitignore

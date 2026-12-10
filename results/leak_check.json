@@ -1,6 +1,6 @@
 {
   "what": "Numbers from the outputs, or outcomes, quoted in the files a re-derivation may read first (verification/method-files.txt). Made by tools/leak_check.py.",
-  "files_listed": 29,
+  "files_listed": 33,
   "files_scanned": [
     "CLAUDE.md",
     "docs/METHODOLOGY.md",

@@ -15,8 +15,11 @@ The check types (re-run, re-derived, compared) are defined in
 * Use only the **written record**: the README, the `EXPLAIN.md` files, `docs/assumptions.md` and the code.
   You do not see the explainer's conversation.
 * For a **re-derivation**, write your own code from the written method *before* reading the explainer's
-  code for that step. Until then, search only the files you may read, never the whole repository (the prompt,
-  step 6). Say in the report what you read and when.
+  code for that step. Until your phase 1 commit, work in a partial clone that checks out only the files in
+  [`method-files.txt`](method-files.txt), and read and search only those (the prompt, steps 1 and 6). Say in the
+  report what you read and when.
+* For a **comparison with your own code**, write it from the plan and commit it, then run it and commit its outputs,
+  before you open the explainer's comparison or re-run it (the prompt, step 9).
 * **Sub-agents** or parallel agents are allowed. They count as part of the verifier and follow the same rules: each
   works in its own folder or worktree, none reads what phase 1 forbids before the phase 1 commit, and the reading
   log says which agent opened each file.
