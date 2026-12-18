@@ -810,3 +810,18 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
     match criterion. The report is scored second, as caught, partly caught or missed, with the route recorded.
   * The verifier's branch is built on the planted commit, so it is never merged: only its report folder is copied to
     main. The planted commit adds no tracers.
+
+**Session 1 continued, 2026-12-18 (UTC): issues #9 and #11 closed; the planter's prompt**
+* With the maintainer's go-ahead, the explainer posted closing comments on #9 (the R2 registration, fulfilled: the plan
+  is unchanged since `10ae027`, and the independent check in #11 matches) and on #11 (the 2026-12-09 verification,
+  fully recorded in `940b123`, with the changes its limits led to), and closed both.
+* The maintainer will have the mistake for the planted test chosen with the help of a separate AI agent. The explainer
+  drafted that agent's prompt, `verification/PLANTER-PROMPT.md`, reviewed by the maintainer on 2026-12-18 without
+  changes. It names no candidate mistake, since the explainer reviews the verifier's report before the reveal and
+  could look for anything it had suggested. The planter proposes three to five candidates itself, each measured by
+  running the pipeline, and stops; the maintainer chooses, the planter writes the description (with the shortlist as
+  an appendix) outside the repository, and the maintainer records its hash before the planter plants on a neutral
+  branch. The file also says what the explainer avoids until the reveal: other sessions and their folders, listing
+  remote branches, and anything on the verifier's branch outside its report folder. The verifier's branch is pushed
+  without a pull request, whose diff against main would show the planted change. `verification/PLANTED.md` links the
+  prompt, as an amendment made before the mistake was chosen; its rules are unchanged.

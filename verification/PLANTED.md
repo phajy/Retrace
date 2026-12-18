@@ -4,6 +4,11 @@
 maintainer on the same day without changes. It is fixed before the mistake is chosen: the commit that added this file
 holds the reviewed version. Any later change is an amendment, recorded in `docs/LOG.md`.
 
+**Amended on 2026-12-18, before the mistake was chosen:** an AI planter gets the prompt in
+[`PLANTER-PROMPT.md`](PLANTER-PROMPT.md), which also says how the maintainer runs the test without the explainer
+learning the mistake. The rules and the scoring are unchanged. Drafted by the explainer and reviewed by the maintainer
+on the same day, without changes.
+
 ## What it tests
 Every check so far has found that our results match. That shows the checks agree with the explainer. It does not
 show that they would notice an error. A planted-mistake test puts a deliberate error into a commit, gives a verifier
@@ -15,7 +20,8 @@ the written method? A re-run cannot catch such an error, because the committed o
 
 ## Roles
 * **Maintainer:** chooses the mistake, seals its description, runs the verifier and reveals the mistake.
-* **Planter:** makes the planted commit. This is the maintainer, or a new AI session that the maintainer starts
+* **Planter:** makes the planted commit (an AI planter gets [`PLANTER-PROMPT.md`](PLANTER-PROMPT.md)). This is the
+  maintainer, or a new AI session that the maintainer starts
   separately, in a separate clone, and tells about the mistake directly. It is never the explainer's session or a
   session linked to it, because linked sessions report back to the explainer. The explainer reviews the report
   before the reveal, without knowing the mistake.
