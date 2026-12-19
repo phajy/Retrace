@@ -30,8 +30,20 @@ def as_mean_err(obj, label):
     if isinstance(obj, dict):
         mean = None
         err = None
-        for k in ("mean_s", "lag_s", "value_s", "r2_s", "m", "value", "mean", "lag"):
-            if k in obj and obj[k] is not None:
+        if "value" in obj and isinstance(obj["value"], dict):
+            return as_mean_err(obj["value"], label)
+        for k in (
+            "weighted_mean_lag_s",
+            "mean_s",
+            "lag_s",
+            "value_s",
+            "r2_s",
+            "m",
+            "value",
+            "mean",
+            "lag",
+        ):
+            if k in obj and obj[k] is not None and not isinstance(obj[k], dict):
                 mean = float(obj[k])
                 break
         for k in ("err_s", "error_s", "lag_err_s", "e", "error", "err", "sigma"):
@@ -61,10 +73,12 @@ def variant_values(summary):
     """Collect variant means used for our own spread."""
     variants = []
     block = None
-    for key in ("own_spread", "variants", "reference_variants", "spread"):
-        if key in summary:
+    for key in ("reference_variants", "own_spread", "variants", "spread"):
+        if key in summary and key != "own_spread":
             block = summary[key]
             break
+    if block is None and "reference_variants" in summary:
+        block = summary["reference_variants"]
     if block is None:
         return variants, None
     items = None
@@ -97,7 +111,13 @@ def variant_values(summary):
             continue
         variants.append({"name": name, "mean_s": mean, "err_s": err, "left_out": mean is None})
     recorded = None
-    if isinstance(block, dict):
+    spread_block = summary.get("own_spread")
+    if isinstance(spread_block, dict):
+        for k in ("value_s", "spread_s", "max_abs_diff_s", "own_spread_s"):
+            if k in spread_block and isinstance(spread_block[k], (int, float)):
+                recorded = float(spread_block[k])
+                break
+    elif isinstance(block, dict):
         for k in ("spread_s", "max_abs_diff_s", "own_spread_s", "value_s"):
             if k in block and isinstance(block[k], (int, float)):
                 recorded = float(block[k])

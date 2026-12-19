@@ -51,3 +51,6 @@ Times are UTC. Phase 1 (re-derivation) may read only method files, downloaded in
 | 2026-12-19T15:29:19Z | verifier | verification/2026-12-19-grok-4.7/rederive_run.log | Phase 1: own run log |
 | 2026-12-19T15:29:42Z | verifier | reduction/raw/*/*PIEVLI*.FTZ | Phase 1: second run after writing full-precision JSON tables |
 | 2026-12-19T15:30:28Z | verifier | results/r2/PLAN.md | COMPARED: write own comparison code from the plan |
+| 2026-12-19T15:30:56Z | verifier | (checkout widened) | COMPARED: git sparse-checkout disable after comparison code commit |
+| 2026-12-19T15:31:00Z | verifier | analysis/r2/summary.json | COMPARED: input named by the plan |
+| 2026-12-19T15:31:07Z | verifier | params.yaml | COMPARED: F09 numbers in compare_r2 section, already read in phase 1 |
