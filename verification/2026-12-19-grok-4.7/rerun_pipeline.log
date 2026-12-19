@@ -1,0 +1,20 @@
+2026-12-19T15:34:25Z start re-run
+SKIPPED: dvc update -R reduction/raw
+Reason: verifier instructions say HEASARC no longer serves the recorded versions; copies from retrace-raw were used after md5 checks.
+git diff --stat reduction/raw
+(empty)
+md5 of all ten raw files: ALL_MATCH
+
+dvc repro --downstream filter
+Running stage 'filter' ... gti_total_ks 328.5938048570752
+Running stage 'lightcurves' ... rates match committed summary
+Running stage 'lags' ... high_freq mean -15.596808557670203 +- 3.4931588192715295
+Stage 'figures' didn't change, skipping
+Stage 'compare_calibration' didn't change, skipping
+Stage 'compare' didn't change, skipping
+Running stage 'r2' ... identity check passed; r2 -32.897067893237676 +- 16.27035826494267
+Stage 'compare_r2' didn't change, skipping
+Stage 'leak_check' didn't change, skipping
+Stage 'status' didn't change, skipping
+dvc repro exit 0
+2026-12-19T15:35:03Z end re-run

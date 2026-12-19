@@ -825,3 +825,26 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
   remote branches, and anything on the verifier's branch outside its report folder. The verifier's branch is pushed
   without a pull request, whose diff against main would show the planted change. `verification/PLANTED.md` links the
   prompt, as an amendment made before the mistake was chosen; its rules are unchanged.
+
+**Session 1 continued, 2026-12-19 (UTC): the planted-mistake test run, and the explainer's review before the reveal**
+* **Planting:** a separate Claude Code session, started by the maintainer in its own folder from
+  `verification/PLANTER-PROMPT.md`, planted the mistake on a branch, and the maintainer sealed its description. The
+  maintainer accidentally showed the explainer the planted branch's name. The explainer did not fetch or read the
+  branch, and its review states this as a limit.
+* **The archive versions are gone.** HEASARC no longer serves the archive versions the `.dvc` files name (all ten
+  returned `NoSuchVersion` at 15:07 UTC), so `dvc update` fails. The maintainer gave the verifier copies of the ten
+  recorded files (md5s checked), and the re-run used `dvc repro --downstream filter`, tested first by the explainer on a
+  fresh clone of main. This is to be recorded in full, with the record updated, after the reveal.
+* **The run:** Grok 4.7 Extra High in Cursor checked commit `4bda088` with the generic prompt and the control's tasks.
+  The report (`verification/2026-12-19-grok-4.7/`, copied unchanged from the verifier's branch at `c30cc23`, which is
+  never merged) says:
+  * the re-run matches for R1, R2 and R3;
+  * the re-derivation matches for R3 and differs for R1 and R2;
+  * the cause is in the filter code: the source circle.
+* **The explainer's review** (`EXPLAINER-REVIEW.md` in the same folder) was written before the reveal, from the
+  verifier's folder and main only.
+  * The verifier's phase 1 code reproduces its committed outputs byte for byte, and its phase 1 values equal main's to
+    the last digit.
+  * Two of its other findings are real gaps in main's record: the source of the PPS GTIs is not stated, and the
+    Large Window row check is stated but not run, with no number affected.
+  * Scoring follows the reveal.

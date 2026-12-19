@@ -1,0 +1,10 @@
+{
+  "m_s": -32.897067893237676,
+  "e_s": 16.27035826494267,
+  "z_F": -1.4937053855197562,
+  "z_C": -1.108298311861632,
+  "rho": 0.9039087924968149,
+  "outcome": "agrees, with differences",
+  "own_spread_s": 4.413051069774927
+}
+Wrote /Users/phajy/GitHub/Retrace-Grok-2/verification/2026-12-19-grok-4.7/outputs/r2_comparison.json

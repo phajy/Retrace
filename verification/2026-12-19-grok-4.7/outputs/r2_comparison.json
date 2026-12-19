@@ -1,0 +1,178 @@
+{
+  "plan": "results/r2/PLAN.md",
+  "inputs": {
+    "summary": "analysis/r2/summary.json",
+    "r2_key_used": "r2",
+    "T_s": -6.0,
+    "S_s": 18.0,
+    "delta_s": 0.5
+  },
+  "m_s": -32.897067893237676,
+  "e_s": 16.27035826494267,
+  "z_F": -1.4937053855197562,
+  "z_C": -1.108298311861632,
+  "rho": 0.9039087924968149,
+  "errors_similar": true,
+  "outcome": "agrees, with differences",
+  "abs_m_minus_T_s": 26.897067893237676,
+  "own_spread_s": 4.413051069774927,
+  "own_spread_variant": "one 80 ks window per orbit",
+  "recorded_spread_s": 4.413051069774927,
+  "abs_diff_within_own_spread": false,
+  "z_F_sign_reversed_T_plus_6": -2.160114999288235,
+  "consistent_with_zero_abs_m_over_e": 2.0219018756409413,
+  "variants": [
+    {
+      "name": "edges moved -0.10 bin",
+      "mean_s": -34.04381984255421,
+      "err_s": 15.827801525076245,
+      "left_out": false
+    },
+    {
+      "name": "edges moved -0.05 bin",
+      "mean_s": -33.20501726794061,
+      "err_s": 16.254404829514446,
+      "left_out": false
+    },
+    {
+      "name": "edges moved +0.05 bin",
+      "mean_s": -29.897392399181765,
+      "err_s": 15.808391840983788,
+      "left_out": false
+    },
+    {
+      "name": "edges moved +0.10 bin",
+      "mean_s": -36.55217969244111,
+      "err_s": 14.710924581480285,
+      "left_out": false
+    },
+    {
+      "name": "one 95 ks window per orbit",
+      "mean_s": -30.620264527562018,
+      "err_s": 16.310945879945912,
+      "left_out": false
+    },
+    {
+      "name": "one 90 ks window per orbit",
+      "mean_s": -32.43733705743145,
+      "err_s": 16.778372125193684,
+      "left_out": false
+    },
+    {
+      "name": "one 80 ks window per orbit",
+      "mean_s": -28.48401682346275,
+      "err_s": 17.97379310685276,
+      "left_out": false
+    },
+    {
+      "name": "100 ks window at the end of the usable stretch",
+      "mean_s": -32.92617178165006,
+      "err_s": 16.783704327706996,
+      "left_out": false
+    }
+  ],
+  "sensitivity": {
+    "f_range_alt": {
+      "mean_s": -32.897067893237676,
+      "err_s": 16.27035826494267,
+      "raw": {
+        "f_range_hz": [
+          0.0007,
+          0.01
+        ],
+        "n_bins": 2,
+        "weighted_mean_lag_s": -32.897067893237676,
+        "error_s": 16.27035826494267
+      }
+    },
+    "all_bins_reliable_or_not": {
+      "mean_s": -24.058403233599893,
+      "err_s": 9.263229044832446,
+      "raw": {
+        "f_range_hz": [
+          0.0007,
+          0.005
+        ],
+        "n_bins": 5,
+        "weighted_mean_lag_s": -24.058403233599893,
+        "error_s": 9.263229044832446
+      }
+    },
+    "one_broad_bin": {
+      "mean_s": -15.457503812056144,
+      "err_s": 5.325213822240357,
+      "raw": {
+        "f_lo_hz": 0.0007,
+        "f_hi_hz": 0.005,
+        "f_mean_hz": 0.002845,
+        "n_freq": 430,
+        "K": 1720,
+        "lag_s": -15.457503812056144,
+        "lag_err_s": 5.325213822240357,
+        "coh_raw": 0.031083473325576455,
+        "coh_intrinsic": 0.7042891864433819,
+        "reliable": 1
+      }
+    },
+    "pattern_max_12": {
+      "mean_s": -31.585921769650547,
+      "err_s": 16.347053958038135,
+      "raw": {
+        "pattern_max": 12,
+        "n_segments": 4,
+        "value": {
+          "f_range_hz": [
+            0.0007,
+            0.005
+          ],
+          "n_bins": 2,
+          "weighted_mean_lag_s": -31.585921769650547,
+          "error_s": 16.347053958038135
+        }
+      }
+    },
+    "background_subtract_false": {
+      "mean_s": -36.18501140186337,
+      "err_s": 17.46393203505297,
+      "raw": {
+        "background_subtract": false,
+        "n_segments": 4,
+        "value": {
+          "f_range_hz": [
+            0.0007,
+            0.005
+          ],
+          "n_bins": 2,
+          "weighted_mean_lag_s": -36.18501140186337,
+          "error_s": 17.46393203505297
+        }
+      }
+    }
+  },
+  "summary_keys": [
+    "background_subtract",
+    "bands_kev",
+    "bins_in_range",
+    "counts",
+    "dt_s",
+    "freq_bin_factor",
+    "identity_check",
+    "label",
+    "n_segments",
+    "own_spread",
+    "pattern_max",
+    "plan",
+    "r2",
+    "reference_variants",
+    "registration",
+    "reliable_bins_f_range_hz",
+    "segment_s",
+    "segments",
+    "self_test_sign",
+    "sensitivity",
+    "sign_convention",
+    "stingray_cross_check",
+    "timing_gti",
+    "what"
+  ]
+}

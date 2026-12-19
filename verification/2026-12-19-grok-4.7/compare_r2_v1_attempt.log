@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/phajy/GitHub/Retrace-Grok-2/verification/2026-12-19-grok-4.7/compare_r2.py", line 219, in <module>
+    main()
+  File "/Users/phajy/GitHub/Retrace-Grok-2/verification/2026-12-19-grok-4.7/compare_r2.py", line 156, in main
+    m, e, r2_key = find_r2(summary)
+                   ^^^^^^^^^^^^^^^^
+  File "/Users/phajy/GitHub/Retrace-Grok-2/verification/2026-12-19-grok-4.7/compare_r2.py", line 57, in find_r2
+    raise KeyError("could not find the R2 value in summary.json")
+KeyError: 'could not find the R2 value in summary.json'
