@@ -19,20 +19,20 @@
       "exposure_s": 121516.78827440739,
       "bins_full_exposure": 12148,
       "bins_partial_or_empty": 11,
-      "backratio": 1.0,
+      "backratio": 0.326530612244898,
       "counts": {
-        "SRC_soft": 309154,
+        "SRC_soft": 274076,
         "BKG_soft": 2639,
-        "SRC_hard": 65652,
+        "SRC_hard": 57854,
         "BKG_hard": 1730
       },
       "mean_src_rate_cps": {
-        "soft": 2.544125831419055,
-        "hard": 0.5402710270102402
+        "soft": 2.2554578992088374,
+        "hard": 0.47609882405182535
       },
       "mean_bkg_rate_scaled_cps": {
-        "soft": 0.021717163837811856,
-        "hard": 0.014236715967947901
+        "soft": 0.007091318804183464,
+        "hard": 0.004648723581370744
       }
     },
     {
@@ -43,20 +43,20 @@
       "exposure_s": 102087.7886158824,
       "bins_full_exposure": 10205,
       "bins_partial_or_empty": 6,
-      "backratio": 1.0,
+      "backratio": 0.326530612244898,
       "counts": {
-        "SRC_soft": 391316,
+        "SRC_soft": 346554,
         "BKG_soft": 3231,
-        "SRC_hard": 89296,
+        "SRC_hard": 78947,
         "BKG_hard": 2210
       },
       "mean_src_rate_cps": {
-        "soft": 3.833132300204617,
-        "hard": 0.8746981515682248
+        "soft": 3.3946665384628045,
+        "hard": 0.7733246166889519
       },
       "mean_bkg_rate_scaled_cps": {
-        "soft": 0.03164923095902319,
-        "hard": 0.021648034794008432
+        "soft": 0.01033444276213002,
+        "hard": 0.007068746055186427
       }
     },
     {
@@ -67,20 +67,20 @@
       "exposure_s": 103977.88505768776,
       "bins_full_exposure": 10395,
       "bins_partial_or_empty": 15,
-      "backratio": 1.0,
+      "backratio": 0.326530612244898,
       "counts": {
-        "SRC_soft": 361744,
+        "SRC_soft": 320007,
         "BKG_soft": 3087,
-        "SRC_hard": 72696,
+        "SRC_hard": 63463,
         "BKG_hard": 2609
       },
       "mean_src_rate_cps": {
-        "soft": 3.479047489755168,
-        "hard": 0.6991486695432175
+        "soft": 3.0776448263249208,
+        "hard": 0.6103509411139707
       },
       "mean_bkg_rate_scaled_cps": {
-        "soft": 0.02968900548695819,
-        "hard": 0.025091874089884652
+        "soft": 0.009694369138598594,
+        "hard": 0.008193265008941929
       }
     },
     {
@@ -91,20 +91,20 @@
       "exposure_s": 101790.03826314211,
       "bins_full_exposure": 10177,
       "bins_partial_or_empty": 3,
-      "backratio": 1.0,
+      "backratio": 0.326530612244898,
       "counts": {
-        "SRC_soft": 292528,
+        "SRC_soft": 258847,
         "BKG_soft": 3272,
-        "SRC_hard": 53552,
+        "SRC_hard": 45777,
         "BKG_hard": 4007
       },
       "mean_src_rate_cps": {
-        "soft": 2.8738372142446043,
-        "hard": 0.5261025628221129
+        "soft": 2.542950218083647,
+        "hard": 0.44971984273804644
       },
       "mean_bkg_rate_scaled_cps": {
-        "soft": 0.03214459937171261,
-        "hard": 0.03936534525747323
+        "soft": 0.01049619571321228,
+        "hard": 0.012853990288154525
       }
     }
   ]

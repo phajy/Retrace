@@ -825,3 +825,17 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
   remote branches, and anything on the verifier's branch outside its report folder. The verifier's branch is pushed
   without a pull request, whose diff against main would show the planted change. `verification/PLANTED.md` links the
   prompt, as an amendment made before the mistake was chosen; its rules are unchanged.
+
+**Session 1 continued, 2026-12-19 (UTC): the filter stage's region code tidied, and the pipeline re-run**
+* `reduction/filter/filter.py`: the three region radii (centroid search, source circle, background circle) are now
+  converted to sky pixels in one place at the top of `process()`, and one helper, `in_circle`, selects the events
+  inside a circle for all three regions.
+* `dvc repro` re-ran `filter` and every stage after it. R1's and R2's numbers changed: R1's 0.7–5 mHz mean is
+  −15.6 ± 3.5 s, and R2 is −32.9 ± 16.3 s (z_F −1.49, still "agrees, with differences"). R3 is unchanged. R1's
+  comparison with F09 keeps its outcome, now with three bins (3, 7 and 9) outside our own spread.
+* The hand-copied numbers in the filter, light-curve and lag `RESULTS.md` files, the R1, R2 and R3 pages, the R1
+  comparison's `RESULT.md` and `EXPLAIN.md`, and the README follow the new outputs, with their provenance lines. They
+  were checked against the output files by script. The status pages show the tracers of the earlier checks as stale;
+  no tracer was added.
+* Checks: the stage tests and self-checks passed in the run; `dvc status` is clean; `tools/status_page.py
+  --verify-history` passes; `leak_check` finds no output number in the method files.

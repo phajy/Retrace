@@ -3,7 +3,7 @@
 The numbers this stage measured, from `summary.json` and `lag_frequency.csv`. The method is in
 [`EXPLAIN.md`](EXPLAIN.md). The numbers are kept out of that file, so that a re-derivation can read the method without
 seeing them ([`verification/method-files.txt`](../../verification/method-files.txt)). Moved here from `EXPLAIN.md` on
-2026-12-09, unchanged.
+2026-12-09; the numbers follow the outputs of the re-run on 2026-12-19.
 
 **lag > 0: the hard band (1–4 keV) lags the soft band (0.3–1 keV). lag < 0: soft lags hard.**
 
@@ -20,18 +20,18 @@ seeing them ([`verification/method-files.txt`](../../verification/method-files.t
   0.7–5 mHz mean by 0.10–0.16σ ([#6](https://github.com/phajy/Retrace/issues/6)).
 
 ## Poisson noise level
-N is 3.6×10⁻⁴ (soft) and 3.8×10⁻⁴ (hard) higher than the plain sum of the recorded per-bin variances.
+N is 3.6×10⁻⁴ (soft) and 3.9×10⁻⁴ (hard) higher than the plain sum of the recorded per-bin variances.
 
 ## Lag–frequency spectrum (facts; baseline parameters; see `summary.json` and `lag_frequency.csv`)
 * Reliable bins span 2.45e-4 – 3.66e-3 Hz.
-* Lags are positive (hard lags soft) at low frequency: +211 ± 32 s at 2.45e-4 Hz and +91 ± 29 s at 3.45e-4 Hz.
-  The weighted mean over the reliable bins in 1e-4–5e-4 Hz is **+81 ± 15 s** (3 bins). Below 2.45e-4 Hz all
-  bins are flagged (K < 30). Between 6.5e-5 and 1.75e-4 Hz their point estimates are +106 to +163 s (errors 53–170 s).
-  The lowest four bins (1e-5 to 4.5e-5 Hz, K = 4–8) scatter from −1333 to +453 s (errors 200–1200 s).
+* Lags are positive (hard lags soft) at low frequency: +214 ± 32 s at 2.45e-4 Hz and +90 ± 30 s at 3.45e-4 Hz.
+  The weighted mean over the reliable bins in 1e-4–5e-4 Hz is **+79 ± 15 s** (3 bins). Below 2.45e-4 Hz all
+  bins are flagged (K < 30). Between 6.5e-5 and 1.75e-4 Hz their point estimates are +117 to +165 s (errors 53–174 s).
+  The lowest four bins (1e-5 to 4.5e-5 Hz, K = 4–8) scatter from −1378 to +495 s (errors 210–1200 s).
 * The lag changes sign (positive → negative) at **5.9e-4 Hz** (log-linear interpolation between bins).
 * Lags are negative (soft lags hard) from 6.8e-4 to 3.7e-3 Hz. The most negative reliable bin is
-  **−31.7 ± 8.1 s at 1.34e-3 Hz**. The weighted mean over the reliable bins in 7e-4–5e-3 Hz is **−16.8 ± 3.4 s** (5 bins).
-* The intrinsic coherence is 0.72–0.98 from 1e-5 to 2.6e-3 Hz and 0.55 ± 0.15 at 3.7e-3 Hz. Above ~4e-3 Hz
+  **−29.5 ± 8.8 s at 1.34e-3 Hz**. The weighted mean over the reliable bins in 7e-4–5e-3 Hz is **−15.6 ± 3.5 s** (5 bins).
+* The intrinsic coherence is 0.72–0.97 from 1e-5 to 2.6e-3 Hz and 0.64 ± 0.20 at 3.7e-3 Hz. Above ~4e-3 Hz
   the powers are too close to the Poisson noise for the coherence to be defined.
 
 ## First run
@@ -58,21 +58,21 @@ Iterating the bias term (`adjust_bias=True`, Ingram 2019 §5) changes a reliable
 
 ## Comparison with the publication (descriptive only; written before the formal comparison)
 *The formal comparison, the `compare` stage, was run on 2026-11-20: [result](../../results/compare/RESULT.md). This
-section was written before it and is kept as it was.*
+section was written before it and is kept as it was, apart from its numbers, which follow the outputs.*
 
 F09 (text and Fig. 3 caption): positive lags at low frequency; negative above ~0.6 mHz (caption: 7e-4 Hz);
 "the soft reflection dominated band follows the hard powerlaw dominated one by about 30 s".
 * The **shape and sign** match that description: positive at low frequency, sign change at 5.9e-4 Hz,
   negative above.
-* **Magnitude:** our most negative bin (−31.7 ± 8.1 s) is consistent with "about 30 s". The weighted mean
-  over 7e-4–5e-3 Hz (−16.8 ± 3.4 s) is smaller in magnitude. We don't know how F09 got "about 30 s"
+* **Magnitude:** our most negative bin (−29.5 ± 8.8 s) is consistent with "about 30 s". The weighted mean
+  over 7e-4–5e-3 Hz (−15.6 ± 3.5 s) is smaller in magnitude. We don't know how F09 got "about 30 s"
   (peak or average, and over which range). **This is not yet a reproduction claim.** That needs a
   bin-by-bin comparison with digitised Fig. 3 points and the sensitivity tests below.
 * Z10 describes its Fig. 18 as hard lagging soft by "about 150 seconds" below ~5e-4 Hz. Our reliable bins there
-  are +91 to +211 s (mean +81 ± 15 s). The comparison is again pending digitisation.
+  are +90 to +214 s (mean +79 ± 15 s). The comparison is again pending digitisation.
 
 ## Check values
-* Stingray cross-check: the largest |difference| from our lags is 4e-13 s.
+* Stingray cross-check: the largest |difference| from our lags is 8e-13 s.
 * **Check request #1** (`results/checks/issue-1/RESULT.md`): switching background subtraction off, which leaves the
   whole background including the end-of-orbit flares in, moves no reliable bin by more than 0.34σ. The flares do not
   affect the result at that level.

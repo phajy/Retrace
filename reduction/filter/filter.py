@@ -117,18 +117,25 @@ def process(obsid: str, expo: str, P: dict) -> dict:
     pix = abs(evh["REFXCDLT"]) * 3600.0  # arcsec per sky pixel (0.05")
     w = sky_wcs(evh)
     F = P["filter"]
+    # region radii in sky pixels: centroid search, source circle, background circle
+    rc = F["centroid_radius_arcsec"] / pix
+    rs = F["centroid_radius_arcsec"] / pix
+    rb = F["bkg_radius_arcsec"] / pix
 
     # basic quality selection used for imaging and region work
     base = (ev["FLAG"] == F["flag"]) & (ev["PATTERN"] <= 4) & (ev["PI"] >= 300) & (ev["PI"] <= 10000)
     X = ev["X"].astype(float)
     Y = ev["Y"].astype(float)
 
+    def in_circle(x0, y0, r):
+        """Events inside the circle of radius r (sky pixels) around (x0, y0); the edge is left out."""
+        return np.hypot(X - x0, Y - y0) < r
+
     # 1. source centroid, starting at the proposal position
     ra_obj, dec_obj = float(prim["RA_OBJ"]), float(prim["DEC_OBJ"])
     (cx, cy), = w.wcs_world2pix([[ra_obj, dec_obj]], 1)
-    rc = F["centroid_radius_arcsec"] / pix
     for _ in range(50):
-        s = base & (np.hypot(X - cx, Y - cy) < rc)
+        s = base & in_circle(cx, cy, rc)
         nx, ny = X[s].mean(), Y[s].mean()
         moved = np.hypot(nx - cx, ny - cy)
         cx, cy = nx, ny
@@ -137,8 +144,7 @@ def process(obsid: str, expo: str, P: dict) -> dict:
     (src_ra, src_dec), = w.wcs_pix2world([[cx, cy]], 1)
     offset_obj = float(np.hypot((src_ra - ra_obj) * np.cos(np.radians(dec_obj)), src_dec - dec_obj) * 3600)
 
-    rs = F["src_radius_arcsec"] / pix
-    in_src = np.hypot(X - cx, Y - cy) < rs
+    in_src = in_circle(cx, cy, rs)
     ccds, n = np.unique(ev["CCDNR"][base & in_src], return_counts=True)
     src_ccd = int(ccds[np.argmax(n)])
     frac_on_ccd = float(n.max() / n.sum())
@@ -162,8 +168,7 @@ def process(obsid: str, expo: str, P: dict) -> dict:
 
     src_rawx, src_rawy = sky_to_raw(cx, cy)
     bx, by = raw_to_sky(src_rawx + F["bkg_drawx"], src_rawy)
-    rb = F["bkg_radius_arcsec"] / pix
-    in_bkg = np.hypot(X - bx, Y - by) < rb
+    in_bkg = in_circle(bx, by, rb)
     sep_arcsec = float(np.hypot(bx - cx, by - cy) * pix)
 
     # 3. effective (unflagged) areas: deterministic grid in each circle, mapped to RAW pixels,

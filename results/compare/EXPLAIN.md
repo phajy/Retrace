@@ -82,14 +82,15 @@ committed on their own branches by then ([what actually happened](PLAN.md#what-a
 * **One digitisation on its own** (sensitivity variant): δ is the floor, 0.5% of that digitiser's lag-axis range.
 
 ## Our own spread on our own bins (`calibration.json`)
-On the 9 reliable bins of our baseline (factor 1.4), the reference variants give rms z of 0.26–0.57 and largest |z|
-of 0.42–1.05. These numbers, and those of the larger variants, are tabulated in
-[PLAN.md, Amendment 1](PLAN.md#amendment-1-2026-11-20-why-the-outcome-rule-changed). Over every variant, the
-high-frequency weighted mean moves by at most 0.53 of its error (0.39 for the reference variants), and the sign
-change stays between 5.6×10⁻⁴ and 6.4×10⁻⁴ Hz. On the made-up 1.6× bins of the tests, the limits are 0.47 (rms) and
-0.81 (|z|). The limits used in the real comparison are recomputed on F09's bins.
-Provenance: `calibration.json` md5 `6095ef2a1524023bf7fc9c3bac26e854`; `test/test_results.json` md5
-`bf4920117f4f456df64246b2118161fa`.
+On the 9 reliable bins of our baseline (factor 1.4), the reference variants give rms z of 0.24–0.60 and largest |z|
+of 0.38–1.08. These numbers, and those of the larger variants, were tabulated, as measured on 2026-11-20, in
+[PLAN.md, Amendment 1](PLAN.md#amendment-1-2026-11-20-why-the-outcome-rule-changed); the numbers here are from the
+re-run on 2026-12-19. Over every variant, the
+high-frequency weighted mean moves by at most 0.63 of its error (0.42 for the reference variants), and the sign
+change stays between 5.5×10⁻⁴ and 6.5×10⁻⁴ Hz. On the made-up 1.6× bins of the tests, the limits are 0.57 (rms) and
+0.93 (|z|). The limits used in the real comparison are recomputed on F09's bins.
+Provenance: `calibration.json` md5 `2a969b5c499a65178f390e55c37cba40`; `test/test_results.json` md5
+`374e1bfef73495415ed1b764720e0a92`.
 
 Before Amendment 1, the same measurement was first run as a scratch script outside the repository. That script gave
 the same picture, with z divided by the baseline error instead of the variant's error. It was not kept: the stage

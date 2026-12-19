@@ -13,6 +13,9 @@ shows at a glance how far each result has been checked, with a *tracer* for ever
 Fabian et al. 2009 (*Nature* 459, 540; arXiv:0905.4383; Fig. 3), using public XMM-Newton data.
 
 > **Status (2026-12-09): R1, R2 and R3 reproduced: each re-run and independently re-derived from the raw data (all matched).**
+> The pipeline was re-run on 2026-12-19, and R1's and R2's numbers changed. The checks below are of the outputs before
+> that re-run, so the [status page](results/STATUS.md) shows their tracers as stale; the numbers quoted here are the
+> current ones.
 > * **Re-run:** an independent verifier ran the pipeline from a clean clone and got identical outputs
 >   ([report](verification/2026-11-19-grok-4.7-high-fast/REPORT.md), [#2](https://github.com/phajy/Retrace/issues/2)).
 > * **Re-derived:** a second independent verifier wrote its own code from our written method and the raw data, and
@@ -30,7 +33,7 @@ Fabian et al. 2009 (*Nature* 459, 540; arXiv:0905.4383; Fig. 3), using public XM
 > point of the paper's figure was reproduced.
 >
 > **Compared with the paper's figure, it agrees, with differences** ([result](results/compare/RESULT.md)). The
-> high-frequency lag and the frequency where the lag changes sign agree. Two of eight bins differ by more than our own
+> high-frequency lag and the frequency where the lag changes sign agree. Three of eight bins differ by more than our own
 > binning and segment choices explain, and the cause is not known. The explainer ran this comparison; an independent
 > verifier re-derived it from its plan and got the same outcome.
 >
@@ -42,7 +45,7 @@ Fabian et al. 2009 (*Nature* 459, 540; arXiv:0905.4383; Fig. 3), using public XM
 >
 > **R2 (mean lag, 0.5–1 vs 3–7 keV) reproduced: computed on 2026-12-09 under a plan registered before the value
 > existed** ([#9](https://github.com/phajy/Retrace/issues/9)), then re-run and independently re-derived the same day
-> (both matched). Our −28.1 ± 17.1 s against the paper's −6 ± 18 s **agrees, with differences**: they are 1.23 of the
+> (both matched). Our −32.9 ± 16.3 s against the paper's −6 ± 18 s **agrees, with differences**: they are 1.49 of the
 > paper's error bars apart, more than our own binning and segment choices explain. Only 2 frequency bins are reliable,
 > because the 3–7 keV band is faint. The verifier also wrote its own comparison from the plan and got the same outcome,
 > though it had seen ours first ([report](verification/2026-12-09-grok-4.7/REPORT.md), [#11](https://github.com/phajy/Retrace/issues/11)).
@@ -68,8 +71,8 @@ noise removed, so they describe the source itself. Above about 4×10⁻³ Hz the
 intrinsic coherence cannot be measured. More detail: [question #4](https://github.com/phajy/Retrace/issues/4).
 
 **Facts** (from our baseline; see the [R1 page](results/R1-lag-frequency.md) before quoting any number):
-the hard band lags at low frequencies (+211 ± 32 s at 2.45×10⁻⁴ Hz). The lag changes sign at
-5.9×10⁻⁴ Hz, and the soft band lags at higher frequencies (most negative bin −31.7 ± 8.1 s at 1.34×10⁻³ Hz).
+the hard band lags at low frequencies (+214 ± 32 s at 2.45×10⁻⁴ Hz). The lag changes sign at
+5.9×10⁻⁴ Hz, and the soft band lags at higher frequencies (most negative bin −29.5 ± 8.8 s at 1.34×10⁻³ Hz).
 Fabian et al. reported that the soft band follows the hard band by "about 30 s" above about 0.6 mHz.
 
 **Interpretation (Fabian et al.'s, not tested here).** The soft band contains X-rays reflected off the

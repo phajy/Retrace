@@ -28,11 +28,11 @@
         "passed": true
       },
       {
-        "check": "points within our own spread (rms z_F 0.06 <= 0.47, max 0.13 <= 0.81)",
+        "check": "points within our own spread (rms z_F 0.07 <= 0.57, max 0.14 <= 0.93)",
         "passed": true
       },
       {
-        "check": "high-frequency mean: |z_mean| < 0.5 (got +0.101)",
+        "check": "high-frequency mean: |z_mean| < 0.5 (got +0.098)",
         "passed": true
       },
       {
@@ -92,7 +92,7 @@
     ],
     "high-frequency mean 1.5 off": [
       {
-        "check": "|z_mean| close to 1.5 (got +1.602)",
+        "check": "|z_mean| close to 1.5 (got +1.598)",
         "passed": true
       },
       {
@@ -100,13 +100,13 @@
         "passed": true
       },
       {
-        "check": "the high-frequency mean is named in the reasons (['high-frequency weighted mean differs by |z_mean| = 1.60, between 1 and 2', 'the points differ from ours by more than our own reference variants do: rms z_F 0.72 (limit 0.47), max |z_F| 1.13 (limit 0.81); bin(s) beyond the limit: [10, 11, 12]'])",
+        "check": "the high-frequency mean is named in the reasons (['high-frequency weighted mean differs by |z_mean| = 1.60, between 1 and 2', 'the points differ from ours by more than our own reference variants do: rms z_F 0.72 (limit 0.57), max |z_F| 1.10 (limit 0.93); bin(s) beyond the limit: [10, 11, 12]'])",
         "passed": true
       }
     ],
     "high-frequency mean 3 off": [
       {
-        "check": "|z_mean| close to 3.0 (got +3.101)",
+        "check": "|z_mean| close to 3.0 (got +3.098)",
         "passed": true
       },
       {
@@ -138,7 +138,7 @@
         "passed": true
       },
       {
-        "check": "its delta is half the difference or the floor, whichever is larger (3.000 s; half the difference 1.838 s, floor 3.000 s)",
+        "check": "its delta is half the difference or the floor, whichever is larger (3.000 s; half the difference 1.954 s, floor 3.000 s)",
         "passed": true
       },
       {
@@ -174,7 +174,7 @@
         "passed": true
       },
       {
-        "check": "delta still comes from both readings: half the difference, here above the floor (4.350 s; floor 3.000 s)",
+        "check": "delta still comes from both readings: half the difference, here above the floor (4.623 s; floor 3.000 s)",
         "passed": true
       },
       {
@@ -307,83 +307,83 @@
     "identical, midpoint edges": {
       "outcome": "agrees",
       "outcome_original_plan": "agrees",
-      "z_mean": 0.10149913053289056,
-      "rms_z_F": 0.06450019497314213,
-      "max_abs_z_F": 0.1302294116381633,
-      "rms_limit": 0.4730294699382505,
-      "abs_z_limit": 0.8137062291539492
+      "z_mean": 0.09772432731456822,
+      "rms_z_F": 0.06592411418265905,
+      "max_abs_z_F": 0.13504928641088482,
+      "rms_limit": 0.5710825922352565,
+      "abs_z_limit": 0.929868267614524
     },
     "horizontal bars": {
       "outcome": "agrees",
       "outcome_original_plan": "agrees",
-      "z_mean": 0.01798661431082487,
-      "rms_z_F": 0.07516031635256555,
-      "max_abs_z_F": 0.11426036294832094,
-      "rms_limit": 0.5714580489020007,
-      "abs_z_limit": 1.1782285869012277
+      "z_mean": -0.002122840865113969,
+      "rms_z_F": 0.07346719372823846,
+      "max_abs_z_F": 0.13449417455630172,
+      "rms_limit": 0.5769350165807688,
+      "abs_z_limit": 1.207179266624222
     },
     "one bin outside our spread": {
       "outcome": "agrees, with differences",
       "outcome_original_plan": "agrees, with differences",
-      "z_mean": 0.10149913053289056,
-      "rms_z_F": 0.7089352232836501,
-      "max_abs_z_F": 1.8680122592771107,
-      "rms_limit": 0.4730294699382505,
-      "abs_z_limit": 0.8137062291539492
+      "z_mean": 0.09772432731456822,
+      "rms_z_F": 0.7536061403443933,
+      "max_abs_z_F": 1.9863284858658543,
+      "rms_limit": 0.5710825922352565,
+      "abs_z_limit": 0.929868267614524
     },
     "high-frequency mean 1.5 off": {
       "outcome": "agrees, with differences",
       "outcome_original_plan": "agrees, with differences",
-      "z_mean": 1.601503851025667,
-      "rms_z_F": 0.720871070341919,
-      "max_abs_z_F": 1.1287944980524107,
-      "rms_limit": 0.4730294699382505,
-      "abs_z_limit": 0.8137062291539492
+      "z_mean": 1.5977136657389297,
+      "rms_z_F": 0.716052851516488,
+      "max_abs_z_F": 1.1037679319055786,
+      "rms_limit": 0.5710825922352565,
+      "abs_z_limit": 0.929868267614524
     },
     "high-frequency mean 3 off": {
       "outcome": "does not agree",
       "outcome_original_plan": "does not agree",
-      "z_mean": 3.1014995823062654,
-      "rms_z_F": 1.4097955978059367,
-      "max_abs_z_F": 2.236771231936634,
-      "rms_limit": 0.4730294699382505,
-      "abs_z_limit": 0.8137062291539492
+      "z_mean": 3.0977255374735653,
+      "rms_z_F": 1.3985655169160476,
+      "max_abs_z_F": 2.1863984072961813,
+      "rms_limit": 0.5710825922352565,
+      "abs_z_limit": 0.929868267614524
     },
     "opposite signs in one bin": {
       "outcome": "does not agree",
       "outcome_original_plan": "does not agree",
-      "z_mean": 0.10149913053289056,
-      "rms_z_F": 4.321367956653834,
-      "max_abs_z_F": 11.432011759208685,
-      "rms_limit": 0.4730294699382505,
-      "abs_z_limit": 0.8137062291539492
+      "z_mean": 0.09772432731456822,
+      "rms_z_F": 4.38097330150789,
+      "max_abs_z_F": 11.589673629144324,
+      "rms_limit": 0.5710825922352565,
+      "abs_z_limit": 0.929868267614524
     },
     "digitisers disagree on one point": {
       "outcome": "agrees",
       "outcome_original_plan": "agrees",
-      "z_mean": -0.019089225678628922,
-      "rms_z_F": 0.11495368329963947,
-      "max_abs_z_F": 0.25221176917907284,
-      "rms_limit": 0.4730294699382505,
-      "abs_z_limit": 0.8137062291539492
+      "z_mean": -0.023263864927372674,
+      "rms_z_F": 0.11667919693664919,
+      "max_abs_z_F": 0.2551748015481101,
+      "rms_limit": 0.5710825922352565,
+      "abs_z_limit": 0.929868267614524
     },
     "one digitiser misses a point": {
       "outcome": "agrees",
       "outcome_original_plan": "agrees",
-      "z_mean": 0.08172380825519418,
-      "rms_z_F": 0.06938980306529044,
-      "max_abs_z_F": 0.1302294116381633,
-      "rms_limit": 0.49846778900414396,
-      "abs_z_limit": 0.8137062291539492
+      "z_mean": 0.07553060450961885,
+      "rms_z_F": 0.07092726983719798,
+      "max_abs_z_F": 0.13504928641088482,
+      "rms_limit": 0.48619818648324764,
+      "abs_z_limit": 0.7825980465399726
     },
     "primary digitisation (Amendment 2)": {
       "outcome": "agrees",
       "outcome_original_plan": "agrees",
-      "z_mean": 0.12494673523677546,
-      "rms_z_F": 0.07552984842909327,
-      "max_abs_z_F": 0.11969043854120782,
-      "rms_limit": 0.5938268313679033,
-      "abs_z_limit": 1.2908289993310504
+      "z_mean": 0.12388388927290755,
+      "rms_z_F": 0.05979398774116477,
+      "max_abs_z_F": 0.10747334258744835,
+      "rms_limit": 0.6263863061846858,
+      "abs_z_limit": 1.2804437588127104
     }
   },
   "binning_sensitivity_measurement": {
@@ -392,91 +392,91 @@
       "-0.05": {
         "outcome": "agrees",
         "outcome_original_plan": "agrees",
-        "max_abs_z_F": 0.5098670960945911,
-        "z_mean": 0.18220477299946525,
+        "max_abs_z_F": 0.5378842977638094,
+        "z_mean": 0.1836907719362857,
         "z_F": {
-          "0.000199": 0.07565575465940105,
-          "0.000318": 0.5098670960945911,
-          "0.000509": -0.24392929266151875,
-          "0.000815": -0.011848628606169266,
-          "0.0013": -0.18746166783165244,
-          "0.00209": 0.2563339284783397,
-          "0.00334": -0.03312779230701355
+          "0.000199": 0.051593649981836236,
+          "0.000318": 0.5378842977638094,
+          "0.000509": -0.2694422328322149,
+          "0.000815": -0.012802393299760928,
+          "0.0013": -0.04294953107539454,
+          "0.00209": 0.27125365716751243,
+          "0.00334": -0.25723423894636643
         }
       },
       "+0.05": {
         "outcome": "agrees",
         "outcome_original_plan": "agrees",
-        "max_abs_z_F": 0.5455175933282168,
-        "z_mean": -0.14886391841275215,
+        "max_abs_z_F": 0.4906916635642199,
+        "z_mean": -0.04150977769709241,
         "z_F": {
-          "0.000199": -0.20072625129411406,
-          "0.000318": -0.17709689176900456,
-          "0.000509": 0.035591956442517794,
-          "0.000815": -0.13841887743896586,
-          "0.0013": -0.5455175933282168,
-          "0.00209": 0.1469361263228309,
-          "0.00334": -0.33004838717032153
+          "0.000199": -0.18629482157714228,
+          "0.000318": -0.19213800676588758,
+          "0.000509": 0.021875778048824738,
+          "0.000815": -0.09693864583393741,
+          "0.0013": -0.4906916635642199,
+          "0.00209": 0.23410537320461625,
+          "0.00334": -0.3044679335941349
         }
       },
       "-0.10": {
         "outcome": "agrees",
         "outcome_original_plan": "agrees",
-        "max_abs_z_F": 0.6604522213783782,
-        "z_mean": 0.29651595247136725,
+        "max_abs_z_F": 0.9082436824462865,
+        "z_mean": 0.2516985396964159,
         "z_F": {
-          "0.000199": 0.07565575465940105,
-          "0.000318": 0.5810750840037029,
-          "0.000509": 0.19348637168520819,
-          "0.000815": -0.6604522213783782,
-          "0.0013": 0.6057635135687108,
-          "0.00209": 0.057145095810837876,
-          "0.00334": -0.22654939846386987
+          "0.000199": 0.051593649981836236,
+          "0.000318": 0.608940334284007,
+          "0.000509": 0.1338926681923324,
+          "0.000815": -0.7111332800034208,
+          "0.0013": 0.9082436824462865,
+          "0.00209": -0.03356754787552734,
+          "0.00334": -0.4450264982695813
         }
       },
       "+0.10": {
         "outcome": "agrees",
         "outcome_original_plan": "agrees",
-        "max_abs_z_F": 0.8062166521717478,
-        "z_mean": 0.08645771616121144,
+        "max_abs_z_F": 0.7760753683531789,
+        "z_mean": 0.2978541647961915,
         "z_F": {
-          "0.000199": -0.39037889748644194,
-          "0.000318": -0.26502301587864413,
-          "0.000509": -0.8062166521717478,
-          "0.000815": -0.0866785527334189,
-          "0.0013": -0.48141197133358093,
-          "0.00209": 0.15395018806356398,
-          "0.00334": -0.02174922926350054
+          "0.000199": -0.3967609264092478,
+          "0.000318": -0.3143656438776955,
+          "0.000509": -0.7760753683531789,
+          "0.000815": 0.08411797337481138,
+          "0.0013": -0.34993951984399846,
+          "0.00209": 0.2615024279392135,
+          "0.00334": 0.004189903626431159
         }
       },
       "-0.25": {
         "outcome": "agrees, with differences",
         "outcome_original_plan": "agrees, with differences",
-        "max_abs_z_F": 1.45411765755172,
-        "z_mean": -0.020600438914698732,
+        "max_abs_z_F": 1.6925843683720474,
+        "z_mean": -0.15792486196856897,
         "z_F": {
-          "0.000199": -0.16253964846364394,
-          "0.000318": 1.3408221444005612,
-          "0.000509": 0.9110095466655951,
-          "0.000815": 0.36463138468878714,
-          "0.0013": 1.45411765755172,
-          "0.00209": -1.3707877769469996,
-          "0.00334": -0.10683221936346805
+          "0.000199": -0.12680224184315966,
+          "0.000318": 1.3184803855702716,
+          "0.000509": 0.7934751532672246,
+          "0.000815": 0.6724810053336914,
+          "0.0013": 1.6925843683720474,
+          "0.00209": -1.6422718788715887,
+          "0.00334": -0.43200437740174363
         }
       },
       "+0.25": {
         "outcome": "agrees, with differences",
         "outcome_original_plan": "agrees, with differences",
-        "max_abs_z_F": 1.6812302705065914,
-        "z_mean": 0.4618239983629662,
+        "max_abs_z_F": 1.6351272712488354,
+        "z_mean": 0.6003994532712327,
         "z_F": {
-          "0.000199": -0.18551813274845738,
-          "0.000318": -1.6812302705065914,
-          "0.000509": -1.2077474178173342,
-          "0.000815": 0.5854929615486214,
-          "0.0013": -0.5030878424802535,
-          "0.00209": 0.9436240125406767,
-          "0.00334": -0.3844422646189227
+          "0.000199": -0.24487381497315344,
+          "0.000318": -1.6351272712488354,
+          "0.000509": -1.3538900489758927,
+          "0.000815": 0.8713614666016823,
+          "0.0013": -0.30778617746992726,
+          "0.00209": 0.8634720023096374,
+          "0.00334": -0.3952742137138704
         }
       }
     }
