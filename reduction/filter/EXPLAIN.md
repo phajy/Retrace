@@ -10,8 +10,10 @@ Script: `filter.py` · parameters: `params.yaml` → `exposures`, `filter` · nu
    ends included), starting at the header RA_OBJ/DEC_OBJ (A-03). Each step takes the mean sky X and Y of the
    events within 20″ of the current position, until it moves less than 0.001 sky pixel. The centroid's offset from
    RA_OBJ is reported as a diagnostic only: the small-angle distance √((Δα cos δ)² + Δδ²) between the centroid's
-   RA/Dec and RA_OBJ/DEC_OBJ. The source must lie on CCD 4, and the 35″ (8.5 pixel) circle must fit inside the Large
-   Window active rows (RAWY 103–199).
+   RA/Dec and RA_OBJ/DEC_OBJ. The source must lie on CCD 4. Whether the 35″ (8.5 pixel) circle lies inside the Large
+   Window active rows (RAWY 103–199) is not tested on its own. The effective-area step (item 4) rounds each grid point
+   to its nearest RAW pixel, so any part of the circle beyond the last active row's outer edge (RAWY 199.5) would
+   lower the source circle's good-pixel fraction.
 2. **Source region.** 35″ circle (paper). Like the background circle, it leaves out its edge: an event is inside
    when its distance from the centre is less than 35″.
 3. **Background region** (A-04). 35″ circle on CCD 4 at the same RAWY as the source (same distance
@@ -26,7 +28,8 @@ Script: `filter.py` · parameters: `params.yaml` → `exposures`, `filter` · nu
    ends included) are counted in 100 s bins. The bins start at the first CCD-4 standard GTI start, and the last
    bin reaches to or past the last stop. A bin's rate is its counts divided by the part of the bin inside the
    CCD-4 standard GTIs; bins with none are dropped. Bins with a rate below 0.4 c/s (strictly) are kept.
-   These flare GTIs are stored with the CCD standard GTIs, their intersection, and the PPS's own optimised GTIs.
+   These flare GTIs are stored with the CCD standard GTIs, their intersection, and the PPS's own optimised GTIs
+   (the `SRC_GTIS` table of each exposure's FBKTSR file, kept for comparison only).
    The total length of the intersection over the four included exposures is R3, the net exposure
    (`totals.gti_total_ks`). **Events are not cut by the flare GTIs here.** The
    choice is made downstream (see `analysis/lags/EXPLAIN.md`).
@@ -36,6 +39,10 @@ Script: `filter.py` · parameters: `params.yaml` → `exposures`, `filter` · nu
 The energy limits in items 1 and 5, the fit sample in item 3, the flare bins and the flare-rate denominator in item 5
 were stated precisely on 2026-11-21, after a verifier's report
 ([report](../../verification/2026-11-21-gpt56sol-solo/REPORT.md)). Each was read from `filter.py`; the method is unchanged.
+Two more details were stated on 2026-12-19, after the verifier of the planted-mistake test found them
+([report](../../verification/2026-12-19-grok-4.7/REPORT.md)): where the PPS's optimised GTIs come from (item 5), and
+that the source circle's fit inside the active rows is checked only through its good-pixel fraction (item 1). The code
+and the method are unchanged.
 
 ## Results
 In [`RESULTS.md`](RESULTS.md). They are kept out of this file, so that a re-derivation can read the method without

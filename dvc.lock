@@ -473,8 +473,8 @@ stages:
       size: 3883
     - path: results/status.yaml
       hash: md5
-      md5: 670eac3a054eb0dec86581fa07ce4746
-      size: 34789
+      md5: fda29556450ff71c165d883cfd583c2d
+      size: 37910
     - path: tools/status_page.py
       hash: md5
       md5: 3c42d1cf44a0f104d58adc21f13985ce
@@ -498,8 +498,8 @@ stages:
       size: 7230
     - path: results/SCORESHEET.md
       hash: md5
-      md5: 8eb1fb1ad1046d6d27cfed39dcbe74bb
-      size: 29199
+      md5: 36ea5ba112949cbbecb029bd39b50858
+      size: 31986
     - path: results/STATUS.md
       hash: md5
       md5: cfa90c8d4073689a98f38fe3ab9a9b86
@@ -740,8 +740,8 @@ stages:
       size: 3510
     - path: reduction/filter/EXPLAIN.md
       hash: md5
-      md5: df2fcf4d2711aadb859053f4fbdb3b7e
-      size: 4987
+      md5: 60dac846b251face0f06f380260873f8
+      size: 5683
     - path: reduction/filter/content_hashes.json
       hash: md5
       md5: 4b41852bf145527e3847b1de426c8f57

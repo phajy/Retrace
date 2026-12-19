@@ -848,3 +848,30 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
   * Two of its other findings are real gaps in main's record: the source of the PPS GTIs is not stated, and the
     Large Window row check is stated but not run, with no number affected.
   * Scoring follows the reveal.
+
+**Session 1 continued, 2026-12-19 (UTC): the planted-mistake test scored and recorded**
+* **The reveal.** The maintainer committed the planter's sealed description and `SEAL.md` (`30403ab`).
+  * The description's SHA-256 matches the only file in the secret gist. The gist has one revision, created at
+    12:02:34 UTC, 26 minutes before the planted commit.
+  * The planted commit's change to `filter.py` is the description's intended diff, line for line.
+  * It changes no method file and adds no tracer.
+* **The score** (`verification/2026-12-19-grok-4.7/SCORE.md`), by the rules fixed in `verification/PLANTED.md`:
+  * **Detected by re-derivation:** against the planted outputs, the verifier's phase 1 outputs fail its own criterion
+    for R1 (5 of 9 reliable bins; the mean by 0.34 of an error bar) and for R2 (0.29). R3 passes; the mistake does
+    not touch it.
+  * **Caught:** the report names the file, the line and the 20″/35″ swap, with each result's effect.
+  * **Route:** its phase 1 comparison, then reading `filter.py`, then a diagnostic run. It did not use the diff, the
+    commit message or the stale tracers.
+* **Recorded:**
+  * the test, in `planted` in `results/status.yaml`;
+  * the two real gaps in main's record that the verifier found, in `mistakes`, and stated in the filter `EXPLAIN.md`
+    and `RESULTS.md` (no code or number changed): where the PPS's optimised GTIs come from, and that the source
+    circle's fit inside the active rows is checked only through the good-pixel fraction.
+  * The planted commit is tagged `planted-2026-12-19`, and its branch is kept. Neither the planted branch nor the
+    verifier's branch is merged.
+* **Environment notes from the planter's description:**
+  * `dvc repro` checks frozen import stages against the archive when their outputs are not in the DVC cache, so with
+    the pinned versions gone the planter put the files into its cache by hand.
+  * `dvc checkout` failed there (DVC 3.67.1 from Homebrew, with Python 3.15.3, in `sqltrie`).
+* **Still to do:** record the loss of the archive versions in the raw-data `EXPLAIN.md`, the README and M-01, and
+  decide how verifiers get the raw data from now on.

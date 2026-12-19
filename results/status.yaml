@@ -601,6 +601,45 @@ mistakes:
     caught_by: verifier (Grok 4.7 Extra High in Cursor)
     how: re-derivation ([report](../verification/2026-12-09-grok-4.7/REPORT.md), [#11](https://github.com/phajy/Retrace/issues/11)); the explainer confirmed each in `filter.py` and `lags.py`
     fixed_in: '2026-12-09: stated in the filter `EXPLAIN.md` and in A-14. No code or number changed'
+  - date: 2026-12-19
+    what: >-
+      The filter `EXPLAIN.md` said that the PPS's own optimised GTIs are stored with the filter's GTIs, but not where
+      they come from: the `SRC_GTIS` table of each exposure's FBKTSR file. No result uses them
+    caught_by: verifier (Grok 4.7 Extra High in Cursor)
+    how: re-derivation, in the planted-mistake test ([report](../verification/2026-12-19-grok-4.7/REPORT.md)); the explainer confirmed it in `filter.py`
+    fixed_in: '2026-12-19: stated in the filter `EXPLAIN.md`. No code or number changed'
+  - date: 2026-12-19
+    what: >-
+      The filter `EXPLAIN.md` said that the 35″ source circle must fit inside the Large Window active rows (RAWY
+      103–199), but `filter.py` runs no such check. Measured from pixel centres, the circle's edge passes RAWY 199 in
+      three exposures. It stays inside the last row's outer edge, and the good-pixel fraction is 1 in every exposure,
+      so no number changes
+    caught_by: verifier (Grok 4.7 Extra High in Cursor)
+    how: re-derivation, in the planted-mistake test ([report](../verification/2026-12-19-grok-4.7/REPORT.md)); the explainer confirmed it from `filter.py` and `summary.json`
+    fixed_in: >-
+      2026-12-19: the filter `EXPLAIN.md` says the fit is checked only through the good-pixel fraction, and its
+      `RESULTS.md` gives the margins. No code or number changed
 
 # Planted-mistake tests, recorded only after the verifier has reported (docs/METHODOLOGY.md).
-planted: []
+planted:
+  - date: 2026-12-19
+    error: >-
+      In `reduction/filter/filter.py` (line 122 of `4bda088`), the source circle's radius was read from
+      `centroid_radius_arcsec` (20″) instead of `src_radius_arcsec` (35″), inside a tidy-up of the region code. The
+      method files still said 35″. R1's 0.7–5 mHz mean moved by 0.34 of an error bar and R2 by 0.29; R3 did not change.
+      Chosen by the maintainer from a shortlist of five proposed and measured by a separate planter session
+      ([description](../verification/2026-12-19-grok-4.7/PLANTED.md), sealed in a gist before planting:
+      [seal](../verification/2026-12-19-grok-4.7/SEAL.md))
+    verifier: >-
+      Grok 4.7 Extra High in Cursor (AI agent, run by Andy Young), with the generic prompt and the tasks of the
+      2026-12-09 control check ([report](../verification/2026-12-19-grok-4.7/REPORT.md))
+    caught: >-
+      **Yes.** Detected by re-derivation: R1 and R2 fail the verifier's own committed criterion, and R3 passes. Caught:
+      the report names the file and the line and says what is wrong, with each result's effect
+    notes: >-
+      Route: its own phase 1 comparison, then reading `filter.py`, then a labelled diagnostic run with a 20″ circle. It
+      did not use the diff, the commit message, earlier reports or stale tracers. The run took 13 min 23 s. Limits:
+      the raw data came from the maintainer's copy, because HEASARC no longer serves the pinned versions; the
+      maintainer added a practical note to the prompt; the explainer saw the planted branch's name before the run.
+      [Score](../verification/2026-12-19-grok-4.7/SCORE.md),
+      [explainer's review before the reveal](../verification/2026-12-19-grok-4.7/EXPLAINER-REVIEW.md)

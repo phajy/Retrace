@@ -7,8 +7,10 @@ unchanged.
 
 ## Source position and regions
 * The centroid is 0.7–1.9″ from RA_OBJ in all exposures. All source-region events are on CCD 4, at RAWX ≈ 37,
-  RAWY ≈ 190–191. The Large Window active rows are RAWY 103–199, so the 35″ (8.5 pixel) circle just fits inside the
-  chip.
+  RAWY ≈ 190–191. The Large Window active rows are RAWY 103–199. Measured from pixel centres, the 35″ (8.5 pixel)
+  circle's top edge is at RAWY 198.3–199.4: past the last active row's centre in 0101 PNS001, 0201 PNS001 and 0201
+  PNU027, but inside its outer edge (199.5). So the circle just fits inside the chip, as the good-pixel fraction below
+  confirms (stated on 2026-12-19, after the planted-mistake test's verifier raised it).
 * The source is single-CCD: 100% of the source-circle events are on CCD 4 in every exposure.
 * Sky↔RAW fit residual ≈ 0.29–0.32 pixel, consistent with pixel quantisation (1/√12 = 0.29).
 * Both circles are fully on good pixels: 3848.45 arcsec² each, so `BACKRAT` = 1.000.
