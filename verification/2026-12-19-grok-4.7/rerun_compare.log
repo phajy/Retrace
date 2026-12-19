@@ -1,0 +1,36 @@
+2026-12-19T15:35:21Z
+git status --short
+?? retrace-raw/
+?? verification/2026-12-19-grok-4.7/... (verifier files only)
+No modified tracked files.
+
+git diff --stat
+(empty)
+
+dvc status
+The ten raw files are listed as "not in cache". Expected, because they were copied rather than fetched into the DVC cache.
+No pipeline stage was listed as changed after the re-run.
+
+git diff of tracked outputs
+(empty)
+
+md5 of git-tracked outputs, matching dvc.lock:
+reduction/filter/summary.json b49c36b317f790e30ef549de1c0e35d6
+reduction/filter/content_hashes.json 5483f4e9827903a1db6c158a80626f59
+analysis/lightcurves/summary.json d17199e6e103a7981f4dea43a87b4a57
+analysis/lightcurves/content_hashes.json 8ba1ff42cd6a2438609f1f187236f0d2
+analysis/lags/summary.json e265537ff2b18179816d0ad391c7f0ef
+analysis/lags/lag_frequency.csv f7b646992036beb3213d0fcbf7983582
+analysis/r2/summary.json 1c90cfee45adb7a5e0fbfbae55db74fc
+analysis/r2/lag_frequency.csv b970e28e3ea664cef0bc069eaed94486
+analysis/r2/content_hashes.json f939f53c614c7e065ff3c1a199ef7b60
+results/r2/comparison.json 48fd319341a6b8e5dcd680fa3848cba5
+
+FITS column hashes recomputed with tools/fits_hashes.py: ALL_FITS_HASHES_MATCH
+
+Key metrics after re-run:
+R3 328.5938048570752
+R1 -15.596808557670203 +- 3.4931588192715295
+R2 -32.897067893237676 +- 16.27035826494267
+compare outcome: agrees, with differences
+z_F -1.4937053855197562

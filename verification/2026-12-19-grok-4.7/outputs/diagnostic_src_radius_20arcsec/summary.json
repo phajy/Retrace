@@ -1,0 +1,148 @@
+{
+  "note": "DIAGNOSTIC ONLY. Source radius forced to 20 arcsec to match filter.py, not the written 35 arcsec.",
+  "R3_ks": 328.5938048570752,
+  "R1_mean": {
+    "mean_s": -15.596686489949859,
+    "err_s": 3.4931456691872382,
+    "n": 5,
+    "f_mean_hz": [
+      0.0009550000000000001,
+      0.0013350000000000002,
+      0.0018650000000000001,
+      0.0026100000000000003,
+      0.003655
+    ]
+  },
+  "R2_mean": {
+    "mean_s": -32.89900326096654,
+    "err_s": 16.270595287937436,
+    "n": 2,
+    "f_mean_hz": [
+      0.0009550000000000001,
+      0.0013350000000000002
+    ]
+  },
+  "backrat": {
+    "0511580101_PNS001": 0.3263459410194649,
+    "0511580201_PNS001": 0.3263459410194649,
+    "0511580201_PNU027": 0.3263459410194649,
+    "0511580301_PNU002": 0.3263459410194649,
+    "0511580401_PNU002": 0.3263459410194649
+  },
+  "src_area": {
+    "0511580101_PNS001": {
+      "n_grid": 5013,
+      "n_good": 5013,
+      "area_arcsec2": 1253.25,
+      "fraction_good": 1.0
+    },
+    "0511580201_PNS001": {
+      "n_grid": 5013,
+      "n_good": 5013,
+      "area_arcsec2": 1253.25,
+      "fraction_good": 1.0
+    },
+    "0511580201_PNU027": {
+      "n_grid": 5013,
+      "n_good": 5013,
+      "area_arcsec2": 1253.25,
+      "fraction_good": 1.0
+    },
+    "0511580301_PNU002": {
+      "n_grid": 5013,
+      "n_good": 5013,
+      "area_arcsec2": 1253.25,
+      "fraction_good": 1.0
+    },
+    "0511580401_PNU002": {
+      "n_grid": 5013,
+      "n_good": 5013,
+      "area_arcsec2": 1253.25,
+      "fraction_good": 1.0
+    }
+  },
+  "r1_lightcurves": [
+    {
+      "obsid": "0511580101",
+      "expo": "PNS001",
+      "n_bins": 12159,
+      "src_soft_counts": 274076.0,
+      "src_hard_counts": 57854.0,
+      "bkg_soft_counts": 2639.0,
+      "bkg_hard_counts": 1730.0,
+      "backrat": 0.3263459410194649
+    },
+    {
+      "obsid": "0511580201",
+      "expo": "PNS001",
+      "n_bins": 10211,
+      "src_soft_counts": 346554.0,
+      "src_hard_counts": 78947.0,
+      "bkg_soft_counts": 3231.0,
+      "bkg_hard_counts": 2210.0,
+      "backrat": 0.3263459410194649
+    },
+    {
+      "obsid": "0511580301",
+      "expo": "PNU002",
+      "n_bins": 10410,
+      "src_soft_counts": 320007.0,
+      "src_hard_counts": 63463.0,
+      "bkg_soft_counts": 3087.0,
+      "bkg_hard_counts": 2609.0,
+      "backrat": 0.3263459410194649
+    },
+    {
+      "obsid": "0511580401",
+      "expo": "PNU002",
+      "n_bins": 10180,
+      "src_soft_counts": 258847.0,
+      "src_hard_counts": 45777.0,
+      "bkg_soft_counts": 3272.0,
+      "bkg_hard_counts": 4007.0,
+      "backrat": 0.3263459410194649
+    }
+  ],
+  "r2_lightcurves": [
+    {
+      "obsid": "0511580101",
+      "expo": "PNS001",
+      "n_bins": 12159,
+      "src_soft_counts": 163319.0,
+      "src_hard_counts": 7040.0,
+      "bkg_soft_counts": 1579.0,
+      "bkg_hard_counts": 1133.0,
+      "backrat": 0.3263459410194649
+    },
+    {
+      "obsid": "0511580201",
+      "expo": "PNS001",
+      "n_bins": 10211,
+      "src_soft_counts": 209958.0,
+      "src_hard_counts": 7732.0,
+      "bkg_soft_counts": 1967.0,
+      "bkg_hard_counts": 1732.0,
+      "backrat": 0.3263459410194649
+    },
+    {
+      "obsid": "0511580301",
+      "expo": "PNU002",
+      "n_bins": 10410,
+      "src_soft_counts": 191348.0,
+      "src_hard_counts": 6665.0,
+      "bkg_soft_counts": 1876.0,
+      "bkg_hard_counts": 2346.0,
+      "backrat": 0.3263459410194649
+    },
+    {
+      "obsid": "0511580401",
+      "expo": "PNU002",
+      "n_bins": 10180,
+      "src_soft_counts": 153914.0,
+      "src_hard_counts": 5789.0,
+      "bkg_soft_counts": 2075.0,
+      "bkg_hard_counts": 3383.0,
+      "backrat": 0.3263459410194649
+    }
+  ]
+}

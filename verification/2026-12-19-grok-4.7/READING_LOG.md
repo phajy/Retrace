@@ -54,3 +54,23 @@ Times are UTC. Phase 1 (re-derivation) may read only method files, downloaded in
 | 2026-12-19T15:30:56Z | verifier | (checkout widened) | COMPARED: git sparse-checkout disable after comparison code commit |
 | 2026-12-19T15:31:00Z | verifier | analysis/r2/summary.json | COMPARED: input named by the plan |
 | 2026-12-19T15:31:07Z | verifier | params.yaml | COMPARED: F09 numbers in compare_r2 section, already read in phase 1 |
+| 2026-12-19T15:31:22Z | verifier | results/r2/comparison.json | COMPARED phase 2: explainer comparison output, after own outputs committed |
+| 2026-12-19T15:31:22Z | verifier | results/r2/compare_r2.py | COMPARED phase 2: explainer comparison code |
+| 2026-12-19T15:31:22Z | verifier | analysis/lags/lag_frequency.csv | RE-DERIVED phase 2: explainer R1 table |
+| 2026-12-19T15:31:22Z | verifier | analysis/lags/summary.json | RE-DERIVED phase 2: explainer R1 summary |
+| 2026-12-19T15:31:22Z | verifier | reduction/filter/summary.json | RE-DERIVED phase 2: explainer R3 and filter diagnostics |
+| 2026-12-19T15:31:22Z | verifier | analysis/r2/lag_frequency.csv | RE-DERIVED phase 2: explainer R2 table |
+| 2026-12-19T15:31:22Z | verifier | analysis/lightcurves/summary.json | RE-DERIVED phase 2: explainer light-curve counts |
+| 2026-12-19T15:31:22Z | verifier | README.md | RE-RUN: Reproduce it yourself instructions |
+| 2026-12-19T15:31:40Z | verifier | reduction/filter/filter.py | RE-DERIVED phase 2: find why source counts and BACKRAT differ |
+| 2026-12-19T15:31:40Z | verifier | analysis/lightcurves/lightcurves.py | RE-DERIVED phase 2: confirm light-curve binning |
+| 2026-12-19T15:32:13Z | verifier | reduction/raw/*/*PIEVLI*.FTZ | Diagnostic: re-derive with 20 arcsec source radius |
+| 2026-12-19T15:34:25Z | verifier | reduction/raw/*/*.FTZ | RE-RUN: pipeline inputs |
+| 2026-12-19T15:35:03Z | verifier | reduction/filter/content_hashes.json | RE-RUN: committed FITS column hashes |
+| 2026-12-19T15:35:03Z | verifier | analysis/lightcurves/content_hashes.json | RE-RUN: committed FITS column hashes |
+| 2026-12-19T15:35:03Z | verifier | analysis/r2/content_hashes.json | RE-RUN: committed FITS column hashes |
+| 2026-12-19T15:35:21Z | verifier | dvc.lock | RE-RUN: committed output checksums |
+| 2026-12-19T15:35:33Z | verifier | tools/fits_hashes.py | RE-RUN: recompute FITS column hashes |
+| 2026-12-19T15:35:33Z | verifier | reduction/filter/output/*.fits | RE-RUN: recompute column hashes |
+| 2026-12-19T15:35:33Z | verifier | analysis/lightcurves/output/*.fits | RE-RUN: recompute column hashes |
+| 2026-12-19T15:35:33Z | verifier | analysis/r2/output/*.fits | RE-RUN: recompute column hashes |

@@ -1,0 +1,22 @@
+{
+  "R3": {
+    "mine_ks": 328.5938048570752,
+    "theirs_ks": 328.5938048570752,
+    "delta_ks": 0.0,
+    "matches": true
+  },
+  "R1_matches": false,
+  "R1_mean_delta_s": -1.19232338189906,
+  "R1_reliable_fail": [
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "R1_same_reliable": true,
+  "R2_matches": false,
+  "R2_mean_delta_s": 4.778044523389198,
+  "compared_matches": true,
+  "compared_outcome": "agrees, with differences"
+}
