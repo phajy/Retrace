@@ -50,3 +50,4 @@ Times are UTC. Phase 1 (re-derivation) may read only method files, downloaded in
 | 2026-12-19T15:29:19Z | verifier | verification/2026-12-19-grok-4.7/outputs/r2_lag_frequency.csv | Phase 1: own outputs |
 | 2026-12-19T15:29:19Z | verifier | verification/2026-12-19-grok-4.7/rederive_run.log | Phase 1: own run log |
 | 2026-12-19T15:29:42Z | verifier | reduction/raw/*/*PIEVLI*.FTZ | Phase 1: second run after writing full-precision JSON tables |
+| 2026-12-19T15:30:28Z | verifier | results/r2/PLAN.md | COMPARED: write own comparison code from the plan |
