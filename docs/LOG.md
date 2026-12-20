@@ -907,3 +907,31 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
   * One new independent verifier run.
 * **Longer term:** the archive may reprocess again. The checksums will catch it, at the cost of another re-run. The
   most stable starting point would be the raw ODFs with a pinned SAS version and calibration (reduction v1, M-01).
+
+**Session 1 continued, 2026-12-20 (UTC): re-run on the archive's 2024 processing**
+* **Re-import:** `reduction/fetch_imports.sh --force` (rewritten without version IDs) imported the ten current files.
+  Each downloaded file's md5 equals its new record. All five event lists are SAS 21.0.0 products with the same
+  `ODSVER` as the 2019 files. The 2019 files stay in the maintainer's DVC cache and in his copies; they are not
+  published.
+* **Re-run:** `dvc repro` ran every stage with unchanged code, parameters, plans and comparison rules. The r2 stage's
+  registration guard and identity check passed.
+* **A leak-check false alarm, fixed by rewording:** an unreliable R1 bin at about 10 mHz now has a lag that rounds to
+  27.7 s, the value M-02 and the lags `EXPLAIN.md` quoted for the synthetic red-noise test. That number does not come
+  from the data, so both now give only the ratio (0.92 of an injected 30 s lag), which says the same. The check then
+  found nothing.
+* **How far the change moved each result** (`results/checks/processing-2024/`, made by the new
+  `tools/compare_processing.py` from the outputs at `pps-2019` and the new ones):
+  * R1: the same 9 reliable bins, none moved by more than 0.033σ; the 0.7–5 mHz mean went from
+    −16.79 to −16.90 s (−0.03σ). Against F09 Fig. 3: the same outcome, with the same two bins outside our spread.
+  * R2: −28.12 to −26.65 s (+0.09σ); z_F −1.23 to −1.15, the same outcome under the registered
+    rule. This run was not blind: R2's value on the 2019 processing was known.
+  * R3: 328.59 to 328.79 ks: a few 100 s bins of the flare screen near the threshold fell differently in
+    0301 and 0401.
+* **Records updated:** the result pages for R1, R2 and R3, the comparison page, the RESULTS files of the filter,
+  lightcurves and lags stages (sections not recomputed are marked as on the 2019 processing), the raw-data `EXPLAIN.md`,
+  M-01 (the processing change is tested; reduction v1 stays open), the README and R2's note in `status.yaml`.
+* **Not done yet:** the explainer's tracers for this run (they need the commit of this run), and an independent
+  re-run and re-derivation on the 2024 processing. Until then every earlier check is stale on the status pages.
+  `dvc update` of the smallest file in the maintainer's checkout left its record unchanged; `dvc update` in a fresh
+  clone has not been tested.
+

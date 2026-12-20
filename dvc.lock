@@ -9,44 +9,44 @@ stages:
       size: 15721
     - path: reduction/raw/0511580101/P0511580101PNS001FBKTSR0000.FTZ
       hash: md5
-      md5: afba19dc1054c2076b903fb32bd2308d
-      size: 190431
+      md5: 876b5396bc200677df22df3f914b3038
+      size: 190684
     - path: reduction/raw/0511580101/P0511580101PNS001PIEVLI0000.FTZ
       hash: md5
-      md5: 65597e2ee80d914677537b31e588959e
-      size: 212214929
+      md5: b675e4b272438767abe14d9d0a7012f3
+      size: 212228962
     - path: reduction/raw/0511580201/P0511580201PNS001FBKTSR0000.FTZ
       hash: md5
-      md5: d06a75e98f717564ac414e785e6641f4
-      size: 161167
+      md5: 1ce61dffe4a4d681677f509090441dbd
+      size: 161208
     - path: reduction/raw/0511580201/P0511580201PNS001PIEVLI0000.FTZ
       hash: md5
-      md5: 314a1be84a9c016955898e763aba7cf7
-      size: 206032824
+      md5: b4fedc9f6e0620332902554fc8311697
+      size: 206056733
     - path: reduction/raw/0511580201/P0511580201PNU027FBKTSR0000.FTZ
       hash: md5
-      md5: 1d4bc554566d520248fdaf221f4757ac
-      size: 16327
+      md5: a80d9eea910979468315c34d03895206
+      size: 16305
     - path: reduction/raw/0511580201/P0511580201PNU027PIEVLI0000.FTZ
       hash: md5
-      md5: 9a72a4a05bcb2ff610752a50658f76c1
-      size: 26542231
+      md5: 42386ac11274bd32a83543b3e465558c
+      size: 26556420
     - path: reduction/raw/0511580301/P0511580301PNU002FBKTSR0000.FTZ
       hash: md5
-      md5: 579789af17b2cc420e80cda6c053718d
-      size: 163930
+      md5: 3c110a1632ea4b650adad12ce8992ab7
+      size: 164012
     - path: reduction/raw/0511580301/P0511580301PNU002PIEVLI0000.FTZ
       hash: md5
-      md5: 827b8d66d0a45e50e8a1916ca7c149fb
-      size: 226362026
+      md5: 01eadf007da0620d8f4770bd441904cb
+      size: 226376914
     - path: reduction/raw/0511580401/P0511580401PNU002FBKTSR0000.FTZ
       hash: md5
-      md5: 2390b5a6a7e3c688cf9d5c31a62d7e33
-      size: 160099
+      md5: 18ea90946a8ff6b32e28616591bded56
+      size: 159704
     - path: reduction/raw/0511580401/P0511580401PNU002PIEVLI0000.FTZ
       hash: md5
-      md5: ffab219f0c4937dd3eb2d908e1515621
-      size: 244785334
+      md5: d6bc6903d39d3d397da48027b8bcc7b6
+      size: 244804682
     - path: tools/fits_hashes.py
       hash: md5
       md5: 7a4c38e1dc4e7d9eac93d27108e561c8
@@ -87,17 +87,17 @@ stages:
     outs:
     - path: reduction/filter/content_hashes.json
       hash: md5
-      md5: 4b41852bf145527e3847b1de426c8f57
+      md5: 6f97524ffeb0b12ab109d80a15effb17
       size: 13332
     - path: reduction/filter/output
       hash: md5
-      md5: 2f37220141a0f185b23a6cf249b858c4.dir
-      size: 56526931
+      md5: 8dbfe9647bb5059e7a0ba5e219005adc.dir
+      size: 56529271
       nfiles: 10
     - path: reduction/filter/summary.json
       hash: md5
-      md5: adca30f2fee3d11f7fcda22e40afec35
-      size: 7656
+      md5: 8428d6a8f88c3c69d295316706118fad
+      size: 7655
   lightcurves:
     cmd: python analysis/lightcurves/lightcurves.py
     deps:
@@ -107,8 +107,8 @@ stages:
       size: 6641
     - path: reduction/filter/output
       hash: md5
-      md5: 2f37220141a0f185b23a6cf249b858c4.dir
-      size: 56526931
+      md5: 8dbfe9647bb5059e7a0ba5e219005adc.dir
+      size: 56529271
       nfiles: 10
     - path: tools/fits_hashes.py
       hash: md5
@@ -145,17 +145,17 @@ stages:
     outs:
     - path: analysis/lightcurves/content_hashes.json
       hash: md5
-      md5: 7f7ee8c504e8524fd7424b0b64d5f4ee
+      md5: 8f6da594b155cd5efd0c9e1cb6f06191
       size: 2654
     - path: analysis/lightcurves/output
       hash: md5
-      md5: e4ff83a3d9cba241eefe714faea9f063.dir
-      size: 2003947
+      md5: e78489bdc26b136d9ae4119ea45f571c.dir
+      size: 2003385
       nfiles: 8
     - path: analysis/lightcurves/summary.json
       hash: md5
-      md5: 03a7ec085601ce129e8aedb4ed549f03
-      size: 2602
+      md5: 75e31f5279aa8f995e3471addf2b4283
+      size: 2604
   lags:
     cmd: python analysis/lags/lags.py
     deps:
@@ -165,8 +165,8 @@ stages:
       size: 18994
     - path: analysis/lightcurves/output
       hash: md5
-      md5: e4ff83a3d9cba241eefe714faea9f063.dir
-      size: 2003947
+      md5: e78489bdc26b136d9ae4119ea45f571c.dir
+      size: 2003385
       nfiles: 8
     params:
       params.yaml:
@@ -205,21 +205,21 @@ stages:
     outs:
     - path: analysis/lags/lag_frequency.csv
       hash: md5
-      md5: 65575e5cfa9b79ea56fae770108f018e
-      size: 4023
+      md5: 4e0312dd6653e30dbf14fe9d9b357c83
+      size: 4032
     - path: analysis/lags/lag_frequency.png
       hash: md5
-      md5: ce554ff2853d0383b6b7a006666e956e
-      size: 48118
+      md5: 673acb7b29f264de0e548e0b7483d3df
+      size: 47989
     - path: analysis/lags/output
       hash: md5
-      md5: 7aed2a2cd1811a1305cd734f41daa98d.dir
+      md5: e230c78ee774267ff9f9f960cad3d3bf.dir
       size: 201268
       nfiles: 1
     - path: analysis/lags/summary.json
       hash: md5
-      md5: 269f66aa7da601e95a1c8546fd095f98
-      size: 3215
+      md5: e56efabd9d43b78d4fbfd1bed0d16303
+      size: 3225
   figures:
     cmd:
     - mkdir -p results/figures
@@ -235,71 +235,71 @@ stages:
     deps:
     - path: analysis/lightcurves/output
       hash: md5
-      md5: e4ff83a3d9cba241eefe714faea9f063.dir
-      size: 2003947
+      md5: e78489bdc26b136d9ae4119ea45f571c.dir
+      size: 2003385
       nfiles: 8
     - path: reduction/filter/output
       hash: md5
-      md5: 2f37220141a0f185b23a6cf249b858c4.dir
-      size: 56526931
+      md5: 8dbfe9647bb5059e7a0ba5e219005adc.dir
+      size: 56529271
       nfiles: 10
     outs:
     - path: results/figures/diag_0511580101_PNS001.png
       hash: md5
-      md5: abf8862be323ad8de2f9a813b46c28c3
-      size: 337140
+      md5: 5d85096d7754050548f4d913d7d025e6
+      size: 337905
     - path: results/figures/diag_0511580201_PNS001.png
       hash: md5
-      md5: 4b86ecd87a990f29e50c94f3dfbfd2e9
-      size: 360757
+      md5: f2fe3d72875268a6b312be1919b0b201
+      size: 360818
     - path: results/figures/diag_0511580201_PNU027.png
       hash: md5
-      md5: 2a04ad5765930c8a14a91cbaf09d9577
-      size: 288646
+      md5: b1106c8d5ddad8a9a1f361177a236c70
+      size: 289180
     - path: results/figures/diag_0511580301_PNU002.png
       hash: md5
-      md5: a862125099036c7515a32480496b95c5
-      size: 353794
+      md5: e3daf4cdc03a68536253d5532814dac2
+      size: 354266
     - path: results/figures/diag_0511580401_PNU002.png
       hash: md5
-      md5: 05c4088e2015c0edcc042dab5f395a6e
-      size: 365794
+      md5: 95581b914ca738705e2c7696107b3cbc
+      size: 366302
     - path: results/figures/lc_0511580101_PNS001.png
       hash: md5
-      md5: bd50742d354eba4dfcd9dba4b00e778f
-      size: 84316
+      md5: d31b1a202e93d2ec56d6bfe862d19800
+      size: 83728
     - path: results/figures/lc_0511580201_PNS001.png
       hash: md5
-      md5: eb338c011402300045d0f07cd26ac72e
-      size: 40596
+      md5: b431306c9eb2522898db353bb4971de4
+      size: 40615
     - path: results/figures/lc_0511580301_PNU002.png
       hash: md5
-      md5: 3ede628527087835eff115c1d21c3b16
-      size: 81292
+      md5: ac0f2909e99f3512268c995f1da14ae8
+      size: 81326
     - path: results/figures/lc_0511580401_PNU002.png
       hash: md5
-      md5: 9e536a14dcb39eca62b22c28524a9a3c
-      size: 40943
+      md5: 92c8148b410b94fde7e04df62a7e9e67
+      size: 40916
   compare_calibration:
     cmd: python results/compare/compare.py --calibrate
     deps:
     - path: analysis/lags/lag_frequency.csv
       hash: md5
-      md5: 65575e5cfa9b79ea56fae770108f018e
-      size: 4023
+      md5: 4e0312dd6653e30dbf14fe9d9b357c83
+      size: 4032
     - path: analysis/lags/lags.py
       hash: md5
       md5: 4b4b1149fb2323893254aea94f1711c2
       size: 18994
     - path: analysis/lags/output
       hash: md5
-      md5: 7aed2a2cd1811a1305cd734f41daa98d.dir
+      md5: e230c78ee774267ff9f9f960cad3d3bf.dir
       size: 201268
       nfiles: 1
     - path: analysis/lightcurves/output
       hash: md5
-      md5: e4ff83a3d9cba241eefe714faea9f063.dir
-      size: 2003947
+      md5: e78489bdc26b136d9ae4119ea45f571c.dir
+      size: 2003385
       nfiles: 8
     - path: results/compare/compare.py
       hash: md5
@@ -342,7 +342,7 @@ stages:
     outs:
     - path: results/compare/calibration.json
       hash: md5
-      md5: 6095ef2a1524023bf7fc9c3bac26e854
+      md5: 9617bef457eedfec9a7c318f98106c86
       size: 16073
   compare:
     cmd:
@@ -351,21 +351,21 @@ stages:
     deps:
     - path: analysis/lags/lag_frequency.csv
       hash: md5
-      md5: 65575e5cfa9b79ea56fae770108f018e
-      size: 4023
+      md5: 4e0312dd6653e30dbf14fe9d9b357c83
+      size: 4032
     - path: analysis/lags/lags.py
       hash: md5
       md5: 4b4b1149fb2323893254aea94f1711c2
       size: 18994
     - path: analysis/lags/output
       hash: md5
-      md5: 7aed2a2cd1811a1305cd734f41daa98d.dir
+      md5: e230c78ee774267ff9f9f960cad3d3bf.dir
       size: 201268
       nfiles: 1
     - path: analysis/lightcurves/output
       hash: md5
-      md5: e4ff83a3d9cba241eefe714faea9f063.dir
-      size: 2003947
+      md5: e78489bdc26b136d9ae4119ea45f571c.dir
+      size: 2003385
       nfiles: 8
     - path: results/compare/compare.py
       hash: md5
@@ -417,16 +417,16 @@ stages:
     outs:
     - path: results/compare/comparison.csv
       hash: md5
-      md5: 6bc0c54a6610bfd789ca9ead36e8bf48
-      size: 2805
+      md5: 7748074c7a4d324f4e9bb2d451a8a2d8
+      size: 2800
     - path: results/compare/comparison.json
       hash: md5
-      md5: 5461463fe6889b2cbb4a8c12ef598060
-      size: 35644
+      md5: 444c4131dda618c9a918bb7488673b98
+      size: 35624
     - path: results/compare/comparison.png
       hash: md5
-      md5: 908b4f0ec988778e9dd6ee535424f942
-      size: 74971
+      md5: 5235f86c59dd4014c1f92d4df5d93ce5
+      size: 74864
     - path: results/compare/digitised_combined.csv
       hash: md5
       md5: e41a3ad8d09c57b397b400d20ff6779b
@@ -437,43 +437,43 @@ stages:
       size: 1840
     - path: results/compare/test
       hash: md5
-      md5: 4f6107fb1ae2498c573b8ba763d20e6b.dir
-      size: 128835
+      md5: e3a5fa1b4f5b7f2017630274c9135e3d.dir
+      size: 128572
       nfiles: 5
   status:
     cmd: python tools/status_page.py
     deps:
     - path: analysis/lags/lag_frequency.csv
       hash: md5
-      md5: 65575e5cfa9b79ea56fae770108f018e
-      size: 4023
+      md5: 4e0312dd6653e30dbf14fe9d9b357c83
+      size: 4032
     - path: analysis/lags/summary.json
       hash: md5
-      md5: 269f66aa7da601e95a1c8546fd095f98
-      size: 3215
+      md5: e56efabd9d43b78d4fbfd1bed0d16303
+      size: 3225
     - path: analysis/r2/lag_frequency.csv
       hash: md5
-      md5: b63e332e3ca1e9c73f007659855a3ff7
-      size: 3951
+      md5: 9e4b9af6111acb65a9ad9e697ba00ff6
+      size: 3945
     - path: analysis/r2/summary.json
       hash: md5
-      md5: 04ccb2e9795e984c7ba535890c627f8b
-      size: 9161
+      md5: aa22d6b6a41cfefbde55a2c7cbebe759
+      size: 9147
     - path: reduction/filter/summary.json
       hash: md5
-      md5: adca30f2fee3d11f7fcda22e40afec35
-      size: 7656
+      md5: 8428d6a8f88c3c69d295316706118fad
+      size: 7655
     - path: results/compare/comparison.json
       hash: md5
-      md5: 5461463fe6889b2cbb4a8c12ef598060
-      size: 35644
+      md5: 444c4131dda618c9a918bb7488673b98
+      size: 35624
     - path: results/r2/comparison.json
       hash: md5
-      md5: c66a3b37421e5c35c7b9124bb2e18094
-      size: 3883
+      md5: 98db3c723dabba7420e1ed233a7537ee
+      size: 3879
     - path: results/status.yaml
       hash: md5
-      md5: fda29556450ff71c165d883cfd583c2d
+      md5: 48120a61b25dcb2710460c020ff5898e
       size: 37910
     - path: tools/status_page.py
       hash: md5
@@ -482,28 +482,28 @@ stages:
     outs:
     - path: docs/index.html
       hash: md5
-      md5: 7cb448aaf6b655b7def9dcd00891ed1e
-      size: 48724
+      md5: fa507fd28c40ff5bc91e5020d3e39efb
+      size: 57011
     - path: results/R1-lag-frequency.md
       hash: md5
-      md5: 4f01f6b315008385f5b1e0c194af37ef
-      size: 12294
+      md5: a001dc7dc8da184cc156c217b1931715
+      size: 13920
     - path: results/R2-mean-lag.md
       hash: md5
-      md5: 0b3cb9c9c29afc4d377d34b18505b14d
-      size: 12605
+      md5: deeeedea80b22be79293cabb536f325a
+      size: 14198
     - path: results/R3-net-exposure.md
       hash: md5
-      md5: d520b85487c50c458aae16f1e999c979
-      size: 7230
+      md5: 169b6823f48cbf1a249a01f00f776037
+      size: 8409
     - path: results/SCORESHEET.md
       hash: md5
-      md5: 36ea5ba112949cbbecb029bd39b50858
-      size: 31986
+      md5: 5723802eb0c6ab6b3f553a9dcf47f80c
+      size: 34102
     - path: results/STATUS.md
       hash: md5
-      md5: cfa90c8d4073689a98f38fe3ab9a9b86
-      size: 18261
+      md5: 84c41eb643d72846d61afa62fb11ce27
+      size: 19501
   r2:
     cmd:
     - python analysis/r2/test_r2.py
@@ -511,24 +511,24 @@ stages:
     deps:
     - path: analysis/lags/lag_frequency.csv
       hash: md5
-      md5: 65575e5cfa9b79ea56fae770108f018e
-      size: 4023
+      md5: 4e0312dd6653e30dbf14fe9d9b357c83
+      size: 4032
     - path: analysis/lags/lags.py
       hash: md5
       md5: 4b4b1149fb2323893254aea94f1711c2
       size: 18994
     - path: analysis/lags/output
       hash: md5
-      md5: 7aed2a2cd1811a1305cd734f41daa98d.dir
+      md5: e230c78ee774267ff9f9f960cad3d3bf.dir
       size: 201268
       nfiles: 1
     - path: analysis/lags/summary.json
       hash: md5
-      md5: 269f66aa7da601e95a1c8546fd095f98
-      size: 3215
+      md5: e56efabd9d43b78d4fbfd1bed0d16303
+      size: 3225
     - path: analysis/lightcurves/content_hashes.json
       hash: md5
-      md5: 7f7ee8c504e8524fd7424b0b64d5f4ee
+      md5: 8f6da594b155cd5efd0c9e1cb6f06191
       size: 2654
     - path: analysis/lightcurves/lightcurves.py
       hash: md5
@@ -536,8 +536,8 @@ stages:
       size: 6641
     - path: analysis/lightcurves/output
       hash: md5
-      md5: e4ff83a3d9cba241eefe714faea9f063.dir
-      size: 2003947
+      md5: e78489bdc26b136d9ae4119ea45f571c.dir
+      size: 2003385
       nfiles: 8
     - path: analysis/r2/r2.py
       hash: md5
@@ -549,8 +549,8 @@ stages:
       size: 10613
     - path: reduction/filter/output
       hash: md5
-      md5: 2f37220141a0f185b23a6cf249b858c4.dir
-      size: 56526931
+      md5: 8dbfe9647bb5059e7a0ba5e219005adc.dir
+      size: 56529271
       nfiles: 10
     - path: results/compare/compare.py
       hash: md5
@@ -620,25 +620,25 @@ stages:
     outs:
     - path: analysis/r2/content_hashes.json
       hash: md5
-      md5: 41c77c8436ddafbd08397061938e6c38
+      md5: f7cd33f0f68cae7b91c2b90308194898
       size: 2654
     - path: analysis/r2/lag_frequency.csv
       hash: md5
-      md5: b63e332e3ca1e9c73f007659855a3ff7
-      size: 3951
+      md5: 9e4b9af6111acb65a9ad9e697ba00ff6
+      size: 3945
     - path: analysis/r2/lag_frequency.png
       hash: md5
-      md5: ba5ad47546b311684ab0a891b1120e2d
-      size: 53244
+      md5: 72fcd3b0440ff1b2dd417edd9dd17df2
+      size: 53368
     - path: analysis/r2/output
       hash: md5
-      md5: 7a85ccb888ddf1e37f7fea0bd60efaaa.dir
+      md5: fecf4b5a605c1690dc9d5532c32daeb2.dir
       size: 1946548
       nfiles: 5
     - path: analysis/r2/summary.json
       hash: md5
-      md5: 04ccb2e9795e984c7ba535890c627f8b
-      size: 9161
+      md5: aa22d6b6a41cfefbde55a2c7cbebe759
+      size: 9147
   compare_r2:
     cmd:
     - python results/r2/test_compare_r2.py
@@ -646,8 +646,8 @@ stages:
     deps:
     - path: analysis/r2/summary.json
       hash: md5
-      md5: 04ccb2e9795e984c7ba535890c627f8b
-      size: 9161
+      md5: aa22d6b6a41cfefbde55a2c7cbebe759
+      size: 9147
     - path: results/r2/PLAN.md
       hash: md5
       md5: be011a68d48ec3b9be7ae8847001188a
@@ -673,8 +673,8 @@ stages:
     outs:
     - path: results/r2/comparison.json
       hash: md5
-      md5: c66a3b37421e5c35c7b9124bb2e18094
-      size: 3883
+      md5: 98db3c723dabba7420e1ed233a7537ee
+      size: 3879
   leak_check:
     cmd: python tools/test_leak_check.py && python tools/leak_check.py
     deps:
@@ -684,52 +684,52 @@ stages:
       size: 7108
     - path: analysis/lags/EXPLAIN.md
       hash: md5
-      md5: 2cc50b0f49af92593a490ab66877f168
-      size: 9895
+      md5: bec71850ed1db7891e3115838ad13ba5
+      size: 9883
     - path: analysis/lags/lag_frequency.csv
       hash: md5
-      md5: 65575e5cfa9b79ea56fae770108f018e
-      size: 4023
+      md5: 4e0312dd6653e30dbf14fe9d9b357c83
+      size: 4032
     - path: analysis/lags/summary.json
       hash: md5
-      md5: 269f66aa7da601e95a1c8546fd095f98
-      size: 3215
+      md5: e56efabd9d43b78d4fbfd1bed0d16303
+      size: 3225
     - path: analysis/lightcurves/EXPLAIN.md
       hash: md5
       md5: 24f1f3ce850e126811f8e1d8866c2ef8
       size: 1989
     - path: analysis/lightcurves/content_hashes.json
       hash: md5
-      md5: 7f7ee8c504e8524fd7424b0b64d5f4ee
+      md5: 8f6da594b155cd5efd0c9e1cb6f06191
       size: 2654
     - path: analysis/lightcurves/summary.json
       hash: md5
-      md5: 03a7ec085601ce129e8aedb4ed549f03
-      size: 2602
+      md5: 75e31f5279aa8f995e3471addf2b4283
+      size: 2604
     - path: analysis/r2/EXPLAIN.md
       hash: md5
       md5: f284178d593eda7ff542f8f7c1f591fe
       size: 9982
     - path: analysis/r2/content_hashes.json
       hash: md5
-      md5: 41c77c8436ddafbd08397061938e6c38
+      md5: f7cd33f0f68cae7b91c2b90308194898
       size: 2654
     - path: analysis/r2/lag_frequency.csv
       hash: md5
-      md5: b63e332e3ca1e9c73f007659855a3ff7
-      size: 3951
+      md5: 9e4b9af6111acb65a9ad9e697ba00ff6
+      size: 3945
     - path: analysis/r2/summary.json
       hash: md5
-      md5: 04ccb2e9795e984c7ba535890c627f8b
-      size: 9161
+      md5: aa22d6b6a41cfefbde55a2c7cbebe759
+      size: 9147
     - path: docs/METHODOLOGY.md
       hash: md5
       md5: 517a6ba7509c5a5b8ae9062d808603fa
       size: 19410
     - path: docs/assumptions.md
       hash: md5
-      md5: 0e1567c22682bf2242672df55b2a7129
-      size: 13500
+      md5: b3108f723684f0bb14da5dcc7c3ee148
+      size: 13451
     - path: docs/pilot-1h0707-lags.md
       hash: md5
       md5: 2894ccdd850e665e0e64d7095006813c
@@ -744,16 +744,16 @@ stages:
       size: 5683
     - path: reduction/filter/content_hashes.json
       hash: md5
-      md5: 4b41852bf145527e3847b1de426c8f57
+      md5: 6f97524ffeb0b12ab109d80a15effb17
       size: 13332
     - path: reduction/filter/summary.json
       hash: md5
-      md5: adca30f2fee3d11f7fcda22e40afec35
-      size: 7656
+      md5: 8428d6a8f88c3c69d295316706118fad
+      size: 7655
     - path: reduction/raw/EXPLAIN.md
       hash: md5
-      md5: ec300821e9792724ebc2d30e70338eea
-      size: 6152
+      md5: 299ccf80319fcb99cff15c7ab33cb13c
+      size: 6639
     - path: results/answers/issue-4/coherence_noise.json
       hash: md5
       md5: 8516be47161a3c8fcf10d10f78646601
@@ -766,22 +766,26 @@ stages:
       hash: md5
       md5: 38790b7a1c9628a85870162160857041
       size: 3223
+    - path: results/checks/processing-2024/comparison.json
+      hash: md5
+      md5: 1a69baf32abde2c05079b83cbad08b69
+      size: 25205
     - path: results/compare/calibration.json
       hash: md5
-      md5: 6095ef2a1524023bf7fc9c3bac26e854
+      md5: 9617bef457eedfec9a7c318f98106c86
       size: 16073
     - path: results/compare/comparison.csv
       hash: md5
-      md5: 6bc0c54a6610bfd789ca9ead36e8bf48
-      size: 2805
+      md5: 7748074c7a4d324f4e9bb2d451a8a2d8
+      size: 2800
     - path: results/compare/comparison.json
       hash: md5
-      md5: 5461463fe6889b2cbb4a8c12ef598060
-      size: 35644
+      md5: 444c4131dda618c9a918bb7488673b98
+      size: 35624
     - path: results/r2/comparison.json
       hash: md5
-      md5: c66a3b37421e5c35c7b9124bb2e18094
-      size: 3883
+      md5: 98db3c723dabba7420e1ed233a7537ee
+      size: 3879
     - path: tools/leak_check.py
       hash: md5
       md5: 2aa553d4bf2fa066c978bbfa3108e159
@@ -805,5 +809,5 @@ stages:
     outs:
     - path: results/leak_check.json
       hash: md5
-      md5: 10ace3ebbf1b6b4124043a9d7cb1ab6d
-      size: 1343
+      md5: 7a5f790a62549b7dd04d613dcb557d73
+      size: 1397

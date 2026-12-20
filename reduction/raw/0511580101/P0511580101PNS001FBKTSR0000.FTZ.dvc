@@ -1,13 +1,13 @@
-md5: 96af2f2667dda75abc44a267dc83e266
+md5: d7a93addc600eaab655adc81ec8104e4
 frozen: true
 deps:
-- checksum: '"afba19dc1054c2076b903fb32bd2308d"'
-  size: 190431
+- checksum: '"876b5396bc200677df22df3f914b3038"'
+  size: 190684
   hash: md5
   path: 
-    https://nasa-heasarc.s3.amazonaws.com/xmm/data/rev0/0511580101/PPS/P0511580101PNS001FBKTSR0000.FTZ?versionId=7RKVH1lhO2IBwm7dvITTzX_MmLVLusnc
+    https://nasa-heasarc.s3.amazonaws.com/xmm/data/rev0/0511580101/PPS/P0511580101PNS001FBKTSR0000.FTZ
 outs:
-- md5: afba19dc1054c2076b903fb32bd2308d
-  size: 190431
+- md5: 876b5396bc200677df22df3f914b3038
+  size: 190684
   hash: md5
   path: P0511580101PNS001FBKTSR0000.FTZ

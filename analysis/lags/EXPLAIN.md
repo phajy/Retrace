@@ -83,7 +83,7 @@ Facts about the two coherences in this data set are in [`RESULTS.md`](RESULTS.md
   → **passed**.
   The stage exits with an error if either check fails.
 * **Red-noise leakage diagnostic (reported, not pass/fail; M-02):** with a steep (∝ f⁻²) PSD and 32
-  segments the method recovers 27.7 s for an injected 30 s (ratio 0.92). |Lag| is biased low by leakage.
+  segments the method recovers 0.92 of an injected 30 s lag. |Lag| is biased low by leakage.
   F09/Z10/K13 used the same method, so this does not affect the like-for-like comparison, but it matters for interpretation.
 
 ### Failed attempt (kept per the honesty rules)

@@ -30,12 +30,13 @@
     "results/answers/issue-4/coherence_noise.json",
     "results/checks/issue-1/comparison.json",
     "results/checks/issue-1/test_summary.json",
+    "results/checks/processing-2024/comparison.json",
     "results/compare/calibration.json",
     "results/compare/comparison.csv",
     "results/compare/comparison.json",
     "results/r2/comparison.json"
   ],
-  "n_numbers": 2874,
+  "n_numbers": 3420,
   "n_hits": 0,
   "hits": []
 }

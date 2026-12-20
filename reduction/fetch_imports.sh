@@ -3,42 +3,45 @@
 # `dvc import-url`, so each .dvc file records the source URL, the S3 ETag and the
 # md5 of what we downloaded. We do NOT store raw data ourselves.
 #
-# Each URL names the S3 object version (?versionId=...), so it always means the same bytes. On 2026-11-19 this
-# script imported the then-current files without a version ID. HEASARC replaced all ten on 2026-12-09 with a newer
-# processing; the earlier versions stay in the bucket's version history, and the records were pinned to the
-# versions imported (same checksums and sizes; docs/LOG.md, 2026-12-09). The IDs below are those versions.
-# By 2026-12-19 HEASARC had deleted them (NoSuchVersion), so this script now fails; it is to be replaced when the
-# pipeline is re-run on the current processing (reduction/raw/EXPLAIN.md).
+# History (details in reduction/raw/EXPLAIN.md and docs/LOG.md):
+# * 2026-11-19: imported the then-current files (SAS 18.0.0 products from 2019), without a version ID.
+# * 2026-12-09: HEASARC replaced all ten with a 2024 processing (SAS 21.0.0); the records were pinned to the 2019
+#   versions with ?versionId=... in each URL.
+# * By 2026-12-19 HEASARC had deleted the 2019 versions. The results on them are tagged pps-2019.
+# * 2026-12-20: re-imported the current (2024) files with `reduction/fetch_imports.sh --force`. Their objects carry no
+#   version ID (it is "null"), so the URLs cannot be pinned. If HEASARC replaces a file again, `dvc update` reports a
+#   checksum change rather than fetching other data silently.
 #
-# Re-running this script on a fresh clone is not needed: `dvc pull` (from a remote)
-# or `dvc update reduction/raw/*/*.dvc` re-fetches from HEASARC and checks hashes.
+# Re-running this script on a fresh clone is not needed: `dvc update -R reduction/raw` re-fetches from HEASARC and
+# checks the recorded checksums. Without --force the script skips files that already have a .dvc record.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+FORCE=()
+if [[ "${1:-}" == "--force" ]]; then FORCE=(--force); fi
+
 BASE="https://nasa-heasarc.s3.amazonaws.com/xmm/data/rev0"
 
-# ObsID  exposure-id  version of the pn flare-background time series (FBKTSR)  version of the calibrated pn event
-# list (PIEVLI)
+# ObsID  exposure-id
 FILES=(
-  "0511580101 PNS001 7RKVH1lhO2IBwm7dvITTzX_MmLVLusnc fWjPF4nuTUd3d5S79aJEpF3bw4XA9qQA"
-  "0511580201 PNS001 5YRqP.Q6IyE6IGruN0C6b6VIvpIqIpAn G1ecJA6HI7RSex.4WlxyOScjqDX2_NiF"
-  "0511580201 PNU027 CcUQhbb2ZpycgJgZnNjbDrN5_i.LMGkt jFIJTvOOEZJL3bb9jbQk9wQD9VYXNzgc"   # short extra exposure; fetched so the include/exclude decision is testable
-  "0511580301 PNU002 LXc6sF._7T58cTr7hayc2ScobarDXhlv wFi_0Vbta5R1eKh6XS16Kjspq4NGkA9H"
-  "0511580401 PNU002 X0a5f2uVqv_z5252V9s2IJpykRdzKxth wCQr74dAvWB68NdESYTSGXL_ULfQMbQ9"
+  "0511580101 PNS001"
+  "0511580201 PNS001"
+  "0511580201 PNU027"   # short extra exposure; fetched so the include/exclude decision is testable
+  "0511580301 PNU002"
+  "0511580401 PNU002"
 )
 
 for entry in "${FILES[@]}"; do
-  read -r obs expo v_fbktsr v_pievli <<<"$entry"
+  read -r obs expo <<<"$entry"
   mkdir -p "reduction/raw/$obs"
   for kind in FBKTSR PIEVLI; do
     f="P${obs}${expo}${kind}0000.FTZ"
-    if [[ $kind == FBKTSR ]]; then version=$v_fbktsr; else version=$v_pievli; fi
     out="reduction/raw/$obs/$f"
-    if [[ -f "$out.dvc" ]]; then
+    if [[ -f "$out.dvc" && ${#FORCE[@]} -eq 0 ]]; then
       echo "skip (already imported): $out"
       continue
     fi
     echo "importing $f"
-    dvc import-url "$BASE/$obs/PPS/$f?versionId=$version" "$out"
+    dvc import-url "${FORCE[@]}" "$BASE/$obs/PPS/$f" "$out"
   done
 done

@@ -1,7 +1,9 @@
 # R1 compared with Fabian et al. 2009, Fig. 3: result
 
 Check: **Compared** ([definition](../../docs/METHODOLOGY.md#levels-of-checking)), run by the explainer (Claude Opus 5.5
-in Claude Code) on 2026-11-20 with the `compare` DVC stage. Plan and criteria: [`PLAN.md`](PLAN.md), with Amendments 1
+in Claude Code) on 2026-11-20 with the `compare` DVC stage, and re-run by the same stage on 2026-12-20 on the archive's 2024
+processing (unchanged code, plan and digitisations; [why](../checks/processing-2024/RESULT.md)). The numbers below are from
+the 2024 re-run unless marked otherwise. Plan and criteria: [`PLAN.md`](PLAN.md), with Amendments 1
 and 2. F09 = Fabian et al. 2009, *Nature* 459, 540 (arXiv:0905.4383).
 
 **The explainer's run is not independent.** The explainer also computed R1, wrote the plan and the comparison code,
@@ -9,17 +11,17 @@ and proposed both amendments. The independent inputs are the two digitisations. 
 written its own comparison code from [`PLAN.md`](PLAN.md)** (Grok 4.7 High Fast in Cursor, at `9cb723d`,
 [report](../../verification/2026-11-20-grok-4.7/REPORT.md), [#6](https://github.com/phajy/Retrace/issues/6)). It got the same outcome under Amendment 1, under the
 original rule and in the two sensitivity variants it ran, with the same two bins outside our own spread. Its z_F values
-agree with ours to 0.001 on the bins that count.
+agreed with ours to 0.001 on the bins that count (on the 2019 processing).
 
 ## Outcome: agrees, with differences
 * **The summary numbers that F09's text states agree.**
-  * Over 0.7–5 mHz, the weighted mean lag is −17.5 ± 3.4 s for us and −19.0 ± 3.5 s for F09's points:
-    z_mean = +0.39, within the limit of 1.
+  * Over 0.7–5 mHz, the weighted mean lag is −17.6 ± 3.4 s for us and −19.0 ± 3.5 s for F09's points:
+    z_mean = +0.37, within the limit of 1.
   * The lag changes sign between the same pair of F09's bins in both: at 6.4×10⁻⁴ Hz for us and 6.1×10⁻⁴ Hz for F09.
   * No bin has lags of opposite sign that are both more than 2σ from zero.
 * **Bin by bin, two of the eight bins that count differ by more than our own reference variants do.** Bin 3
-  (1.7–3.2×10⁻⁴ Hz) differs by +1.88 of F09's error bars, and bin 9 (2.7–3.9×10⁻³ Hz) by +1.78. Our reference
-  variants move no bin by more than 0.94 on these bins. Over the eight bins, the rms of z_F is 0.98, against 0.44
+  (1.7–3.2×10⁻⁴ Hz) differs by +1.88 of F09's error bars, and bin 9 (2.7–3.9×10⁻³ Hz) by +1.75. Our reference
+  variants move no bin by more than 0.94 on these bins. Over the eight bins, the rms of z_F is 0.97, against 0.44
   for our variants. In both bins our lag is the more positive one.
 * **The original rule** (plan `13438ec`, before the amendments) gives the same outcome, for the same two bins:
   every |z_F| ≤ 2, and two are between 1 and 2.
@@ -27,8 +29,8 @@ agree with ours to 0.001 on the bins that count.
   own. The ±¼-bin edge shift does not apply, because F09 drew horizontal error bars.
 * **The error bars are similar:** our error divided by F09's has a median of 0.97 (the plan's range is 0.67–1.5).
 
-This is a comparison with the published figure, and the checks of R1 itself do not change its outcome. R1 is
-*reproduced* in the methodology's sense: re-run and independently re-derived from the raw data, both matched
+This is a comparison with the published figure, and the checks of R1 itself do not change its outcome. On the 2019
+processing (tag `pps-2019`), R1 was *reproduced* in the methodology's sense: re-run and independently re-derived from the raw data, both matched; those checks are stale on the 2024 processing until someone checks again
 ([score sheet](../SCORESHEET.md), [what it means](../../docs/METHODOLOGY.md#levels-of-checking)). The first
 re-derivation, at `9cb723d`, differed from it by 0.10–0.16 of 1σ in two bins and the high-frequency mean, under that
 verifier's own criterion. The second, at `d104bc4` after the written record was fixed, matched under its own criterion.
@@ -48,18 +50,18 @@ F09's bins are the ends of its horizontal error bars (A-15). F09's values are fr
 
 | Bin | F09 bin (Hz) | F09 lag (s) | Our lag (s) | z_F | Counts? |
 |---|---|---|---|---|---|
-| 1 | 2.49×10⁻⁵ – 1.25×10⁻⁴ | +65.7 ± 86.2 | +73.7 ± 79.2 | +0.09 | yes |
-| 2 | 1.25×10⁻⁴ – 1.74×10⁻⁴ | +162.2 ± 42.2 | +263.5 ± 57.4 | (+2.40) | no: K = 20 < 30 (A-13) |
+| 1 | 2.49×10⁻⁵ – 1.25×10⁻⁴ | +65.7 ± 86.2 | +73.0 ± 79.1 | +0.08 | yes |
+| 2 | 1.25×10⁻⁴ – 1.74×10⁻⁴ | +162.2 ± 42.2 | +263.5 ± 57.5 | (+2.40) | no: K = 20 < 30 (A-13) |
 | 3 | 1.74×10⁻⁴ – 3.24×10⁻⁴ | +127.0 ± 23.6 | +171.5 ± 24.5 | **+1.88** | yes |
-| 4 | 3.24×10⁻⁴ – 5.23×10⁻⁴ | +36.3 ± 22.4 | +40.4 ± 21.4 | +0.18 | yes |
-| 5 | 5.23×10⁻⁴ – 8.22×10⁻⁴ | −9.1 ± 13.8 | −5.2 ± 13.5 | +0.28 | yes |
-| 6 | 8.22×10⁻⁴ – 1.27×10⁻³ | −17.1 ± 8.9 | −15.8 ± 8.0 | +0.15 | yes |
-| 7 | 1.27×10⁻³ – 1.87×10⁻³ | −27.1 ± 6.3 | −32.9 ± 6.2 | −0.90 | yes |
-| 8 | 1.87×10⁻³ – 2.72×10⁻³ | −11.9 ± 6.9 | −13.0 ± 6.0 | −0.15 | yes |
-| 9 | 2.72×10⁻³ – 3.91×10⁻³ | −17.3 ± 7.0 | −4.7 ± 7.3 | **+1.78** | yes |
-| 10 | 3.91×10⁻³ – 5.66×10⁻³ | −4.6 ± 7.1 | −13.6 ± 10.4 | (−1.26) | no: coherence not measurable (A-13) |
-| 11 | 5.66×10⁻³ – 8.15×10⁻³ | −2.9 ± 15.9 | −3.2 ± 12.0 | (−0.02) | no: coherence not measurable (A-13) |
-| 12 | 8.15×10⁻³ – 1.17×10⁻² | −7.7 ± 7.8 | +44.7 ± 30.3 | (+6.63) | no: coherence not measurable (A-13) |
+| 4 | 3.24×10⁻⁴ – 5.23×10⁻⁴ | +36.3 ± 22.4 | +40.4 ± 21.5 | +0.18 | yes |
+| 5 | 5.23×10⁻⁴ – 8.22×10⁻⁴ | −9.1 ± 13.8 | −5.3 ± 13.5 | +0.28 | yes |
+| 6 | 8.22×10⁻⁴ – 1.27×10⁻³ | −17.1 ± 8.9 | −16.0 ± 8.0 | +0.13 | yes |
+| 7 | 1.27×10⁻³ – 1.87×10⁻³ | −27.1 ± 6.3 | −32.8 ± 6.2 | −0.90 | yes |
+| 8 | 1.87×10⁻³ – 2.72×10⁻³ | −11.9 ± 6.9 | −13.0 ± 6.0 | −0.16 | yes |
+| 9 | 2.72×10⁻³ – 3.91×10⁻³ | −17.3 ± 7.0 | −4.9 ± 7.3 | **+1.75** | yes |
+| 10 | 3.91×10⁻³ – 5.66×10⁻³ | −4.6 ± 7.1 | −13.8 ± 10.4 | (−1.28) | no: coherence not measurable (A-13) |
+| 11 | 5.66×10⁻³ – 8.15×10⁻³ | −2.9 ± 15.9 | −2.7 ± 11.8 | (+0.01) | no: coherence not measurable (A-13) |
+| 12 | 8.15×10⁻³ – 1.17×10⁻² | −7.7 ± 7.8 | +45.6 ± 29.7 | (+6.74) | no: coherence not measurable (A-13) |
 
 Errors are ±1σ (F09's taken as ±1σ, A-16; its bars are not described in the paper). z_F = (ours − F09) / √(S² + δ²),
 where S is F09's error. Values in brackets are shown but do not decide the outcome.
@@ -73,11 +75,11 @@ The reference variants (A-19), each against our baseline, over the eight bins th
 
 | Variant | rms z | largest \|z\| |
 |---|---|---|
-| Edges moved −0.10, −0.05, +0.05, +0.10 bin | 0.22, 0.19, 0.28, 0.43 | 0.34, 0.38, 0.59, 0.87 |
-| One 95, 90, 80 ks window per orbit | 0.27, 0.40, 0.44 | 0.44, 0.77, 0.94 |
-| 100 ks window at the end of the usable stretch | 0.26 | 0.56 |
+| Edges moved −0.10, −0.05, +0.05, +0.10 bin | 0.22, 0.19, 0.28, 0.43 | 0.34, 0.38, 0.58, 0.87 |
+| One 95, 90, 80 ks window per orbit | 0.27, 0.41, 0.44 | 0.44, 0.77, 0.94 |
+| 100 ks window at the end of the usable stretch | 0.26 | 0.55 |
 | **Limits** (largest of the above) | **0.44** | **0.94** |
-| **F09's points** | **0.98** | **1.88** |
+| **F09's points** | **0.97** | **1.88** |
 
 ## Side results
 * **A-11 (frequency bin factor).** The ratio between consecutive F09 point frequencies falls steadily from 2.0 at the
@@ -120,8 +122,12 @@ The reference variants (A-19), each against our baseline, over the eight bins th
 ## Provenance
 * **Run:** the `compare` stage, on `main` after merging the two digitisations (`b770923`). The digitisations are
   `ai-grok-4.7-2026-11-20` (vector reading, `7f0853a`) and `ay` (WebPlotDigitizer, `95d1a75`).
-* **Numbers:** copied by hand from [`comparison.json`](comparison.json) (md5 `5461463fe6889b2cbb4a8c12ef598060`) and
-  [`comparison.csv`](comparison.csv) (md5 `6bc0c54a6610bfd789ca9ead36e8bf48`), as recorded in `dvc.lock`.
+* **Re-run on the 2024 processing:** the same stage on 2026-12-20, committed with this text. The outputs of the
+  2019 run are at the tag `pps-2019`.
+* **Numbers:** copied by hand from [`comparison.json`](comparison.json) (md5 `444c4131dda618c9a918bb7488673b98`) and
+  [`comparison.csv`](comparison.csv) (md5 `7748074c7a4d324f4e9bb2d451a8a2d8`), as recorded in `dvc.lock`, and checked
+  against them by script. On the 2019 processing they were md5 `5461463fe6889b2cbb4a8c12ef598060` and
+  `6bc0c54a6610bfd789ca9ead36e8bf48`.
 * **Input checksums** are listed in `comparison.json` under `inputs`.
 * If `dvc.lock` shows different checksums for these files, this page is out of date and the JSON and CSV files are
   authoritative.

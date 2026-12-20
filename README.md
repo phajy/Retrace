@@ -12,7 +12,16 @@ shows at a glance how far each result has been checked, with a *tracer* for ever
 **The pilot:** reproduce the X-ray time lags in the active galaxy 1H 0707–495 reported by
 Fabian et al. 2009 (*Nature* 459, 540; arXiv:0905.4383; Fig. 3), using public XMM-Newton data.
 
-> **Status (2026-12-09): R1, R2 and R3 reproduced: each re-run and independently re-derived from the raw data (all matched).**
+> **Status (2026-12-20): R1, R2 and R3 re-computed on the archive's 2024 processing, not yet checked independently on
+> it.** HEASARC replaced the raw files our results were first computed from (processed in 2019) with a reprocessing of
+> the same raw data (2024), and deleted the 2019 versions. The pipeline was re-run on the new files with unchanged code,
+> parameters and comparison rules. R1 and R2 moved by less than 0.1 of their errors, R3 by 0.2 ks, and neither
+> comparison with the paper changed its outcome ([result](results/checks/processing-2024/RESULT.md)). Every check below
+> was made on the 2019 processing (tag `pps-2019`); the [status page](results/STATUS.md) shows them as stale until
+> someone checks again.
+>
+> **On the 2019 processing, R1, R2 and R3 were reproduced: each re-run and independently re-derived from the raw data
+> (all matched).**
 > * **Re-run:** an independent verifier ran the pipeline from a clean clone and got identical outputs
 >   ([report](verification/2026-11-19-grok-4.7-high-fast/REPORT.md), [#2](https://github.com/phajy/Retrace/issues/2)).
 > * **Re-derived:** a second independent verifier wrote its own code from our written method and the raw data, and
@@ -24,33 +33,32 @@ Fabian et al. 2009 (*Nature* 459, 540; arXiv:0905.4383; Fig. 3), using public XM
 > * **Latest check (2026-12-09):** a third independent verifier re-ran the pipeline and re-derived R1, R2 and R3 from
 >   the raw data with its own code. Its numbers equal ours to the last digit ([report](verification/2026-12-09-grok-4.7/REPORT.md), [#11](https://github.com/phajy/Retrace/issues/11)). It was not fully
 >   blind: this status section, which it read first, quotes our numbers.
+> * **Planted-mistake test (2026-12-19):** given a commit with a deliberately planted error, an independent verifier
+>   caught it by re-deriving the results ([score](verification/2026-12-19-grok-4.7/SCORE.md)).
 >
 > "Reproduced" means that our result follows from the data and the written method, independently of our code
 > ([what it means](docs/METHODOLOGY.md#levels-of-checking)). It does not mean that the method is right, or that every
 > point of the paper's figure was reproduced.
 >
-> **Compared with the paper's figure, it agrees, with differences** ([result](results/compare/RESULT.md)). The
+> **Compared with the paper's figure, R1 agrees, with differences, on either processing**
+> ([result](results/compare/RESULT.md)). The
 > high-frequency lag and the frequency where the lag changes sign agree. Two of eight bins differ by more than our own
 > binning and segment choices explain, and the cause is not known. The explainer ran this comparison; an independent
 > verifier re-derived it from its plan and got the same outcome.
 >
-> **R3 (net exposure) reproduced: re-run and independently re-derived from the raw data (both matched)**, at `9eea9a1`
-> and `9cb723d`. The re-derivation was not fully blind: a search showed it our value before its phase 1 commit. The
+> **R3 (net exposure) was reproduced on the 2019 processing: re-run and independently re-derived from the raw data
+> (both matched)**, at `9eea9a1` and `9cb723d`. The re-derivation was not fully blind: a search showed it our value before its phase 1 commit. The
 > latest re-derivation could not complete R3, because the files it may read first did not define it; they now do.
-> The paper quotes 330 ks against our 328.6 ks, but it does not define "net", so this is not evidence that the two
+> The paper quotes 330 ks against our 328.8 ks (328.6 ks on the 2019 processing), but it does not define "net", so this is not evidence that the two
 > flare screens match.
 >
-> **R2 (mean lag, 0.5–1 vs 3–7 keV) reproduced: computed on 2026-12-09 under a plan registered before the value
-> existed** ([#9](https://github.com/phajy/Retrace/issues/9)), then re-run and independently re-derived the same day
-> (both matched). Our −28.1 ± 17.1 s against the paper's −6 ± 18 s **agrees, with differences**: they are 1.23 of the
-> paper's error bars apart, more than our own binning and segment choices explain. Only 2 frequency bins are reliable,
+> **R2 (mean lag, 0.5–1 vs 3–7 keV) was reproduced on the 2019 processing: computed on 2026-12-09 under a plan
+> registered before the value existed** ([#9](https://github.com/phajy/Retrace/issues/9)), then re-run and
+> independently re-derived the same day (both matched). On the 2024 processing, our −26.6 ± 17.3 s against the paper's
+> −6 ± 18 s **agrees, with differences**: they are 1.15 of the paper's error bars apart (1.23 on the 2019
+> processing), more than our own binning and segment choices explain. Only 2 frequency bins are reliable,
 > because the 3–7 keV band is faint. The verifier also wrote its own comparison from the plan and got the same outcome,
 > though it had seen ours first ([report](verification/2026-12-09-grok-4.7/REPORT.md), [#11](https://github.com/phajy/Retrace/issues/11)).
->
-> **Archive change (2026-12-19):** HEASARC has replaced the raw files with a 2024 reprocessing and deleted the
-> versions these results used, so for now they cannot be re-run from public data. The pipeline will be re-run on the
-> new processing. The results above, and every check of them, are tagged `pps-2019`
-> ([details](reduction/raw/EXPLAIN.md)).
 >
 > Details:
 > [R1 result page](results/R1-lag-frequency.md), [R2 result page](results/R2-mean-lag.md),
@@ -126,7 +134,7 @@ All open issues: <https://github.com/phajy/Retrace/issues>
 
 | Stage | What it does | Explanation | State |
 |---|---|---|---|
-| 1 fetch | `dvc import-url` records of 10 XMM-Newton files (HEASARC) | [EXPLAIN](reduction/raw/EXPLAIN.md) | done; the archive no longer serves these files, re-import pending |
+| 1 fetch | `dvc import-url` records of 10 XMM-Newton files (HEASARC) | [EXPLAIN](reduction/raw/EXPLAIN.md) | done (2024 processing, re-imported 2026-12-20) |
 | 2 filter | Event selection, source and background regions, flare screen | [EXPLAIN](reduction/filter/EXPLAIN.md), [RESULTS](reduction/filter/RESULTS.md) | done (v0: archive event lists and Python, no SAS) |
 | 3 lightcurves | Source and background light curves, 0.3–1 and 1–4 keV, 10 s bins | [EXPLAIN](analysis/lightcurves/EXPLAIN.md), [RESULTS](analysis/lightcurves/RESULTS.md) | done |
 | 4 lags | Cross-spectrum, lag vs frequency, coherence, self-tests | [EXPLAIN](analysis/lags/EXPLAIN.md), [RESULTS](analysis/lags/RESULTS.md) | baseline done; sensitivity tests pending |
@@ -143,10 +151,9 @@ This table gives no results or outcomes, because a re-derivation may read this s
 [status page](results/STATUS.md).
 
 ## Reproduce it yourself
-> **Not possible from public data at the moment.** HEASARC no longer serves the files our results used, so the
-> `dvc update` step below fails with `NoSuchVersion`. These instructions will work again once the pipeline has been
-> re-run on the archive's current processing. If you hold copies of the recorded files, see
-> [`reduction/raw/EXPLAIN.md`](reduction/raw/EXPLAIN.md) for how to run from them.
+> **Since 2026-12-20 these instructions use the archive's 2024 processing.** The results on the 2019 processing are at
+> the tag `pps-2019`; HEASARC no longer serves those files, so that state can be re-run only from copies of them
+> ([how](reduction/raw/EXPLAIN.md)).
 
 Requirements: git, DVC 3 or later with https support (`brew install dvc`), Python 3 (tested with Homebrew Python 3.15.2).
 
@@ -160,12 +167,12 @@ dvc repro                     # filter -> lightcurves -> lags -> r2; then figure
 git status --short            # any git-tracked output that differs from the committed version
 dvc metrics show              # summary numbers
 ```
-No public DVC remote is set up. The raw data come straight from the archive: each `.dvc` file names the archive's
-version of the file, because HEASARC replaced the files with a newer processing on 2026-12-09. It had deleted the
-earlier versions by 2026-12-19 ([details](reduction/raw/EXPLAIN.md)). The small outputs
+No public DVC remote is set up. The raw data come straight from the archive, and each `.dvc` file records the checksum
+of what was downloaded. If HEASARC replaces a file again, `dvc update` reports a changed checksum
+([details](reduction/raw/EXPLAIN.md)). The small outputs
 (summary numbers, tables, figures, column hashes) are in git, so `git status` and `git diff` after
 `dvc repro` show any difference from the committed results. These instructions were tested from a fresh
-clone at commit `9eea9a1` by an independent verifier on macOS (arm64), with the same Python and package
+clone at commit `9eea9a1` (on the 2019 processing) by an independent verifier on macOS (arm64), with the same Python and package
 versions as the explainer ([report](verification/2026-11-19-grok-4.7-high-fast/REPORT.md)). They have not
 been tested on Linux or Windows.
 

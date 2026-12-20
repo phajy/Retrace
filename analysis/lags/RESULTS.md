@@ -5,12 +5,15 @@ The numbers this stage measured, from `summary.json` and `lag_frequency.csv`. Th
 seeing them ([`verification/method-files.txt`](../../verification/method-files.txt)). Moved here from `EXPLAIN.md` on
 2026-12-09, unchanged.
 
+**Processing:** the numbers below are from the archive's 2024 processing (SAS 21.0.0), re-run on 2026-12-20, except where a section says it is on the 2019 processing (SAS 18.0.0; the tag `pps-2019` holds those outputs). How far the change moved each number is in
+[`results/checks/processing-2024/`](../../results/checks/processing-2024/RESULT.md).
+
 **lag > 0: the hard band (1–4 keV) lags the soft band (0.3–1 keV). lag < 0: soft lags hard.**
 
 ## Windows and gaps
 * Only 0101 (121.6 ks) has any freedom: its window starts 4.1 ks in, avoiding the opening flare. The other exposures
   are 101.8–104.0 ks long, so their windows include most of their flaring periods (time outside the flare GTIs: 0.8,
-  23.7, 31.4, 26.6 ks for 0101, 0201, 0301, 0401).
+  23.7, 31.1, 26.7 ks for 0101, 0201, 0301, 0401).
 * In 0401 (~78–102 ks) and 0301 (~82–104 ks) the scaled background reaches ~1 c/s in 0.3–10 keV, comparable to the
   source in the hard band.
 * The standard-GTI breaks inside each exposure are 0–70 s (A-10).
@@ -20,17 +23,17 @@ seeing them ([`verification/method-files.txt`](../../verification/method-files.t
   0.7–5 mHz mean by 0.10–0.16σ ([#6](https://github.com/phajy/Retrace/issues/6)).
 
 ## Poisson noise level
-N is 3.6×10⁻⁴ (soft) and 3.8×10⁻⁴ (hard) higher than the plain sum of the recorded per-bin variances.
+On the 2019 processing (not recomputed; the gap bins are the same): N is 3.6×10⁻⁴ (soft) and 3.8×10⁻⁴ (hard) higher than the plain sum of the recorded per-bin variances.
 
 ## Lag–frequency spectrum (facts; baseline parameters; see `summary.json` and `lag_frequency.csv`)
 * Reliable bins span 2.45e-4 – 3.66e-3 Hz.
-* Lags are positive (hard lags soft) at low frequency: +211 ± 32 s at 2.45e-4 Hz and +91 ± 29 s at 3.45e-4 Hz.
-  The weighted mean over the reliable bins in 1e-4–5e-4 Hz is **+81 ± 15 s** (3 bins). Below 2.45e-4 Hz all
-  bins are flagged (K < 30). Between 6.5e-5 and 1.75e-4 Hz their point estimates are +106 to +163 s (errors 53–170 s).
-  The lowest four bins (1e-5 to 4.5e-5 Hz, K = 4–8) scatter from −1333 to +453 s (errors 200–1200 s).
+* Lags are positive (hard lags soft) at low frequency: +210 ± 32 s at 2.45e-4 Hz and +91 ± 29 s at 3.45e-4 Hz.
+  The weighted mean over the reliable bins in 1e-4–5e-4 Hz is **+82 ± 15 s** (3 bins). Below 2.45e-4 Hz all
+  bins are flagged (K < 30). Between 6.5e-5 and 1.75e-4 Hz their point estimates are +105 to +163 s (errors 53–170 s).
+  The lowest four bins (1e-5 to 4.5e-5 Hz, K = 4–8) scatter from −1330 to +453 s (errors 200–1200 s).
 * The lag changes sign (positive → negative) at **5.9e-4 Hz** (log-linear interpolation between bins).
 * Lags are negative (soft lags hard) from 6.8e-4 to 3.7e-3 Hz. The most negative reliable bin is
-  **−31.7 ± 8.1 s at 1.34e-3 Hz**. The weighted mean over the reliable bins in 7e-4–5e-3 Hz is **−16.8 ± 3.4 s** (5 bins).
+  **−31.6 ± 8.0 s at 1.34e-3 Hz**. The weighted mean over the reliable bins in 7e-4–5e-3 Hz is **−16.9 ± 3.4 s** (5 bins).
 * The intrinsic coherence is 0.72–0.98 from 1e-5 to 2.6e-3 Hz and 0.55 ± 0.15 at 3.7e-3 Hz. Above ~4e-3 Hz
   the powers are too close to the Poisson noise for the coherence to be defined.
 
@@ -41,7 +44,7 @@ In the first run the analytic errors were visibly invalid at the noise floor (e.
 ## Raw and intrinsic coherence
 The two are defined in [`EXPLAIN.md`](EXPLAIN.md).
 
-Facts (from [`results/answers/issue-4/coherence_noise.json`](../../results/answers/issue-4/coherence_noise.json)):
+Facts on the 2019 processing (from [`results/answers/issue-4/coherence_noise.json`](../../results/answers/issue-4/coherence_noise.json), not recomputed):
 * Below ~3e-4 Hz the source power is 68–4500 times the noise, and the two coherences agree to within 0.02.
 * At higher frequencies the raw coherence falls (0.51 at 9.6e-4 Hz, 0.03 at 3.7e-3 Hz), while the intrinsic
   coherence stays at 0.72–0.91 up to 2.6e-3 Hz. The fall of the raw coherence there is mostly counting noise.
@@ -58,7 +61,7 @@ Iterating the bias term (`adjust_bias=True`, Ingram 2019 §5) changes a reliable
 
 ## Comparison with the publication (descriptive only; written before the formal comparison)
 *The formal comparison, the `compare` stage, was run on 2026-11-20: [result](../../results/compare/RESULT.md). This
-section was written before it and is kept as it was.*
+section was written before it, on the 2019 processing, and is kept as it was.*
 
 F09 (text and Fig. 3 caption): positive lags at low frequency; negative above ~0.6 mHz (caption: 7e-4 Hz);
 "the soft reflection dominated band follows the hard powerlaw dominated one by about 30 s".
@@ -72,7 +75,7 @@ F09 (text and Fig. 3 caption): positive lags at low frequency; negative above ~0
   are +91 to +211 s (mean +81 ± 15 s). The comparison is again pending digitisation.
 
 ## Check values
-* Stingray cross-check: the largest |difference| from our lags is 4e-13 s.
+* Stingray cross-check: the largest |difference| from our lags is 1.4e-12 s (4e-13 s on the 2019 processing).
 * **Check request #1** (`results/checks/issue-1/RESULT.md`): switching background subtraction off, which leaves the
-  whole background including the end-of-orbit flares in, moves no reliable bin by more than 0.34σ. The flares do not
+  whole background including the end-of-orbit flares in, moves no reliable bin by more than 0.34σ (on the 2019 processing). The flares do not
   affect the result at that level.

@@ -65,7 +65,7 @@ results:
     comparison:
       outcome_from: results/r2/comparison.json:outcome
       page: results/R2-mean-lag.md
-      note: Our mean lag is 1.2 of F09's error bars from F09's value, and the difference (22 s) is larger than our own
+      note: Our mean lag is 1.1 of F09's error bars from F09's value, and the difference (21 s) is larger than our own
         binning and segmentation choices move it (7 s). Only 2 frequency bins in the range are reliable.
 
   - id: R3
