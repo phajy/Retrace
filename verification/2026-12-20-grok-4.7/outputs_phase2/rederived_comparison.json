@@ -1,0 +1,36 @@
+{
+  "criterion_file": "verification/2026-12-20-grok-4.7/MATCH_CRITERION.md",
+  "R3": {
+    "mine_gti_total_ks": 328.7938048570752,
+    "explainer_gti_total_ks": 328.7938048570752,
+    "difference_ks": 0.0,
+    "outcome": "matches"
+  },
+  "R1": {
+    "n_bins_mine": 25,
+    "n_bins_explainer": 25,
+    "reliable_flags_same": true,
+    "max_abs_dlag_reliable_over_sigma": 0.0051,
+    "high_freq_mean_mine_s": -16.86985160140651,
+    "high_freq_mean_explainer_s": -16.895434884410765,
+    "high_freq_mean_diff_s": 0.02558328300425572,
+    "high_freq_mean_diff_over_sigma": 0.007626837175914925,
+    "outcome": "matches"
+  },
+  "R2": {
+    "n_bins_mine": 25,
+    "n_bins_explainer": 25,
+    "reliable_flags_same": true,
+    "max_abs_dlag_reliable_over_sigma": 0.0269,
+    "r2_mine_s": -27.31824256802366,
+    "r2_explainer_s": -26.646222588292446,
+    "r2_diff_s": -0.6720199797312141,
+    "r2_diff_over_sigma": 0.03889821316740305,
+    "outcome": "matches"
+  },
+  "notes": {
+    "source_counts_match": true,
+    "background_counts_differ_by_a_few": true,
+    "background_centre_differs_by_about_1_to_2_sky_pixels": true
+  }
+}

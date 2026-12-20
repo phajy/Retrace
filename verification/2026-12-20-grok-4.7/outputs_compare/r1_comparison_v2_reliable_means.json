@@ -1,0 +1,37 @@
+{
+  "note": "diagnostic second version; outcome of the check is based on the first version",
+  "n_bins_in_mean": 4,
+  "points_in_mean": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "m_ours": {
+    "mean_s": -17.6140789306955,
+    "err_s": 3.373173763099846
+  },
+  "m_f09": {
+    "mean_s": -19.001243231908962,
+    "err_s": 3.5422863668083897,
+    "delta_m": 1.25
+  },
+  "z_mean": 0.36928349057519,
+  "sign_ours": [
+    [
+      0.0006395340437006755,
+      2,
+      3
+    ]
+  ],
+  "sign_f09": [
+    [
+      0.0006130715118063119,
+      3,
+      4
+    ]
+  ],
+  "first_version_z_mean": -0.33679948246102664,
+  "first_version_outcome_amendment1": "agrees, with differences",
+  "first_version_outcome_original": "not covered by the plan"
+}
