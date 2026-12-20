@@ -1,5 +1,6 @@
 .venv-phase1/
 .venv-compare/
+.venv-inputs/
 outputs_phase1/mpl/
 __pycache__/
 *.pyc

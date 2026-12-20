@@ -1,0 +1,34 @@
+{
+  "variant": "win80",
+  "source": "pipeline light curves",
+  "windows": [
+    {
+      "start_bin": 1270,
+      "n_seg": 8000,
+      "outside_s": 500.0,
+      "t_start": 318032995.52516305,
+      "t_stop": 318112995.52516305
+    },
+    {
+      "start_bin": 1300,
+      "n_seg": 8000,
+      "outside_s": 13800.0,
+      "t_start": 318205633.88417673,
+      "t_stop": 318285633.88417673
+    },
+    {
+      "start_bin": 200,
+      "n_seg": 8000,
+      "outside_s": 18500.0,
+      "t_start": 318372819.6369411,
+      "t_stop": 318452819.6369411
+    },
+    {
+      "start_bin": 0,
+      "n_seg": 8000,
+      "outside_s": 6800.0,
+      "t_start": 318550621.02297854,
+      "t_stop": 318630621.02297854
+    }
+  ]
+}

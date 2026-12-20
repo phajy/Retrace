@@ -59,3 +59,18 @@ All times UTC. Phase 1 of the re-derivation is in progress until the phase 1 com
 | 2026-12-20T22:51:50Z | verifier | `results/compare/digitised/ay/digitisation.json` | Axis range for digitisation-uncertainty floor. |
 | 2026-12-20T22:51:50Z | verifier | `results/compare/digitised/ai-grok-4.7-2026-11-20/digitisation.json` | Axis range for digitisation-uncertainty floor. |
 | 2026-12-20T22:52:50Z | verifier | digitised `points.csv` files (re-read by own comparison helper) | Check that the two readings can be combined as the plan describes. |
+| 2026-12-20T22:52:57Z | verifier | comparison-code commit `6cafec2` | Comparison code committed before widening. |
+| 2026-12-20T22:53:06Z | verifier | checkout widened (`git sparse-checkout disable`) | COMPARED step 9: obtain plan inputs. Comparison outputs, result pages and status pages were not opened. |
+| 2026-12-20T22:53:10Z | verifier | directory listings of `analysis/lags`, `analysis/r2`, `results/compare` | See which inputs exist; comparison files listed but not opened. |
+| 2026-12-20T22:53:16Z | verifier | `analysis/lags/.gitignore`, `analysis/r2/.gitignore`, `dvc.lock` (paths only), `dvc status` | Find whether the unbinned spectrum is present. |
+| 2026-12-20T22:53:20Z | verifier | `README.md` | Needed to re-run stages that make missing comparison inputs; official re-run still waits until comparison outputs are committed. |
+| 2026-12-20T22:53:20Z | verifier | `analysis/r2/summary.json` | Plan input: the project's R2 value. |
+| 2026-12-20T22:53:20Z | verifier | `README.md` | Looked up how to rebuild missing DVC inputs. This page quotes explainer numbers and comparison outcomes; recorded as a leak. Comparison outputs themselves were still unopened. |
+| 2026-12-20T22:54:18Z | verifier | `dvc repro lags` stdout | Built `analysis/lags/output/unbinned_cross_spectrum.npz`. The stage printed R3 and R1 summary numbers. |
+| 2026-12-20T22:55:15Z | verifier | `analysis/lags/output/unbinned_cross_spectrum.npz` | Keys and frequency grid of the plan's R1 input. |
+| 2026-12-20T22:55:20Z | verifier | `analysis/lags/summary.json` | Segment times; also showed R1 summary numbers. |
+| 2026-12-20T22:55:20Z | verifier | `analysis/lags/lags.py` (partial) | How the committed unbinned spectrum is stored; Nyquist handling. |
+| 2026-12-20T22:55:20Z | verifier | `analysis/lags/lag_frequency.csv` (header and noise columns) | Poisson noise levels, which the npz does not store. |
+| 2026-12-20T22:55:20Z | verifier | `analysis/lags/RESULTS.md` (via grep hit) | Accidental: grep for noise also matched RESULTS.md lines. |
+| 2026-12-20T22:55:30Z | verifier | `analysis/lightcurves/output/0511580101_PNS001_lc.fits` | TIME convention, needed to build window variants from pipeline light curves. |
+| 2026-12-20T22:55:48Z | verifier | own `outputs_compare/*` | Comparison outputs, before opening the explainer's comparison. |
