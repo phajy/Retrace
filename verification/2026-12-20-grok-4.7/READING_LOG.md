@@ -74,3 +74,10 @@ All times UTC. Phase 1 of the re-derivation is in progress until the phase 1 com
 | 2026-12-20T22:55:20Z | verifier | `analysis/lags/RESULTS.md` (via grep hit) | Accidental: grep for noise also matched RESULTS.md lines. |
 | 2026-12-20T22:55:30Z | verifier | `analysis/lightcurves/output/0511580101_PNS001_lc.fits` | TIME convention, needed to build window variants from pipeline light curves. |
 | 2026-12-20T22:55:48Z | verifier | own `outputs_compare/*` | Comparison outputs, before opening the explainer's comparison. |
+| 2026-12-20T22:56:20Z | verifier | comparison-output commit `f93f121` | Comparison outputs committed before opening explainer comparison files. |
+| 2026-12-20T22:56:26Z–23:02:22Z | verifier | `README.md` re-run commands; pipeline outputs after `dvc repro` | Official re-run. |
+| 2026-12-20T23:01:03Z | verifier | `dvc.lock`, `tools/fits_hashes.py`, `reduction/filter/content_hashes.json`, `analysis/lightcurves/content_hashes.json`, `analysis/r2/content_hashes.json` | Re-run checksum and FITS-hash comparison. |
+| 2026-12-20T23:02:36Z | verifier | `analysis/lags/lag_frequency.csv`, `analysis/r2/lag_frequency.csv`, `analysis/lags/summary.json`, `analysis/r2/summary.json`, `reduction/filter/summary.json`, `analysis/lightcurves/summary.json` | Phase 2 value-by-value re-derivation comparison. |
+| 2026-12-20T23:02:36Z | verifier | `results/compare/comparison.json`, `results/compare/comparison.csv`, `results/r2/comparison.json` | Compare own comparison numbers with the explainer's. |
+| 2026-12-20T23:02:50Z | verifier | `reduction/filter/filter.py` (partial), `results/compare/compare.py` (partial) | Find why background counts and z_mean differed. |
+| 2026-12-20T23:03:11Z | verifier | own diagnostic `r1_comparison_v2_reliable_means.json` | Second comparison version after seeing the explainer's. |
