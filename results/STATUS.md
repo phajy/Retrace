@@ -3,12 +3,12 @@
 
 *Broad line emission from iron K- and L-shell transitions in the active galaxy 1H0707-495*, Nature 459, 540 ([arXiv:0905.4383](https://arxiv.org/abs/0905.4383)). X-ray reverberation lags in the active galaxy 1H 0707–495, from four XMM-Newton orbits in 2008.
 
-Each light is computed from *tracers*, the records of individual checks, by fixed [rules](../docs/METHODOLOGY.md#status-page-and-tracers). The lights say how far a result has been checked, not whether it is right. Last check recorded: 2026-12-09. A [web version](https://phajy.github.io/Retrace/) and the [score sheet](SCORESHEET.md), which lists every check and every mistake caught in full, are generated from the same record.
+Each light is computed from *tracers*, the records of individual checks, by fixed [rules](../docs/METHODOLOGY.md#status-page-and-tracers). The lights say how far a result has been checked, not whether it is right. Last check recorded: 2026-12-20. A [web version](https://phajy.github.io/Retrace/) and the [score sheet](SCORESHEET.md), which lists every check and every mistake caught in full, are generated from the same record.
 
 | Result | How far it has been checked | Against the paper |
 |---|---|---|
-| [R1](#r1) Lag–frequency spectrum, 0.3–1 vs 1–4 keV | ⚪ **Computed by the explainer only** · ⏳ some tracers stale | 🟡 **Agrees with the paper, with differences** · ⏳ stale |
-| [R2](#r2) Mean lag above 7×10⁻⁴ Hz, 0.5–1 vs 3–7 keV | ⚪ **Computed by the explainer only** · ⏳ some tracers stale | 🟡 **Agrees with the paper, with differences** · ⏳ stale |
+| [R1](#r1) Lag–frequency spectrum, 0.3–1 vs 1–4 keV | ⚪ **Computed by the explainer only** · ⏳ some tracers stale | 🟡 **Agrees with the paper, with differences** |
+| [R2](#r2) Mean lag above 7×10⁻⁴ Hz, 0.5–1 vs 3–7 keV | ⚪ **Computed by the explainer only** · ⏳ some tracers stale | 🟡 **Agrees with the paper, with differences** |
 | [R3](#r3) Net EPIC-pn exposure after flare filtering | ⚪ **Computed by the explainer only** · ⏳ some tracers stale | ⚪ **Comparison only** |
 
 ## R1
@@ -16,13 +16,18 @@ Each light is computed from *tracers*, the records of individual checks, by fixe
 **Lag–frequency spectrum, 0.3–1 vs 1–4 keV**
 
 * **How far it has been checked:** ⚪ **Computed by the explainer only** · ⏳ some tracers stale
-* **Against the paper:** 🟡 **Agrees with the paper, with differences** · ⏳ stale. The high-frequency lag and the sign change agree; 2 of the 8 bins compared differ by more than our own binning and segmentation choices explain.
+* **Against the paper:** 🟡 **Agrees with the paper, with differences**. The high-frequency lag and the sign change agree; 2 of the 8 bins compared differ by more than our own binning and segmentation choices explain.
 * **F09:** Fig. 3, the soft band lags the hard band by "about 30 s" above about 0.6 mHz
 * **Ours:** −16.9 ± 3.4 s, the weighted mean lag of the reliable bins in 0.7–5 mHz; the lag changes sign at 5.9×10⁻⁴ Hz
 * **Result page:** [results/R1-lag-frequency.md](R1-lag-frequency.md)
 
 Tracers, newest first:
 
+* <a id="compare-2026-12-20-explainer"></a>🟡 **compared** · explainer · 2026-12-20 · [`24623d3`](https://github.com/phajy/Retrace/commit/24623d3) · **agrees, with differences** · not independent · [report](compare/RESULT.md)
+  Run by the explainer (Claude Opus 5.5 in Claude Code), re-running the `compare` stage on the archive's 2024 processing, against the same digitisations of F09 Fig. 3. The high-frequency mean lag and the frequency where the lag changes sign agree with F09. In 2 of the 8 bins that count, the difference (1.8–1.9 of F09's error bars) is larger than our own binning and segmentation variants produce. The same stage, plan and digitisations as the run of 2026-11-20, on the 2024 processing. The outcome is the same as on the 2019 processing.
+  * ⚠️ Run by the explainer, who also wrote the plan and the comparison code.
+  * ⚠️ Neither digitiser was blind to our result.
+  * ⚠️ The outcome on the 2019 processing was known before this run.
 * <a id="rederive-2026-12-09-grok"></a>✅ **re-derived** · Grok 4.7 · 2026-12-09 · [`94aec27`](https://github.com/phajy/Retrace/commit/94aec27) · **matches** · independent · ⏳ stale · [report](../verification/2026-12-09-grok-4.7/REPORT.md) · [#11](https://github.com/phajy/Retrace/issues/11)
   Run by Grok 4.7 Extra High in Cursor (same run). Criterion: the same reliable flags; every reliable lag and the 0.7–5 mHz mean within 0.10 of 1σ. The same 25 bins and the same 9 reliable bins. Every value equals ours to the last digit, including the 0.7–5 mHz mean, −16.789 ± 3.355 s. Own code written from the written method and the raw archive files, committed with its criterion before it opened our code or outputs. Its numbers equal ours to the last digit.
   * ⚠️ Not fully blind: before its phase 1 commit it read the README's status section, which quotes R1, R2 and R3 and R2's comparison outcome.
@@ -62,13 +67,18 @@ Tracers, newest first:
 **Mean lag above 7×10⁻⁴ Hz, 0.5–1 vs 3–7 keV**
 
 * **How far it has been checked:** ⚪ **Computed by the explainer only** · ⏳ some tracers stale
-* **Against the paper:** 🟡 **Agrees with the paper, with differences** · ⏳ stale. Our mean lag is 1.1 of F09's error bars from F09's value, and the difference (21 s) is larger than our own binning and segmentation choices move it (7 s). Only 2 frequency bins in the range are reliable.
+* **Against the paper:** 🟡 **Agrees with the paper, with differences**. Our mean lag is 1.1 of F09's error bars from F09's value, and the difference (21 s) is larger than our own binning and segmentation choices move it (7 s). Only 2 frequency bins in the range are reliable.
 * **F09:** Supplementary Information, −6 ± 18 s
 * **Ours:** −26.6 ± 17.3 s, the weighted mean lag of the 2 reliable bins in 0.7–5 mHz, by R1's method with only the bands changed; registered before it was computed
 * **Result page:** [results/R2-mean-lag.md](R2-mean-lag.md)
 
 Tracers, newest first:
 
+* <a id="compare-2026-12-20-explainer-r2"></a>🟡 **compared** · explainer · 2026-12-20 · [`24623d3`](https://github.com/phajy/Retrace/commit/24623d3) · **agrees, with differences** · not independent · [report](R2-mean-lag.md) · [#9](https://github.com/phajy/Retrace/issues/9)
+  Run by the explainer (Claude Opus 5.5 in Claude Code), under the rule registered before R2 was first computed, on the archive's 2024 processing. Our mean lag (−26.6 ± 17.3 s) is 1.15 of F09's error bars below F09's −6 ± 18 s. The difference is larger than our own binning and segmentation choices move it (7.4 s). The registered code and rule, unchanged, on the 2024 processing. Every reference variant gives the same outcome, as on the 2019 processing.
+  * ⚠️ Run by the explainer, who also wrote the plan and the code.
+  * ⚠️ Not blind: R2's value and outcome on the 2019 processing were known before this run.
+  * ⚠️ Only 2 frequency bins in the range are reliable, because the 3–7 keV band is faint.
 * <a id="compare-2026-12-09-grok-r2"></a>✅ **compared** · Grok 4.7 · 2026-12-09 · [`94aec27`](https://github.com/phajy/Retrace/commit/94aec27) · **matches** · independent · ⏳ stale · [report](../verification/2026-12-09-grok-4.7/REPORT.md) · [#11](https://github.com/phajy/Retrace/issues/11)
   Run by Grok 4.7 Extra High in Cursor (same run). The same outcome (agrees, with differences), the same z_F (−1.23) and the same finding that the 22.1 s difference is larger than our own spread (7.2 s). It wrote its own comparison code from the plan and did not open ours. It took the reference variants from our summary, as the plan says.
   * ⚠️ Not blind to the answer: our comparison numbers (printed by `dvc metrics show` during its re-run) and R2's outcome (in the README's status section) were visible before it wrote its comparison code.

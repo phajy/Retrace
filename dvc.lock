@@ -473,8 +473,8 @@ stages:
       size: 3879
     - path: results/status.yaml
       hash: md5
-      md5: 48120a61b25dcb2710460c020ff5898e
-      size: 37910
+      md5: 05e76414aa40e95e341f34948aa2365d
+      size: 41970
     - path: tools/status_page.py
       hash: md5
       md5: 3c42d1cf44a0f104d58adc21f13985ce
@@ -482,28 +482,28 @@ stages:
     outs:
     - path: docs/index.html
       hash: md5
-      md5: fa507fd28c40ff5bc91e5020d3e39efb
-      size: 57011
+      md5: bbb2deef1a3ef501a568e53911607348
+      size: 61443
     - path: results/R1-lag-frequency.md
       hash: md5
-      md5: a001dc7dc8da184cc156c217b1931715
-      size: 13920
+      md5: 09ade0bf08ed56f38b1f9830d6224633
+      size: 14612
     - path: results/R2-mean-lag.md
       hash: md5
-      md5: deeeedea80b22be79293cabb536f325a
-      size: 14198
+      md5: 5e20ab9620aab5af5c38bb609fb731d1
+      size: 14928
     - path: results/R3-net-exposure.md
       hash: md5
-      md5: 169b6823f48cbf1a249a01f00f776037
+      md5: f95a3ee200f91cfd7856c9bce5386a0e
       size: 8409
     - path: results/SCORESHEET.md
       hash: md5
-      md5: 5723802eb0c6ab6b3f553a9dcf47f80c
-      size: 34102
+      md5: 0bdf80bf9b2b8d2c00ef37bfdfd68fbd
+      size: 37098
     - path: results/STATUS.md
       hash: md5
-      md5: 84c41eb643d72846d61afa62fb11ce27
-      size: 19501
+      md5: f81c2766df1a18425e394a1848aae625
+      size: 21444
   r2:
     cmd:
     - python analysis/r2/test_r2.py

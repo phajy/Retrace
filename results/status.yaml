@@ -37,7 +37,7 @@ results:
         err: analysis/lags/summary.json:high_freq_mean_lag/7e-4_to_5e-3_Hz/error_s
         cross: analysis/lags/summary.json:positive_to_negative_crossing_hz/0
     page: results/R1-lag-frequency.md
-    computed: {date: 2026-11-19, commit: b60e201}
+    computed: {date: 2026-12-20, commit: 24623d3}
     outputs:
       - analysis/lags/lag_frequency.csv
       - analysis/lags/summary.json
@@ -58,7 +58,7 @@ results:
         err: analysis/r2/summary.json:r2/error_s
         n: analysis/r2/summary.json:r2/n_bins
     page: results/R2-mean-lag.md
-    computed: {date: 2026-12-09, commit: 168240d}
+    computed: {date: 2026-12-20, commit: 24623d3}
     outputs:
       - analysis/r2/lag_frequency.csv
       - analysis/r2/summary.json
@@ -76,7 +76,7 @@ results:
       values:
         gti: reduction/filter/summary.json:totals/gti_total_ks
     page: results/R3-net-exposure.md
-    computed: {date: 2026-11-19, commit: b60e201}
+    computed: {date: 2026-12-20, commit: 24623d3}
     outputs:
       - reduction/filter/summary.json
     comparison:
@@ -444,6 +444,78 @@ tracers:
       analysis/r2/lag_frequency.csv: b63e332e3ca1e9c73f007659855a3ff7
       analysis/r2/summary.json: 04ccb2e9795e984c7ba535890c627f8b
       results/r2/comparison.json: c66a3b37421e5c35c7b9124bb2e18094
+
+  - id: compare-2026-12-20-explainer
+    check: compared
+    date: 2026-12-20
+    by: >-
+      the explainer (Claude Opus 5.5 in Claude Code), re-running the `compare` stage on the archive's 2024 processing,
+      against the same digitisations of F09 Fig. 3
+    short: explainer
+    independent: false
+    commit: 24623d3
+    commit_note: plan, code and digitisations unchanged since `b5d8b4b`; 2024 processing
+    report: results/compare/RESULT.md
+    plan: results/compare/PLAN.md
+    independence: >-
+      the explainer computed R1, wrote the plan and the comparison code, proposed both amendments and ran it. The
+      independent inputs are the two digitisations, and neither digitiser was blind to our result. A verifier can make
+      it independent by re-running the `compare` stage or re-deriving the comparison from the plan
+    outcome_detail: >-
+      **agrees, with differences**: high-frequency mean z_mean +0.37, and the sign change in the same pair of bins;
+      bins 3 and 9 differ by 1.88 and 1.75 of F09's error bars, beyond our own spread (0.94); the original rule and
+      all sensitivity variants give the same outcome
+    summary: The same stage, plan and digitisations as the run of 2026-11-20, on the 2024 processing. The outcome is
+      the same as on the 2019 processing.
+    caveats:
+      - Run by the explainer, who also wrote the plan and the comparison code.
+      - Neither digitiser was blind to our result.
+      - The outcome on the 2019 processing was known before this run.
+    results:
+      R1:
+        outcome: "agrees, with differences"
+        note: The high-frequency mean lag and the frequency where the lag changes sign agree with F09. In 2 of the 8
+          bins that count, the difference (1.8–1.9 of F09's error bars) is larger than our own binning and
+          segmentation variants produce.
+    outputs:
+      analysis/lags/lag_frequency.csv: 4e0312dd6653e30dbf14fe9d9b357c83
+      analysis/lags/summary.json: e56efabd9d43b78d4fbfd1bed0d16303
+      results/compare/comparison.json: 444c4131dda618c9a918bb7488673b98
+
+  - id: compare-2026-12-20-explainer-r2
+    check: compared
+    date: 2026-12-20
+    by: the explainer (Claude Opus 5.5 in Claude Code), under the rule registered before R2 was first computed, on the
+      archive's 2024 processing
+    short: explainer
+    independent: false
+    commit: 24623d3
+    commit_note: plan, rule, code and tests registered at `10ae027`, unchanged; 2024 processing
+    report: results/R2-mean-lag.md
+    plan: results/r2/PLAN.md
+    issue: 9
+    independence: >-
+      the explainer wrote the plan, the code and the tests, and ran the comparison. A verifier can make it independent
+      by re-running the `r2` and `compare_r2` stages, or by re-deriving R2 from the spec and the plan
+    outcome_detail: >-
+      **agrees, with differences**: −26.6 ± 17.3 s against F09's −6 ± 18 s, z_F = −1.15; the difference (20.6 s) is
+      larger than our own spread (7.4 s); only 2 bins in the range are reliable. Every reference variant, and every
+      value reported alongside except one broad frequency bin (z_F = −0.58), has 1 < |z_F| ≤ 2
+    summary: The registered code and rule, unchanged, on the 2024 processing. Every reference variant gives the same
+      outcome, as on the 2019 processing.
+    caveats:
+      - Run by the explainer, who also wrote the plan and the code.
+      - "Not blind: R2's value and outcome on the 2019 processing were known before this run."
+      - Only 2 frequency bins in the range are reliable, because the 3–7 keV band is faint.
+    results:
+      R2:
+        outcome: "agrees, with differences"
+        note: Our mean lag (−26.6 ± 17.3 s) is 1.15 of F09's error bars below F09's −6 ± 18 s. The difference is
+          larger than our own binning and segmentation choices move it (7.4 s).
+    outputs:
+      analysis/r2/lag_frequency.csv: 9e4b9af6111acb65a9ad9e697ba00ff6
+      analysis/r2/summary.json: aa22d6b6a41cfefbde55a2c7cbebe759
+      results/r2/comparison.json: 98db3c723dabba7420e1ed233a7537ee
 
 # Mistakes caught, in the order they were recorded. Text is Markdown, with links relative to results/.
 mistakes:

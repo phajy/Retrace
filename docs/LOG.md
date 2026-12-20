@@ -930,8 +930,10 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
 * **Records updated:** the result pages for R1, R2 and R3, the comparison page, the RESULTS files of the filter,
   lightcurves and lags stages (sections not recomputed are marked as on the 2019 processing), the raw-data `EXPLAIN.md`,
   M-01 (the processing change is tested; reduction v1 stays open), the README and R2's note in `status.yaml`.
-* **Not done yet:** the explainer's tracers for this run (they need the commit of this run), and an independent
-  re-run and re-derivation on the 2024 processing. Until then every earlier check is stale on the status pages.
+* **Explainer's tracers** (the commit after `24623d3`): `computed` for R1, R2 and R3 at `24623d3`, and two `compared`
+  tracers, `compare-2026-12-20-explainer` (R1) and `compare-2026-12-20-explainer-r2` (R2), both not independent; R2's
+  is marked not blind.
+* **Not done yet:** an independent re-run and re-derivation on the 2024 processing. Until then every earlier check is stale on the status pages.
   `dvc update` of the smallest file in the maintainer's checkout left its record unchanged; `dvc update` in a fresh
   clone has not been tested.
 
