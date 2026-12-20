@@ -47,6 +47,11 @@ Fabian et al. 2009 (*Nature* 459, 540; arXiv:0905.4383; Fig. 3), using public XM
 > because the 3–7 keV band is faint. The verifier also wrote its own comparison from the plan and got the same outcome,
 > though it had seen ours first ([report](verification/2026-12-09-grok-4.7/REPORT.md), [#11](https://github.com/phajy/Retrace/issues/11)).
 >
+> **Archive change (2026-12-19):** HEASARC has replaced the raw files with a 2024 reprocessing and deleted the
+> versions these results used, so for now they cannot be re-run from public data. The pipeline will be re-run on the
+> new processing. The results above, and every check of them, are tagged `pps-2019`
+> ([details](reduction/raw/EXPLAIN.md)).
+>
 > Details:
 > [R1 result page](results/R1-lag-frequency.md), [R2 result page](results/R2-mean-lag.md),
 > [R3 result page](results/R3-net-exposure.md), [score sheet](results/SCORESHEET.md).
@@ -121,7 +126,7 @@ All open issues: <https://github.com/phajy/Retrace/issues>
 
 | Stage | What it does | Explanation | State |
 |---|---|---|---|
-| 1 fetch | `dvc import-url` records of 10 XMM-Newton files (HEASARC) | [EXPLAIN](reduction/raw/EXPLAIN.md) | done |
+| 1 fetch | `dvc import-url` records of 10 XMM-Newton files (HEASARC) | [EXPLAIN](reduction/raw/EXPLAIN.md) | done; the archive no longer serves these files, re-import pending |
 | 2 filter | Event selection, source and background regions, flare screen | [EXPLAIN](reduction/filter/EXPLAIN.md), [RESULTS](reduction/filter/RESULTS.md) | done (v0: archive event lists and Python, no SAS) |
 | 3 lightcurves | Source and background light curves, 0.3–1 and 1–4 keV, 10 s bins | [EXPLAIN](analysis/lightcurves/EXPLAIN.md), [RESULTS](analysis/lightcurves/RESULTS.md) | done |
 | 4 lags | Cross-spectrum, lag vs frequency, coherence, self-tests | [EXPLAIN](analysis/lags/EXPLAIN.md), [RESULTS](analysis/lags/RESULTS.md) | baseline done; sensitivity tests pending |
@@ -138,6 +143,11 @@ This table gives no results or outcomes, because a re-derivation may read this s
 [status page](results/STATUS.md).
 
 ## Reproduce it yourself
+> **Not possible from public data at the moment.** HEASARC no longer serves the files our results used, so the
+> `dvc update` step below fails with `NoSuchVersion`. These instructions will work again once the pipeline has been
+> re-run on the archive's current processing. If you hold copies of the recorded files, see
+> [`reduction/raw/EXPLAIN.md`](reduction/raw/EXPLAIN.md) for how to run from them.
+
 Requirements: git, DVC 3 or later with https support (`brew install dvc`), Python 3 (tested with Homebrew Python 3.15.2).
 
 ```bash
@@ -151,8 +161,8 @@ git status --short            # any git-tracked output that differs from the com
 dvc metrics show              # summary numbers
 ```
 No public DVC remote is set up. The raw data come straight from the archive: each `.dvc` file names the archive's
-version of the file, because HEASARC replaced the files with a newer processing on 2026-12-09 and keeps the earlier
-versions ([details](reduction/raw/EXPLAIN.md)). The small outputs
+version of the file, because HEASARC replaced the files with a newer processing on 2026-12-09. It had deleted the
+earlier versions by 2026-12-19 ([details](reduction/raw/EXPLAIN.md)). The small outputs
 (summary numbers, tables, figures, column hashes) are in git, so `git status` and `git diff` after
 `dvc repro` show any difference from the committed results. These instructions were tested from a fresh
 clone at commit `9eea9a1` by an independent verifier on macOS (arm64), with the same Python and package

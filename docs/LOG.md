@@ -873,5 +873,37 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
   * `dvc repro` checks frozen import stages against the archive when their outputs are not in the DVC cache, so with
     the pinned versions gone the planter put the files into its cache by hand.
   * `dvc checkout` failed there (DVC 3.67.1 from Homebrew, with Python 3.15.3, in `sqltrie`).
-* **Still to do:** record the loss of the archive versions in the raw-data `EXPLAIN.md`, the README and M-01, and
+* **Still to do** (done on 2026-12-20, next entry): record the loss of the archive versions in the raw-data `EXPLAIN.md`, the README and M-01, and
   decide how verifiers get the raw data from now on.
+
+**Session 1 continued, 2026-12-20 (UTC): the loss of the archive versions recorded**
+* **What happened:** HEASARC has deleted the earlier versions of all ten raw files, the ones our records were pinned to
+  on 2026-12-09.
+  * Every pinned URL returns `NoSuchVersion` (2026-12-19 at 15:07 UTC, and again on 2026-12-20 at 07:29 UTC).
+  * Each file now has one version in the bucket: the 2024 processing, with version ID `null`, so it cannot be pinned.
+  * The deletion happened between 2026-12-09, when a pinned download last worked, and 2026-12-19, when the planter
+    found the files gone before its commit at 12:28 UTC.
+  * DVC failed loudly, as intended: no different data were downloaded.
+* **What the new files are:** the same raw data (`ODSVER` 16.972 in both), processed by the PPS with SAS 21.0.0 on
+  2024-11-22 instead of SAS 18.0.0 on 2019-04-03. In the one file whose headers were compared (0511580201 PNU027
+  FBKTSR), `epiclccorr` went from 1.22.2 to 1.23.1 and the pipeline's own flare threshold `FLCUTTHR` from 0.271 to
+  0.325. So it is a standard reprocessing with newer software and calibration. Why the archive reprocessed now is not
+  known; the XMM-Newton SOC's release notes may say.
+* **How the 2026-12-19 verifier got its data:** from the maintainer's copies of the ten files (md5s checked against the
+  records), run with `dvc repro --downstream filter`, which the explainer had tested on a fresh clone of main: every
+  git-tracked output was identical. This is stated as a limit in the review and the score of that test.
+* **Decision (maintainer, 2026-12-19, 18:04 UTC):** take the fallback recorded on 2026-12-10: import the archive's
+  current files and re-run the whole pipeline, as a new version of every result. A public copy of the 2019 files (for
+  example on Zenodo) was considered and not chosen, because the project does not store raw data. The results on the
+  2019 processing and every check of them are tagged `pps-2019`.
+* **Recorded in:** `reduction/raw/EXPLAIN.md` (what happened, how to run from copies, the decision, the checks), the
+  README (status, "Reproduce it yourself", stage table), assumption M-01 and the header of `reduction/fetch_imports.sh`.
+  No code, parameter or output changed.
+* **Next:**
+  * Import the current files, re-run the pipeline, and update the result pages, their numbers and provenance.
+  * Apply the frozen comparison rules unchanged. For R2 the registration has one new limit: its value on the 2019
+    processing is already known.
+  * Report how far the change of processing moves each result (M-01).
+  * One new independent verifier run.
+* **Longer term:** the archive may reprocess again. The checksums will catch it, at the cost of another re-run. The
+  most stable starting point would be the raw ODFs with a pinned SAS version and calibration (reduction v1, M-01).

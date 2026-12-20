@@ -7,6 +7,8 @@
 # script imported the then-current files without a version ID. HEASARC replaced all ten on 2026-12-09 with a newer
 # processing; the earlier versions stay in the bucket's version history, and the records were pinned to the
 # versions imported (same checksums and sizes; docs/LOG.md, 2026-12-09). The IDs below are those versions.
+# By 2026-12-19 HEASARC had deleted them (NoSuchVersion), so this script now fails; it is to be replaced when the
+# pipeline is re-run on the current processing (reduction/raw/EXPLAIN.md).
 #
 # Re-running this script on a fresh clone is not needed: `dvc pull` (from a remote)
 # or `dvc update reduction/raw/*/*.dvc` re-fetches from HEASARC and checks hashes.
