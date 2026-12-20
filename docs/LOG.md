@@ -937,3 +937,31 @@ in F09 (comparison only). The screened GTIs are fragmented, which drove the timi
   `dvc update` of the smallest file in the maintainer's checkout left its record unchanged; `dvc update` in a fresh
   clone has not been tested.
 
+
+## Session 1 continued, 2026-12-20 (UTC): the first verification on the 2024 processing
+* **The run.** The maintainer ran Grok 4.7 Extra High in Cursor at `c455c71`, in a new folder with the generic prompt
+  and four tasks: R1, R2 and R3 re-run and re-derived from the raw archive files, and R1 and R2 compared with the paper
+  with its own code (R1's comparison was added because the 2019 checks of it are stale). It took 20 minutes and
+  committed on its branch `verification/2026-12-20-grok-4.7` (tip `1cde510`), which the maintainer pushed without a pull
+  request. Its folder was copied into main unchanged. It downloaded the raw files from HEASARC itself: the first
+  fresh-clone `dvc update` on the re-imported records, and every md5 matched.
+* **Its results:** re-run, R1, R2 and R3 match; re-derived, R1, R2 and R3 match (R3 to the last digit, R1 and R2
+  within 0.04 of their errors, because its background circle sits 1–2 sky pixels from ours); R2 compared matches. For
+  R1 compared it reported "matches", but its first version gave a different z_mean and a different outcome under the
+  plan's original rule, because it used the unreliable bins too. Its criterion, committed in advance, asks for the same
+  outcome under the original rule as well, so the explainer asked the maintainer, who settles disputes. **The
+  maintainer decided to record "differs"**, with the cause in the verifier's code.
+* **Explainer's review** (`verification/2026-12-20-grok-4.7/EXPLAINER-REVIEW.md`): the commit order is right; a helper
+  agent re-ran its code and got all 20 script outputs byte for byte; its code is new. Two departures its report does
+  not state: `run_comparison.py`, which assembles the R1 comparison's own-spread limits and calls its Amendment 1 rule,
+  was written after it had widened its checkout and read the README; and the maintainer approved its `dvc repro`
+  (the report says no messages from humans).
+* **Record fixed, from its findings:** the README now says `dvc repro --force`, because `dvc repro` in a fresh clone
+  skips the stages whose outputs are all in git (the explainer ran `dvc repro --force` in its checkout: every stage ran
+  and no output changed); the filter `EXPLAIN.md` states START ≤ TIME < STOP for GTIs; the lags `EXPLAIN.md` says the
+  unbinned spectra keep the Nyquist term. Two `mistakes` entries. No code or number changed.
+* **Tracers:** `rerun-2026-12-20-grok`, `rederive-2026-12-20-grok`, `compare-2026-12-20-grok` (R1, differs) and
+  `compare-2026-12-20-grok-r2` (R2, matches). R1, R2 and R3 are now "Reproduced" on the 2024 processing; R2's comparison
+  is independently checked, R1's is not.
+* **Not done:** no GitHub issue for this verification has been opened; `dvc repro --force` has not been run from a
+  fresh clone.

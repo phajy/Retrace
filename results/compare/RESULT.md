@@ -30,7 +30,7 @@ agreed with ours to 0.001 on the bins that count (on the 2019 processing).
 * **The error bars are similar:** our error divided by F09's has a median of 0.97 (the plan's range is 0.67–1.5).
 
 This is a comparison with the published figure, and the checks of R1 itself do not change its outcome. On the 2019
-processing (tag `pps-2019`), R1 was *reproduced* in the methodology's sense: re-run and independently re-derived from the raw data, both matched; those checks are stale on the 2024 processing until someone checks again
+processing (tag `pps-2019`), R1 was *reproduced* in the methodology's sense: re-run and independently re-derived from the raw data, both matched; on the 2024 processing it was reproduced again on 2026-12-20 ([report](../../verification/2026-12-20-grok-4.7/REPORT.md)). That verifier's own comparison code reproduced every z_F in the table below and our own spread's limits, but not z_mean or the outcome under the original rule, because it also used the unreliable bins; the check is recorded as differing, with the cause in its code
 ([score sheet](../SCORESHEET.md), [what it means](../../docs/METHODOLOGY.md#levels-of-checking)). The first
 re-derivation, at `9cb723d`, differed from it by 0.10–0.16 of 1σ in two bins and the high-frequency mean, under that
 verifier's own criterion. The second, at `d104bc4` after the written record was fixed, matched under its own criterion.

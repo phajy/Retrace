@@ -1,0 +1,33 @@
+2026-12-20T22:50:05Z start
+Python: verification/2026-12-20-grok-4.7/.venv-phase1 (CPython 3.12.16)
+Command: python verification/2026-12-20-grok-4.7/code/rederive.py
+
+Included exposures: 0511580101 PNS001, 0511580201 PNS001, 0511580301 PNU002, 0511580401 PNU002
+Sign self-test median lag (hard delayed +30 s): 29.970 s
+
+=== filter 0511580101 PNS001 ===
+  centroid offset 1.127 arcsec, BACKRAT 1.000000, inter GTI 110326.788 s, CCD 4
+  LC bins 12159, window start bin 410, outside flare 873.212 s
+
+=== filter 0511580201 PNS001 ===
+  centroid offset 0.381 arcsec, BACKRAT 1.000000, inter GTI 76283.842 s, CCD 4
+  LC bins 10211, window start bin 0, outside flare 23716.158 s
+
+=== filter 0511580301 PNU002 ===
+  centroid offset 1.450 arcsec, BACKRAT 1.000000, inter GTI 68893.136 s, CCD 4
+  LC bins 10410, window start bin 0, outside flare 31106.864 s
+
+=== filter 0511580401 PNU002 ===
+  centroid offset 1.405 arcsec, BACKRAT 1.000000, inter GTI 73290.038 s, CCD 4
+  LC bins 10180, window start bin 0, outside flare 26709.962 s
+
+R3 gti_total_ks = 328.793805
+R1: 25 bins, skipped empty [(1.3999999986e-05, 1.95999999804e-05)], noise S/H 3.253e+05 6.872e+04
+  gap bins per window: [11, 6, 2, 3]
+R2: 25 bins, skipped empty [(1.3999999986e-05, 1.95999999804e-05)], noise S/H 1.948e+05 9637
+  gap bins per window: [11, 6, 2, 3]
+
+R1 high-frequency mean: {'mean_s': -16.86985160140651, 'err_s': 3.3553956268128236, 'n_bins': 5, 'bin_indices': [12, 13, 14, 15, 16]}
+R2: {'mean_s': -27.31824256802366, 'err_s': 17.1847852142724, 'n_bins': 2, 'bin_indices': [12, 13]}
+Wrote verification/2026-12-20-grok-4.7/outputs_phase1
+exit 0

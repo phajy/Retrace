@@ -1,0 +1,19 @@
+2026-12-20T22:54:18Z dvc repro lags  (inputs for the comparison; comparison stages not run)
+  filter gti_total_ks printed: 328.7938048570752
+  lags high_freq_mean printed: -16.895434884410765 +/- 3.354376449132299
+
+2026-12-20T22:55:48Z python verification/2026-12-20-grok-4.7/code/run_comparison.py
+  R1 outcome_amendment1: agrees, with differences
+    reasons: sign change is not a single crossing; F09 points outside our own spread
+  R1 outcome_original: not covered by the plan
+    reasons: sign change is not a single crossing
+  z_mean: -0.33679948246102664
+  rms_z_F: 0.9727476522469667
+  max_abs_z_F: 1.8804838518409102
+  within_spread: false
+  m_ours: -17.24749057047554 +/- 3.207659499312358
+  m_f09: -16.101118822601585 +/- 3.165884116194725
+  R2: m=-26.646222588292446 +/- 17.27637145796638
+  R2 z_F: -1.1465701017368344
+  R2 outcome: agrees, with differences
+  R2 within own spread: false

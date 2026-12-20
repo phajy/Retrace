@@ -53,8 +53,9 @@ Errors are ±1σ. "Change" is the 2024 value minus the 2019 value, also in units
   their errors, and R3 by 0.20 ks. Neither comparison with F09 changes its outcome.
 * **Not tested:** the difference that M-01 is mainly about, PPS products against a reduction with SAS 8.0.0 as F09
   used (reduction v1). Nor does this test any of our own filtering choices (A-02 to A-05).
-* **Checks:** every independent check so far was made on the 2019 processing, and the status pages now show those
-  tracers as stale. A re-run and a re-derivation on the 2024 processing are needed to restore them. The match
+* **Checks:** the independent checks made on the 2019 processing are stale on the 2024 processing. An independent
+  re-run and re-derivation on the 2024 processing (2026-12-20, [report](../../../verification/2026-12-20-grok-4.7/REPORT.md)) matched for
+  R1, R2 and R3. The match
   tolerances verifiers have used (0.10σ for R1 and R2, 100 s for R3) would tell the two processings apart for R3, but
   not for R1 or R2.
 

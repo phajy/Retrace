@@ -12,13 +12,17 @@ shows at a glance how far each result has been checked, with a *tracer* for ever
 **The pilot:** reproduce the X-ray time lags in the active galaxy 1H 0707–495 reported by
 Fabian et al. 2009 (*Nature* 459, 540; arXiv:0905.4383; Fig. 3), using public XMM-Newton data.
 
-> **Status (2026-12-20): R1, R2 and R3 re-computed on the archive's 2024 processing, not yet checked independently on
-> it.** HEASARC replaced the raw files our results were first computed from (processed in 2019) with a reprocessing of
+> **Status (2026-12-20): R1, R2 and R3 reproduced on the archive's 2024 processing: each re-run and independently
+> re-derived from the raw data (all matched).** HEASARC replaced the raw files our results were first computed from (processed in 2019) with a reprocessing of
 > the same raw data (2024), and deleted the 2019 versions. The pipeline was re-run on the new files with unchanged code,
 > parameters and comparison rules. R1 and R2 moved by less than 0.1 of their errors, R3 by 0.2 ks, and neither
-> comparison with the paper changed its outcome ([result](results/checks/processing-2024/RESULT.md)). Every check below
-> was made on the 2019 processing (tag `pps-2019`); the [status page](results/STATUS.md) shows them as stale until
-> someone checks again.
+> comparison with the paper changed its outcome ([result](results/checks/processing-2024/RESULT.md)). An independent
+> verifier (Grok 4.7 in Cursor) then re-ran the pipeline and re-derived R1, R2 and R3 with its own code, on raw files it
+> downloaded from the archive itself ([report](verification/2026-12-20-grok-4.7/REPORT.md)). Its R1 and R2 are within 0.04 of their
+> errors from ours, and its R3 is the same to the last digit. Its own comparison code reproduced R2's comparison with
+> the paper. For R1's it reproduced every per-bin number but not the outcome under the plan's original rule, because it
+> also used the unreliable bins, so R1's comparison is recorded as differing from ours, with the cause in the
+> verifier's code. The checks listed below were made on the 2019 processing (tag `pps-2019`).
 >
 > **On the 2019 processing, R1, R2 and R3 were reproduced: each re-run and independently re-derived from the raw data
 > (all matched).**
@@ -163,7 +167,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.lock
 dvc update -R reduction/raw   # download the raw data again from HEASARC (~0.9 GB)
 git diff --stat reduction/raw # must be empty: the downloads match the recorded checksums
-dvc repro                     # filter -> lightcurves -> lags -> r2; then figures, compare_calibration, compare, compare_r2, status
+dvc repro --force             # every stage: filter -> lightcurves -> lags -> r2; then figures, compare_calibration, compare, compare_r2, leak_check, status
 git status --short            # any git-tracked output that differs from the committed version
 dvc metrics show              # summary numbers
 ```
@@ -171,10 +175,13 @@ No public DVC remote is set up. The raw data come straight from the archive, and
 of what was downloaded. If HEASARC replaces a file again, `dvc update` reports a changed checksum
 ([details](reduction/raw/EXPLAIN.md)). The small outputs
 (summary numbers, tables, figures, column hashes) are in git, so `git status` and `git diff` after
-`dvc repro` show any difference from the committed results. These instructions were tested from a fresh
-clone at commit `9eea9a1` (on the 2019 processing) by an independent verifier on macOS (arm64), with the same Python and package
-versions as the explainer ([report](verification/2026-11-19-grok-4.7-high-fast/REPORT.md)). They have not
-been tested on Linux or Windows.
+`dvc repro` show any difference from the committed results. `--force` matters: without it DVC skips every stage
+whose inputs and outputs already match `dvc.lock`, and in a fresh clone those are the stages whose outputs are all in
+git (the figures, both comparisons, the leak check and the status pages). An independent verifier followed these
+instructions from a fresh clone at `c455c71` (on the 2024 processing), on macOS (arm64) with the same package versions
+as the explainer ([report](verification/2026-12-20-grok-4.7/REPORT.md)); it found that gap and forced the later stages
+itself, which is why the command now has `--force`. They were first tested at `9eea9a1`, on the 2019 processing
+([report](verification/2026-11-19-grok-4.7-high-fast/REPORT.md)). They have not been tested on Linux or Windows.
 
 Compare FITS products by **data-column content**, not file bytes, because FITS headers can carry
 timestamps and software versions. The committed reference hashes are in

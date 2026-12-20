@@ -473,8 +473,8 @@ stages:
       size: 3879
     - path: results/status.yaml
       hash: md5
-      md5: 05e76414aa40e95e341f34948aa2365d
-      size: 41970
+      md5: 300527831bb10d7b34f10d693a26dc36
+      size: 52390
     - path: tools/status_page.py
       hash: md5
       md5: 3c42d1cf44a0f104d58adc21f13985ce
@@ -482,28 +482,28 @@ stages:
     outs:
     - path: docs/index.html
       hash: md5
-      md5: bbb2deef1a3ef501a568e53911607348
-      size: 61443
+      md5: 65e9822a2908de4a0998bb33b49d66e6
+      size: 71112
     - path: results/R1-lag-frequency.md
       hash: md5
-      md5: 09ade0bf08ed56f38b1f9830d6224633
-      size: 14612
+      md5: 688a70121a686b407f226fb4b41040eb
+      size: 16720
     - path: results/R2-mean-lag.md
       hash: md5
-      md5: 5e20ab9620aab5af5c38bb609fb731d1
-      size: 14928
+      md5: 71b00ddfe31be4c3ec24e916aab8b5b1
+      size: 16970
     - path: results/R3-net-exposure.md
       hash: md5
-      md5: f95a3ee200f91cfd7856c9bce5386a0e
-      size: 8409
+      md5: e40eeb2048b176b8ad03f7e0a85b4b6e
+      size: 9285
     - path: results/SCORESHEET.md
       hash: md5
-      md5: 0bdf80bf9b2b8d2c00ef37bfdfd68fbd
-      size: 37098
+      md5: 8b490a0d2ca3e015ec04f95bf7d61a8a
+      size: 45285
     - path: results/STATUS.md
       hash: md5
-      md5: f81c2766df1a18425e394a1848aae625
-      size: 21444
+      md5: 6e67c91ca3978a4be58592a32785905e
+      size: 26514
   r2:
     cmd:
     - python analysis/r2/test_r2.py
@@ -684,8 +684,8 @@ stages:
       size: 7108
     - path: analysis/lags/EXPLAIN.md
       hash: md5
-      md5: bec71850ed1db7891e3115838ad13ba5
-      size: 9883
+      md5: 62ef1bd5ee6a61dfba6a5a7f63fa95f9
+      size: 9974
     - path: analysis/lags/lag_frequency.csv
       hash: md5
       md5: 4e0312dd6653e30dbf14fe9d9b357c83
@@ -740,8 +740,8 @@ stages:
       size: 3510
     - path: reduction/filter/EXPLAIN.md
       hash: md5
-      md5: 60dac846b251face0f06f380260873f8
-      size: 5683
+      md5: 73efc69961bddd57bb32ec1b4ca1ac91
+      size: 5707
     - path: reduction/filter/content_hashes.json
       hash: md5
       md5: 6f97524ffeb0b12ab109d80a15effb17

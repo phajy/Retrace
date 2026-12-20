@@ -7,15 +7,15 @@ Each light is computed from *tracers*, the records of individual checks, by fixe
 
 | Result | How far it has been checked | Against the paper |
 |---|---|---|
-| [R1](#r1) Lag–frequency spectrum, 0.3–1 vs 1–4 keV | ⚪ **Computed by the explainer only** · ⏳ some tracers stale | 🟡 **Agrees with the paper, with differences** |
-| [R2](#r2) Mean lag above 7×10⁻⁴ Hz, 0.5–1 vs 3–7 keV | ⚪ **Computed by the explainer only** · ⏳ some tracers stale | 🟡 **Agrees with the paper, with differences** |
-| [R3](#r3) Net EPIC-pn exposure after flare filtering | ⚪ **Computed by the explainer only** · ⏳ some tracers stale | ⚪ **Comparison only** |
+| [R1](#r1) Lag–frequency spectrum, 0.3–1 vs 1–4 keV | 🟢 **Reproduced** · ⏳ some tracers stale | 🟡 **Agrees with the paper, with differences** |
+| [R2](#r2) Mean lag above 7×10⁻⁴ Hz, 0.5–1 vs 3–7 keV | 🟢 **Reproduced** · ⏳ some tracers stale | 🟡 **Agrees with the paper, with differences** · independently checked |
+| [R3](#r3) Net EPIC-pn exposure after flare filtering | 🟢 **Reproduced** · ⏳ some tracers stale | ⚪ **Comparison only** |
 
 ## R1
 
 **Lag–frequency spectrum, 0.3–1 vs 1–4 keV**
 
-* **How far it has been checked:** ⚪ **Computed by the explainer only** · ⏳ some tracers stale
+* **How far it has been checked:** 🟢 **Reproduced** · ⏳ some tracers stale
 * **Against the paper:** 🟡 **Agrees with the paper, with differences**. The high-frequency lag and the sign change agree; 2 of the 8 bins compared differ by more than our own binning and segmentation choices explain.
 * **F09:** Fig. 3, the soft band lags the hard band by "about 30 s" above about 0.6 mHz
 * **Ours:** −16.9 ± 3.4 s, the weighted mean lag of the reliable bins in 0.7–5 mHz; the lag changes sign at 5.9×10⁻⁴ Hz
@@ -23,6 +23,14 @@ Each light is computed from *tracers*, the records of individual checks, by fixe
 
 Tracers, newest first:
 
+* <a id="compare-2026-12-20-grok"></a>❌ **compared** · Grok 4.7 · 2026-12-20 · [`c455c71`](https://github.com/phajy/Retrace/commit/c455c71) · **differs** · independent · [report](../verification/2026-12-20-grok-4.7/REPORT.md)
+  Run by Grok 4.7 Extra High in Cursor (same run). Every per-bin z_F and our own spread's limits matched, but its high-frequency mean (z_mean −0.34, ours +0.37) and its outcome under the original rule did not, because it also used the unreliable bins. The cause is in the verifier's code. Its own code from the plan reproduced every per-bin number, but not the high-frequency mean or the outcome under the original rule, because it used the unreliable bins as well.
+  * ⚠️ The verifier reported matches; the maintainer decided to follow its committed criterion, which also asks for the same outcome under the original rule.
+  * ⚠️ Not blind to the answer: the README, which quotes R1's outcome, was read before its comparison outputs were committed.
+* <a id="rederive-2026-12-20-grok"></a>✅ **re-derived** · Grok 4.7 · 2026-12-20 · [`c455c71`](https://github.com/phajy/Retrace/commit/c455c71) · **matches** · independent · [report](../verification/2026-12-20-grok-4.7/REPORT.md)
+  Run by Grok 4.7 Extra High in Cursor (same run). Criterion: the same reliable flags; every reliable lag and the 0.7–5 mHz mean within 0.10 of 1σ. The same 25 bins and the same 9 reliable bins. Its 0.7–5 mHz mean, −16.870 ± 3.355 s, is 0.008 of its error from ours. Own code written from the written method and the raw archive files, committed with its criterion before it read anything else. R3 equals ours; R1 and R2 are within 0.04 of their errors.
+* <a id="rerun-2026-12-20-grok"></a>✅ **re-run** · Grok 4.7 · 2026-12-20 · [`c455c71`](https://github.com/phajy/Retrace/commit/c455c71) · **matches** · independent · [report](../verification/2026-12-20-grok-4.7/REPORT.md)
+  Run by Grok 4.7 Extra High in Cursor (AI agent, run by Andy Young). Ran the pipeline from a clean clone on the raw files it downloaded from the archive. Every git-tracked output came out identical to the committed one.
 * <a id="compare-2026-12-20-explainer"></a>🟡 **compared** · explainer · 2026-12-20 · [`24623d3`](https://github.com/phajy/Retrace/commit/24623d3) · **agrees, with differences** · not independent · [report](compare/RESULT.md)
   Run by the explainer (Claude Opus 5.5 in Claude Code), re-running the `compare` stage on the archive's 2024 processing, against the same digitisations of F09 Fig. 3. The high-frequency mean lag and the frequency where the lag changes sign agree with F09. In 2 of the 8 bins that count, the difference (1.8–1.9 of F09's error bars) is larger than our own binning and segmentation variants produce. The same stage, plan and digitisations as the run of 2026-11-20, on the 2024 processing. The outcome is the same as on the 2019 processing.
   * ⚠️ Run by the explainer, who also wrote the plan and the comparison code.
@@ -66,14 +74,21 @@ Tracers, newest first:
 
 **Mean lag above 7×10⁻⁴ Hz, 0.5–1 vs 3–7 keV**
 
-* **How far it has been checked:** ⚪ **Computed by the explainer only** · ⏳ some tracers stale
-* **Against the paper:** 🟡 **Agrees with the paper, with differences**. Our mean lag is 1.1 of F09's error bars from F09's value, and the difference (21 s) is larger than our own binning and segmentation choices move it (7 s). Only 2 frequency bins in the range are reliable.
+* **How far it has been checked:** 🟢 **Reproduced** · ⏳ some tracers stale
+* **Against the paper:** 🟡 **Agrees with the paper, with differences** · independently checked. Our mean lag is 1.1 of F09's error bars from F09's value, and the difference (21 s) is larger than our own binning and segmentation choices move it (7 s). Only 2 frequency bins in the range are reliable.
 * **F09:** Supplementary Information, −6 ± 18 s
 * **Ours:** −26.6 ± 17.3 s, the weighted mean lag of the 2 reliable bins in 0.7–5 mHz, by R1's method with only the bands changed; registered before it was computed
 * **Result page:** [results/R2-mean-lag.md](R2-mean-lag.md)
 
 Tracers, newest first:
 
+* <a id="compare-2026-12-20-grok-r2"></a>✅ **compared** · Grok 4.7 · 2026-12-20 · [`c455c71`](https://github.com/phajy/Retrace/commit/c455c71) · **matches** · independent · [report](../verification/2026-12-20-grok-4.7/REPORT.md)
+  Run by Grok 4.7 Extra High in Cursor (same run). The same outcome (agrees, with differences), the same z_F (−1.15) and the same finding that the 20.6 s difference is larger than our own spread (7.4 s). It wrote its own comparison code from the plan, committed it before widening its checkout, and opened ours only after committing its outputs.
+  * ⚠️ Not blind to the answer: the README, which quotes R2's outcome and value, was read before its comparison outputs were committed (its code was already committed).
+* <a id="rederive-2026-12-20-grok"></a>✅ **re-derived** · Grok 4.7 · 2026-12-20 · [`c455c71`](https://github.com/phajy/Retrace/commit/c455c71) · **matches** · independent · [report](../verification/2026-12-20-grok-4.7/REPORT.md)
+  Run by Grok 4.7 Extra High in Cursor (same run). Criterion: the same reliable flags; every reliable lag and the mean within 0.10 of 1σ. The same 25 bins and the same 6 reliable bins, 2 of them in the range. Its R2, −27.3 ± 17.2 s, is 0.04 of its error from ours. Own code written from the written method and the raw archive files, committed with its criterion before it read anything else. R3 equals ours; R1 and R2 are within 0.04 of their errors.
+* <a id="rerun-2026-12-20-grok"></a>✅ **re-run** · Grok 4.7 · 2026-12-20 · [`c455c71`](https://github.com/phajy/Retrace/commit/c455c71) · **matches** · independent · [report](../verification/2026-12-20-grok-4.7/REPORT.md)
+  Run by Grok 4.7 Extra High in Cursor (AI agent, run by Andy Young). Ran the pipeline from a clean clone on the raw files it downloaded from the archive. Every git-tracked output came out identical to the committed one.
 * <a id="compare-2026-12-20-explainer-r2"></a>🟡 **compared** · explainer · 2026-12-20 · [`24623d3`](https://github.com/phajy/Retrace/commit/24623d3) · **agrees, with differences** · not independent · [report](R2-mean-lag.md) · [#9](https://github.com/phajy/Retrace/issues/9)
   Run by the explainer (Claude Opus 5.5 in Claude Code), under the rule registered before R2 was first computed, on the archive's 2024 processing. Our mean lag (−26.6 ± 17.3 s) is 1.15 of F09's error bars below F09's −6 ± 18 s. The difference is larger than our own binning and segmentation choices move it (7.4 s). The registered code and rule, unchanged, on the 2024 processing. Every reference variant gives the same outcome, as on the 2019 processing.
   * ⚠️ Run by the explainer, who also wrote the plan and the code.
@@ -100,7 +115,7 @@ Tracers, newest first:
 
 **Net EPIC-pn exposure after flare filtering**
 
-* **How far it has been checked:** ⚪ **Computed by the explainer only** · ⏳ some tracers stale
+* **How far it has been checked:** 🟢 **Reproduced** · ⏳ some tracers stale
 * **Against the paper:** ⚪ **Comparison only**. F09 does not say how "net exposure" is defined, so the near-agreement is not evidence that our flare screen matches theirs. No comparison rule was registered.
 * **F09:** 330 ks net pn exposure
 * **Ours:** 328.8 ks, with a flare-screen threshold of 0.4 counts/s set before this number was seen
@@ -108,6 +123,10 @@ Tracers, newest first:
 
 Tracers, newest first:
 
+* <a id="rederive-2026-12-20-grok"></a>✅ **re-derived** · Grok 4.7 · 2026-12-20 · [`c455c71`](https://github.com/phajy/Retrace/commit/c455c71) · **matches** · independent · [report](../verification/2026-12-20-grok-4.7/REPORT.md)
+  Run by Grok 4.7 Extra High in Cursor (same run). Criterion: a difference of less than 1 s. Its value is 328 793.8048570752 s, the same as ours (difference 0 s), for each of the four exposures as well as the total. Own code written from the written method and the raw archive files, committed with its criterion before it read anything else. R3 equals ours; R1 and R2 are within 0.04 of their errors.
+* <a id="rerun-2026-12-20-grok"></a>✅ **re-run** · Grok 4.7 · 2026-12-20 · [`c455c71`](https://github.com/phajy/Retrace/commit/c455c71) · **matches** · independent · [report](../verification/2026-12-20-grok-4.7/REPORT.md)
+  Run by Grok 4.7 Extra High in Cursor (AI agent, run by Andy Young). Ran the pipeline from a clean clone on the raw files it downloaded from the archive. Every git-tracked output came out identical to the committed one.
 * <a id="rederive-2026-12-09-grok"></a>✅ **re-derived** · Grok 4.7 · 2026-12-09 · [`94aec27`](https://github.com/phajy/Retrace/commit/94aec27) · **matches** · independent · ⏳ stale · [report](../verification/2026-12-09-grok-4.7/REPORT.md) · [#11](https://github.com/phajy/Retrace/issues/11)
   Run by Grok 4.7 Extra High in Cursor (same run). Criterion: a difference of at most 1 s. Its value is 328 593.8048570752 s, the same as ours (difference 0 s), for each of the four exposures as well as the total. Own code written from the written method and the raw archive files, committed with its criterion before it opened our code or outputs. Its numbers equal ours to the last digit.
   * ⚠️ Not fully blind: before its phase 1 commit it read the README's status section, which quotes R1, R2 and R3 and R2's comparison outcome.

@@ -33,7 +33,7 @@ Script: `filter.py` · parameters: `params.yaml` → `exposures`, `filter` · nu
    The total length of the intersection over the four included exposures is R3, the net exposure
    (`totals.gti_total_ks`). **Events are not cut by the flare GTIs here.** The
    choice is made downstream (see `analysis/lags/EXPLAIN.md`).
-6. **Kept events:** FLAG == 0, PATTERN ≤ 12, PI 200–12000 eV, inside the CCD-4 standard GTIs. The timing
+6. **Kept events:** FLAG == 0, PATTERN ≤ 12, PI 200–12000 eV, inside the CCD-4 standard GTIs (START ≤ TIME < STOP). The timing
    pattern cut (PATTERN ≤ 4) is applied in the light-curve stage so it can be varied (A-07).
 
 The energy limits in items 1 and 5, the fit sample in item 3, the flare bins and the flare-rate denominator in item 5

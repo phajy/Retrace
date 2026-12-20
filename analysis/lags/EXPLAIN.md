@@ -29,8 +29,9 @@ the softer flux"), Z10 and K13. It is computed as lag(f) = arg⟨H*(f) S(f)⟩ /
 * For each segment: subtract the mean, rectangular window, numpy `rfft`. Average C = H*S, |S|², |H|²
   over the 4 segments, then over geometric frequency bins with f_hi = 1.4 f_lo (A-11). Stated precisely on
   2026-11-21 after the verifier's report ([#6](https://github.com/phajy/Retrace/issues/6)); the method is unchanged:
-  * The Fourier frequencies are j/T for j = 1 to 4999 (T = 100 ks, so 10⁻⁵ to 0.04999 Hz). The zero frequency and
-    the Nyquist frequency (0.05 Hz) are dropped.
+  * The Fourier frequencies are j/T for j = 1 to 4999 (T = 100 ks, so 10⁻⁵ to 0.04999 Hz). The zero frequency is
+    dropped. The Nyquist frequency (0.05 Hz) is kept in the unbinned spectra saved in `output/` and dropped when
+    the spectra are binned.
   * The first edge is just below the lowest Fourier frequency, at 10⁻⁵ × (1 − 10⁻⁹) Hz, so that 10⁻⁵ Hz falls
     inside the first bin despite rounding. Each further edge is 1.4 times the one before, up to the first edge at or
     above the highest Fourier frequency. So the last bin (0.0450–0.0630 Hz) is kept, although it holds only the
