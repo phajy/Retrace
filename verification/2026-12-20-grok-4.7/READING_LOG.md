@@ -50,3 +50,12 @@ All times UTC. Phase 1 of the re-derivation is in progress until the phase 1 com
 | 2026-12-20T22:50:05Z | verifier | all four included `PIEVLI` and `FBKTSR` files | Inputs to own re-derivation code. |
 | 2026-12-20T22:50:40Z | verifier | `verification/2026-12-20-grok-4.7/outputs_phase1/*` | Own phase 1 outputs. |
 | 2026-12-20T22:50:57Z | verifier | `verification/2026-12-20-grok-4.7/MATCH_CRITERION.md` | Wrote match criterion before comparison. |
+| 2026-12-20T22:51:16Z | verifier | phase 1 commit `ce1b471` | Phase 1 committed before widening or reading plans. |
+| 2026-12-20T22:51:21Z | verifier | `results/compare/PLAN.md` | COMPARED step 9: write own R1 comparison code from the plan. |
+| 2026-12-20T22:51:21Z | verifier | `results/r2/PLAN.md` | COMPARED step 9: write own R2 comparison code from the plan. |
+| 2026-12-20T22:51:38Z | verifier | `results/compare/DIGITISE.md` | Plan refers to digitised published values and their format. |
+| 2026-12-20T22:51:50Z | verifier | `results/compare/digitised/ay/points.csv` | Published F09 Fig. 3 values (AY digitisation). |
+| 2026-12-20T22:51:50Z | verifier | `results/compare/digitised/ai-grok-4.7-2026-11-20/points.csv` | Published F09 Fig. 3 values (vector reading; Amendment 2). |
+| 2026-12-20T22:51:50Z | verifier | `results/compare/digitised/ay/digitisation.json` | Axis range for digitisation-uncertainty floor. |
+| 2026-12-20T22:51:50Z | verifier | `results/compare/digitised/ai-grok-4.7-2026-11-20/digitisation.json` | Axis range for digitisation-uncertainty floor. |
+| 2026-12-20T22:52:50Z | verifier | digitised `points.csv` files (re-read by own comparison helper) | Check that the two readings can be combined as the plan describes. |
