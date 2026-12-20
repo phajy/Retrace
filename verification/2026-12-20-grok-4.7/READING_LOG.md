@@ -1,0 +1,52 @@
+# Reading log
+
+Verifier: Grok 4.7 Extra High in Cursor. Agent name in this log: `verifier`.
+All times UTC. Phase 1 of the re-derivation is in progress until the phase 1 commit.
+
+| Time (UTC) | Agent | File | Why |
+|---|---|---|---|
+| 2026-12-20T22:44:01Z | verifier | (workspace listing) | Confirm the folder was empty before cloning. |
+| 2026-12-20T22:44:01Z–22:44:20Z | verifier | `verification/method-files.txt` via `git show c455c71:verification/method-files.txt` | SET-UP step 1: build the sparse checkout. |
+| 2026-12-20T22:44:20Z | verifier | `docs/METHODOLOGY.md` | SET-UP step 2. |
+| 2026-12-20T22:44:20Z | verifier | `verification/README.md` | SET-UP step 2. |
+| 2026-12-20T22:44:20Z | verifier | `CLAUDE.md` | SET-UP step 2, honesty rules. |
+| 2026-12-20T22:44:20Z | verifier | `verification/method-files.txt` | Confirm which files phase 1 may read. |
+| 2026-12-20T22:44:20Z | verifier | `verification/PROMPT.md` | On disk as a method file; read to confirm it matches the pasted prompt. |
+| 2026-12-20T22:44:40Z | verifier | `docs/pilot-1h0707-lags.md` | Analysis specification for R1, R2, R3. |
+| 2026-12-20T22:44:40Z | verifier | `docs/assumptions.md` | Assumptions A-01–A-24, M-01, M-02. |
+| 2026-12-20T22:44:40Z | verifier | `params.yaml` | Parameter values. |
+| 2026-12-20T22:44:40Z | verifier | `dvc.yaml` | Pipeline stages R1, R2, R3 depend on. |
+| 2026-12-20T22:44:40Z | verifier | `reduction/raw/EXPLAIN.md` | Fetch stage method. |
+| 2026-12-20T22:44:40Z | verifier | `reduction/filter/EXPLAIN.md` | Filter stage method; R3 definition. |
+| 2026-12-20T22:44:40Z | verifier | `analysis/lightcurves/EXPLAIN.md` | Light-curve stage method. |
+| 2026-12-20T22:44:40Z | verifier | `analysis/lags/EXPLAIN.md` | Lag stage method; R1. |
+| 2026-12-20T22:44:40Z | verifier | `analysis/r2/EXPLAIN.md` | R2 stage method. |
+| 2026-12-20T22:44:40Z | verifier | workspace file listing (`Glob **/*`) | Confirm only method files are on disk. |
+| 2026-12-20T22:44:50Z | verifier | `requirements.txt` | Environment for own code. |
+| 2026-12-20T22:44:50Z | verifier | `requirements.lock` | Exact package versions. |
+| 2026-12-20T22:44:50Z | verifier | `.dvc/config` | DVC configuration. |
+| 2026-12-20T22:44:50Z | verifier | `.gitignore` | What git ignores. |
+| 2026-12-20T22:44:50Z | verifier | `.dvcignore` | DVC ignore file (empty of patterns). |
+| 2026-12-20T22:44:50Z | verifier | `reduction/raw/0511580101/P0511580101PNS001PIEVLI0000.FTZ.dvc` | Raw-data URL and checksum. |
+| 2026-12-20T22:44:50Z | verifier | `reduction/raw/0511580101/P0511580101PNS001FBKTSR0000.FTZ.dvc` | Raw-data URL and checksum. |
+| 2026-12-20T22:44:50Z | verifier | `reduction/raw/0511580101/.gitignore` | Which raw files are ignored. |
+| 2026-12-20T22:44:50Z | verifier | `reduction/raw/0511580201/P0511580201PNS001PIEVLI0000.FTZ.dvc` | Raw-data URL and checksum. |
+| 2026-12-20T22:44:50Z | verifier | `reduction/raw/0511580201/P0511580201PNS001FBKTSR0000.FTZ.dvc` | Raw-data URL and checksum. |
+| 2026-12-20T22:44:50Z | verifier | `reduction/raw/0511580201/P0511580201PNU027PIEVLI0000.FTZ.dvc` | Raw-data URL and checksum. |
+| 2026-12-20T22:44:50Z | verifier | `reduction/raw/0511580201/P0511580201PNU027FBKTSR0000.FTZ.dvc` | Raw-data URL and checksum. |
+| 2026-12-20T22:44:50Z | verifier | `reduction/raw/0511580201/.gitignore` | Which raw files are ignored. |
+| 2026-12-20T22:44:50Z | verifier | `reduction/raw/0511580301/P0511580301PNU002PIEVLI0000.FTZ.dvc` | Raw-data URL and checksum. |
+| 2026-12-20T22:44:50Z | verifier | `reduction/raw/0511580301/P0511580301PNU002FBKTSR0000.FTZ.dvc` | Raw-data URL and checksum. |
+| 2026-12-20T22:44:50Z | verifier | `reduction/raw/0511580301/.gitignore` | Which raw files are ignored. |
+| 2026-12-20T22:44:50Z | verifier | `reduction/raw/0511580401/P0511580401PNU002PIEVLI0000.FTZ.dvc` | Raw-data URL and checksum. |
+| 2026-12-20T22:44:50Z | verifier | `reduction/raw/0511580401/P0511580401PNU002FBKTSR0000.FTZ.dvc` | Raw-data URL and checksum. |
+| 2026-12-20T22:44:50Z | verifier | `reduction/raw/0511580401/.gitignore` | Which raw files are ignored. |
+| 2026-12-20T22:46:42Z | verifier | downloaded raw `*.FTZ` files (md5 check only, not opened as FITS yet) | Confirm downloads match `.dvc` checksums. |
+| 2026-12-20T22:46:49Z | verifier | `reduction/raw/0511580101/P0511580101PNS001PIEVLI0000.FTZ` | Inspect HDU names, columns, WCS, GTIs (downloaded input). |
+| 2026-12-20T22:46:49Z | verifier | `reduction/raw/0511580101/P0511580101PNS001FBKTSR0000.FTZ` | Inspect flare time-series structure and `SRC_GTIS`. |
+| 2026-12-20T22:47:32Z | verifier | all five event-list `PIEVLI` files | GTI lengths, WCS, CCD/RAW ranges, needed to write own reduction. |
+| 2026-12-20T22:48:12Z | verifier | stingray `intrinsic_coherence` source (installed package) | Confirm API and default `adjust_bias=False`. |
+| 2026-12-20T22:48:12Z | verifier | `reduction/raw/0511580101/P0511580101PNS001PIEVLI0000.FTZ` | Check that event `X`,`Y` match the WCS sky frame. |
+| 2026-12-20T22:50:05Z | verifier | all four included `PIEVLI` and `FBKTSR` files | Inputs to own re-derivation code. |
+| 2026-12-20T22:50:40Z | verifier | `verification/2026-12-20-grok-4.7/outputs_phase1/*` | Own phase 1 outputs. |
+| 2026-12-20T22:50:57Z | verifier | `verification/2026-12-20-grok-4.7/MATCH_CRITERION.md` | Wrote match criterion before comparison. |
