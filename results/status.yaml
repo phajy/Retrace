@@ -526,6 +526,7 @@ tracers:
     commit: c455c71
     commit_note: the archive's 2024 processing
     report: verification/2026-12-20-grok-4.7/REPORT.md
+    issue: 12
     independence: >-
       a model family different from the explainer's, in a new session and a clean clone, with the generic prompt
       (`verification/PROMPT.md`) and only its three fields filled in. It downloaded the raw files from HEASARC itself and
@@ -558,6 +559,7 @@ tracers:
     commit: c455c71
     commit_note: the archive's 2024 processing
     report: verification/2026-12-20-grok-4.7/REPORT.md
+    issue: 12
     independence: >-
       the same verifier and run as the re-run at `c455c71`. Before its phase 1 commit (`ce1b471`) it read only the
       method files, the raw files and its own; it wrote its own code from the written method and committed that code,
@@ -605,6 +607,7 @@ tracers:
     commit: c455c71
     commit_note: the archive's 2024 processing
     report: verification/2026-12-20-grok-4.7/REPORT.md
+    issue: 12
     plan: results/compare/PLAN.md
     independence: >-
       the same verifier and run as the re-derivation at `c455c71`, after its phase 1 commit. It committed its comparison
@@ -646,6 +649,7 @@ tracers:
     commit: c455c71
     commit_note: the archive's 2024 processing
     report: verification/2026-12-20-grok-4.7/REPORT.md
+    issue: 12
     plan: results/r2/PLAN.md
     independence: >-
       the same verifier and run as the re-derivation at `c455c71`, after its phase 1 commit. It committed its comparison
